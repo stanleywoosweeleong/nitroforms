@@ -143,7 +143,7 @@ I18N.en = {
     h: 'Wood chips and yellow leaves',
     alt: 'Three panels. A young tree with fresh wood chips: microbes in the chips draw nitrogen up from the topsoil and the lower leaves turn yellow. Wrong: urea spread on top of the chips loses ammonia gas, and chips dug into the soil. Right: chips raked back, urea spread thin on the soil, chips put back with a gap at the trunk, and water.',
     text: [
-      'Why: wood is mostly carbon with little nitrogen. The microbes that rot fresh chips take nitrogen from the soil beneath them, mostly the top 8 to 15 cm, where many durian feeder roots are (OSU EC 1629; Brown 1997). As the wood rots, that nitrogen is slowly given back.',
+      'Why: wood is mostly carbon with little nitrogen. The microbes that rot fresh chips take nitrogen from the soil beneath them, mostly the top 8 to 15 cm (OSU EC 1629). Most durian roots are in the top 45 cm (Brown 1997). As the wood rots, that nitrogen is slowly given back.',
       'Who suffers: young trees and new plantings. Big established trees usually are not affected, because their roots go deeper and they store nitrogen (OSU).',
       'Check the leaves first: nitrogen shortage yellows the older leaves first (UC IPM). If the youngest leaves yellow first, look for another cause.'
     ],

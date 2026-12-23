@@ -141,7 +141,7 @@ I18N.ms = {
     h: 'Sungkupan serpihan kayu dan daun kuning',
     alt: 'Tiga panel. Pokok muda dengan serpihan kayu segar: mikrob dalam serpihan menarik nitrogen dari tanah atas dan daun bawah menguning. Salah: urea ditabur di atas serpihan kehilangan gas ammonia, dan serpihan dicangkul masuk ke tanah. Betul: serpihan digaru ke tepi, urea ditabur nipis di atas tanah, serpihan diletak semula dengan ruang di batang, dan disiram.',
     text: [
-      'Sebabnya: kayu kebanyakannya karbon dengan sedikit nitrogen. Mikrob yang mereputkan serpihan segar mengambil nitrogen dari tanah di bawahnya, kebanyakannya 8 hingga 15 cm teratas, tempat banyak akar penyerap durian berada (OSU EC 1629; Brown 1997). Apabila kayu reput, nitrogen itu dikembalikan perlahan-lahan.',
+      'Sebabnya: kayu kebanyakannya karbon dengan sedikit nitrogen. Mikrob yang mereputkan serpihan segar mengambil nitrogen dari tanah di bawahnya, kebanyakannya 8 hingga 15 cm teratas (OSU EC 1629). Kebanyakan akar durian berada dalam 45 cm teratas (Brown 1997). Apabila kayu reput, nitrogen itu dikembalikan perlahan-lahan.',
       'Siapa terjejas: pokok muda dan tanaman baharu. Pokok besar yang sudah mantap biasanya tidak terjejas, kerana akarnya lebih dalam dan ia menyimpan nitrogen (OSU).',
       'Periksa daun dahulu: kekurangan nitrogen menguningkan daun tua dahulu (UC IPM). Jika daun paling muda menguning dahulu, cari punca lain.'
     ],
