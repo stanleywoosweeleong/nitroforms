@@ -56,3 +56,38 @@
   dialog { padding: 24px; }
   .dialog-close { min-width: 44px; min-height: 44px; }
 }
+
+/* Large reading type applies at every viewport, including desktop-mode phones. */
+:root { --muted: #455547; }
+.hero p, .section-head p, .detail p, .card p, .stage-intro p,
+.lab-result p, .map-note, .field-note p, dialog p, dialog li, .source-link {
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+h3 { font-size: 22px; font-weight: 700; }
+h4, .field-note strong { font-size: 17px; font-weight: 700; }
+.detail .label, .card .label, .map-top, .tag { font-size: 14px; font-weight: 700; }
+.processes button, .chips button, .stage-buttons button,
+.tabs span, .primary, .quiet, label, select { font-size: 17px; font-weight: 600; }
+.processes button, .chips button, .quiet { min-height: 44px; }
+.node small { font-size: 15px; font-weight: 600; }
+footer p, #connection { font-size: 14px; }
+@media (max-width: 768px) {
+  .hero p, .section-head p, .detail p, .card p, .stage-intro p,
+  .lab-result p, .map-note, .field-note p, dialog p, dialog li, .source-link {
+    font-size: 20px;
+    line-height: 1.65;
+  }
+  h3 { font-size: 24px; }
+  h4, .field-note strong, label { font-size: 19px; }
+  .detail .label, .card .label, .map-top, .tag, .node small { font-size: 16px; }
+  .processes button, .chips button, .stage-buttons button, .primary, .quiet, select { font-size: 18px; }
+  .entry-nodes { flex-direction: column; }
+  .entry-nodes .node { padding: 14px; }
+  .hero-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-foot > span:last-child { grid-column: 1 / -1; }
+  .hero-foot small { font-size: 14px; }
+  footer p, #connection { font-size: 16px; }
+  header { flex-wrap: wrap; gap: 10px; }
+}

@@ -16,7 +16,7 @@ No build step or production dependencies. From the parent directory run `python 
 
 GitHub Pages can serve the repository root on `main`. All assets are local and relative to the project path. The dedicated manifest identity is `/nitroforms/`. Includes 192px and 512px icons, a maskable icon, SVG favicon and Apple touch icon.
 
-The service worker precaches the complete application; external sources need internet. Bump the cache version in `sw.js` when changing application assets. Old app caches are removed on activation. No analytics or user data collection.
+The service worker precaches the complete application; external sources need internet. Bump the cache version in `sw.js` when changing application assets. Online requests prefer fresh content and fall back to the offline cache. Old app caches are removed on activation, and existing app windows reload once when upgrading to show the new design. No analytics or user data collection.
 
 Content is educational, not a fertilizer prescription. Source links appear in the app; actual product labels and local agronomic recommendations take precedence. Soil lab categories are illustrative, not quantitative predictions.
 
