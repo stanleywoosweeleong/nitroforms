@@ -15,4 +15,5 @@ tabs.forEach(function(tab){ws.forEach(function(w){h+='<figure><figcaption>'+w+' 
 document.getElementById('row').innerHTML=h;
 function measure(){[].forEach.call(document.querySelectorAll('iframe'),function(f){try{var d=f.contentDocument,t=d.querySelector('.tabs'),cap=f.previousSibling;cap.textContent=(f.getAttribute('src').split('#tab=')[1]||'cycle')+' '+f.style.width+' · page '+d.documentElement.scrollHeight+' px · tabs at '+Math.round(t.getBoundingClientRect().top+f.contentWindow.scrollY)+' px';}catch(e){}});}
 setInterval(measure,1500);
+var y=+q.get('y')||0;if(y)setTimeout(function(){[].forEach.call(document.querySelectorAll('iframe'),function(f){try{f.contentWindow.scrollTo(0,y)}catch(e){}})},2500);
 </script></body></html>

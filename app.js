@@ -103,8 +103,17 @@ function renderTab(tab) {
   document.querySelectorAll('[data-tab]').forEach(x => { const on = x.dataset.tab === tab; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
   ({ cycle, forms: renderForms, growth, lab })[tab]();
   const nav = $('#explore'), btn = nav && nav.querySelector('.active');
-  if (btn && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = btn.offsetLeft - 16;
+  if (btn && nav.scrollWidth > nav.clientWidth) {
+    const l = btn.offsetLeft - nav.offsetLeft, r = l + btn.offsetWidth;
+    if (l < nav.scrollLeft) nav.scrollLeft = l - 12;
+    else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth + 28;
+  }
+  tabsEdge();
 }
+// The tab row fades at the right edge while more tabs are hidden there.
+function tabsEdge() { const nav = $('#explore'); if (nav) nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4); }
+if ($('#explore')) $('#explore').addEventListener('scroll', tabsEdge, { passive: true });
+window.addEventListener('resize', tabsEdge);
 // After a tab is chosen far down the page, bring the start of the new content under the sticky tab bar.
 function toPanelTop() {
   const nav = $('#explore'); if (!nav) return;
