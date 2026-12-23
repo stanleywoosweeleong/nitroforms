@@ -21,6 +21,8 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = u[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = u[el.dataset.i18nHtml]; });
   document.querySelectorAll('[data-i18n-label]').forEach(el => { el.setAttribute('aria-label', u[el.dataset.i18nLabel]); });
+  $('#sizeBtn').setAttribute('aria-label', u.size);
+  $('#shareBtn').setAttribute('aria-label', u.share);
   $('#lang').textContent = t.btn;
   $('#lang').setAttribute('aria-label', `${u.langBtn} (${t.btn})`);
 }
@@ -32,6 +34,7 @@ function setLang(l) {
   renderTab(currentTab);
   connectivity();
   if ($('#info').open) $('#info').close();
+  if ($('#shareDlg').open) $('#shareDlg').close();
   return true;
 }
 function showLangPick(on) {
@@ -62,14 +65,16 @@ function growth(n = 0) {
   const t = T(), g = t.growthTab, s = t.stages[n];
   $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}">0${i + 1} · ${x[1]}</button>`).join('')}</div><div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${s[0]}</h3><p>${s[2]}</p></div><article class="card"><span class="label">${g.enough}</span><h3>${g.enoughH}</h3><p>${s[3]}</p></article><article class="card"><span class="label">${g.little}</span><h3>${g.littleH}</h3><p>${s[4]}</p></article><article class="card"><span class="label">${g.much}</span><h3>${g.muchH}</h3><p>${s[5]}</p></article></div><p class="map-note"><strong>${t.ui.inTheField}</strong> ${s[6]}</p>`;
 }
+// Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
+const labPick = { source: 'urea', moisture: 'balanced' };
 function lab() {
   const L = T().lab;
-  const opts = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + `<div class="lab"><div class="controls"><label>${L.source}<select id="source">${opts(L.sources)}</select></label><label>${L.moisture}<select id="moisture">${opts(L.moistures)}</select></label><label>${L.temp} <output id="temp-out">20</output> °C<input id="temp" type="range" min="5" max="35" value="20"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div><article class="lab-result" id="lab-result" aria-live="polite"></article></div>`;
+  const group = (key, label, o) => `<div class="pick-group" role="group" aria-label="${label}"><span class="pick-label">${label}</span><div class="pick-row">${Object.entries(o).map(([k, v]) => `<button type="button" class="pick" data-lab="${key}" data-val="${k}" aria-pressed="${labPick[key] === k}">${v}</button>`).join('')}</div></div>`;
+  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + `<div class="lab"><div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">20</output> °C<input id="temp" type="range" min="5" max="35" value="20"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div><article class="lab-result" id="lab-result" aria-live="polite"></article></div>`;
   updateLab();
 }
 function updateLab() {
-  const L = T().lab, source = $('#source').value, m = $('#moisture').value, t = +$('#temp').value, p = +$('#ph').value;
+  const L = T().lab, source = labPick.source, m = labPick.moisture, t = +$('#temp').value, p = +$('#ph').value;
   $('#temp-out').value = t; $('#ph-out').value = p.toFixed(1);
   const speed = m === 'dry' || t < 10 ? 'Slow' : m === 'saturated' ? 'Oxygen-limited' : t >= 20 ? 'Active' : 'Moderate';
   const risk = [], notes = [];
@@ -107,9 +112,14 @@ document.addEventListener('click', e => {
     $('#detail').innerHTML = `<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3><div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`;
   }
   if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
+  if (b.dataset.lab) {
+    labPick[b.dataset.lab] = b.dataset.val;
+    document.querySelectorAll(`[data-lab="${b.dataset.lab}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+    updateLab();
+  }
   if (b.dataset.stage !== undefined) { growth(+b.dataset.stage); document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus(); }
 });
-$('#panel').addEventListener('input', e => { if (e.target.matches('input,select')) updateLab(); });
+$('#panel').addEventListener('input', e => { if (e.target.matches('input')) updateLab(); });
 $('#close-dialog').onclick = () => $('#info').close();
 $('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
 const SOURCE_URLS = ['https://extension.umn.edu/nitrogen/understanding-nitrogen-soils', 'https://extension.umn.edu/nitrogen/fertilizer-urea', 'https://extension.umn.edu/nitrogen', 'https://nutrientstewardship.org/'];
@@ -118,6 +128,40 @@ $('#sources').onclick = () => {
   const s = T().sources;
   showDialog(`<h2>${s.h}</h2><p>${s.intro}</p>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
+// ---- Aa: three text sizes, remembered ----
+const SIZE_KEY = 'nitroforms-textsize';
+function applySize(n) {
+  n = [0, 1, 2].includes(+n) ? +n : 0;
+  document.documentElement.dataset.textsize = n;
+  $('#sizeBtn').setAttribute('aria-pressed', n > 0);
+  return n;
+}
+let textSize = applySize(store.get(SIZE_KEY));
+$('#sizeBtn').onclick = () => { textSize = applySize((textSize + 1) % 3); store.set(SIZE_KEY, textSize); };
+
+// ---- Share box (Woo Brothers standard): offline QR, WhatsApp, copy link ----
+const APP_URL = 'https://stanleywoosweeleong.github.io/nitroforms/';
+const shareSay = (m, err) => { const el = $('#shareStatus'); el.classList.toggle('err', !!err); el.textContent = m; };
+$('#shareBtn').onclick = () => {
+  const u = T().ui;
+  $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(u.shareMsg + ' ' + APP_URL);
+  let native = false; try { native = !!navigator.share && window.top === window; } catch { }
+  $('#shareMore').hidden = !native; shareSay('');
+  $('#shareDlg').showModal();
+};
+$('#shareClose').onclick = () => $('#shareDlg').close();
+$('#shareDlg').addEventListener('click', e => { if (e.target === $('#shareDlg')) $('#shareDlg').close(); });
+$('#shareCopy').onclick = () => {
+  const u = T().ui;
+  const fallback = () => {
+    const el = $('#shareUrl'); el.focus(); const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    try { if (document.execCommand('copy')) { shareSay(u.copied); return; } } catch { }
+    shareSay(u.copyFail, true);
+  };
+  try { navigator.clipboard.writeText(APP_URL).then(() => shareSay(u.copied), fallback); } catch { fallback(); }
+};
+$('#shareMore').onclick = () => navigator.share({ title: document.title, text: T().ui.shareMsg, url: APP_URL }).catch(() => { });
+
 // Only offer installation when the browser confirms it is available.
 let installPrompt = null;
 const standaloneMode = window.matchMedia('(display-mode: standalone)');

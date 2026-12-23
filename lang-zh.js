@@ -15,6 +15,7 @@ I18N.zh = {
     noteTitle: '对的肥料，对的用量，对的时间，对的位置。',
     noteText: '氮的供应配合作物需要时，效果最好。先做土壤检测，算进所有氮的来源，再按照当地的作物建议施肥。',
     noteTag: '4R 原则', footer: '一点化学，更懂作物生长。', sourcesBtn: '资料来源与田间笔记 →', close: '关闭',
+    size: '文字大小', share: '分享', shareTitle: '分享这个软件', shareHint: '用手机相机扫描这个二维码，就能打开软件。', moreApps: '更多软件：', wa: '用 WhatsApp 分享', copy: '复制链接', more: '更多…', copied: '链接已复制。', copyFail: '无法复制。请长按上面的链接来复制。', shareMsg: 'Nitroforms：看看氮肥在土壤里怎么变化，根又怎么反应。免费，可离线使用：',
     ready: '准备就绪', online: '● 在线', offline: '● 离线模式', offlineReady: '● 可离线使用', offlineNo: '在线 · 无法设置离线',
     upside: '好处', watch: '注意', transformation: '转化过程', inField: '田间做法', inTheField: '田间做法：'
   },

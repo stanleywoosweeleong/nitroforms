@@ -4,6 +4,8 @@ An installable, offline-capable nitrogen field guide for agriculture, in 中文,
 
 On first launch the app asks for a language (中文 / English / Malay) and remembers it; the header button shows the current language (中文 / EN / BM) and reopens the picker. All words live in `lang-zh.js`, `lang-en.js` and `lang-ms.js` with identical keys and array order.
 
+The header row also holds Aa (three text sizes, remembered) and Share. The share box follows the Woo Brothers standard: offline QR code (made with `python3 tools/make_qr.py https://stanleywoosweeleong.github.io/nitroforms/ index.html qr.svg`, needs `pip install segno`), WhatsApp text in the current language, Copy link, and "More apps: Woo Brothers · woobrothers.my". The WhatsApp link preview uses `icons/nitroforms-og-image.png`. The install button sits in the share box when the browser offers installation.
+
 Live: https://stanleywoosweeleong.github.io/nitroforms/
 
 ## Explore

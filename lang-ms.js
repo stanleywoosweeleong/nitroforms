@@ -15,6 +15,7 @@ I18N.ms = {
     noteTitle: 'Sumber betul. Kadar betul. Masa betul. Tempat betul.',
     noteText: 'Nitrogen paling berkesan apabila bekalan sepadan dengan keperluan tanaman. Mulakan dengan ujian tanah, kira semua sumber N dan ikut cadangan tanaman tempatan.',
     noteTag: 'PRINSIP 4R', footer: 'Sedikit kimia. Lebih faham tentang pertumbuhan.', sourcesBtn: 'Sumber & nota ladang →', close: 'Tutup',
+    size: 'Saiz teks', share: 'Kongsi', shareTitle: 'Kongsi aplikasi ini', shareHint: 'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.', moreApps: 'Aplikasi lain:', wa: 'Kongsi di WhatsApp', copy: 'Salin pautan', more: 'Lagi…', copied: 'Pautan disalin.', copyFail: 'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalinnya.', shareMsg: 'Nitroforms: lihat bagaimana baja nitrogen berubah dalam tanah dan apa yang akar lakukan. Percuma, boleh digunakan di luar talian:',
     ready: 'Sedia untuk diterokai', online: '● Dalam talian', offline: '● Mod luar talian', offlineReady: '● Sedia di luar talian', offlineNo: 'Dalam talian · tetapan luar talian tidak tersedia',
     upside: 'KEBAIKAN', watch: 'BERHATI-HATI', transformation: 'PERUBAHAN', inField: 'DI LADANG', inTheField: 'Di ladang:'
   },
