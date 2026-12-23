@@ -64,7 +64,7 @@ function renderForms(filter = 'All') {
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
   const t = T(), g = t.growthTab, s = t.stages[n];
-  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key-n"></span>${g.legendN}<span class="key-k"></span>${g.legendK}</figcaption></figure>
+  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
 <div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}">${i + 1} · ${x[1]}</button>`).join('')}</div>
 <div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p><div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
