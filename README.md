@@ -1,0 +1,24 @@
+# Nitroforms
+
+An installable, offline-capable nitrogen field guide for agriculture.
+
+Live: https://stanleywoosweeleong.github.io/nitroforms/
+
+## Explore
+- Four major soil N pools, nine transformations, environmental losses and uptake.
+- Nine fertilizer sources with typical analyses, benefits and risks.
+- Establishment, vegetative, flowering and maturity guidance.
+- Interactive qualitative soil lab with source, moisture, temperature and pH controls.
+- Linked extension references and practical 4R stewardship context.
+
+## Run
+No build step or production dependencies. From the parent directory run `python -m http.server 3000 --bind 0.0.0.0`, then open `/nitroforms/`. HTTPS or localhost is required for service workers.
+
+GitHub Pages can serve the repository root on `main`. All assets are local and relative to the project path. The dedicated manifest identity is `/nitroforms/`. Includes 192px and 512px icons, a maskable icon, SVG favicon and Apple touch icon.
+
+The service worker precaches the complete application; external sources need internet. Bump the cache version in `sw.js` when changing application assets. Old app caches are removed on activation. No analytics or user data collection.
+
+Content is educational, not a fertilizer prescription. Source links appear in the app; actual product labels and local agronomic recommendations take precedence. Soil lab categories are illustrative, not quantitative predictions.
+
+## Browser verification
+With Playwright available and a local server running, run `node tests/browser.cjs`. Set `CHROMIUM_PATH` to an existing Chromium executable if needed, and `APP_URL` to override `http://localhost:3000/nitroforms/`. The check covers transformations, fertilizer filtering, growth stages, soil scenarios, dialogs, offline navigation, manifest and mobile overflow.
