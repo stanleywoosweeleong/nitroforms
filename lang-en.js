@@ -98,6 +98,20 @@ I18N.en = {
     none: 'Even favorable conditions do not guarantee efficient uptake. Match supply to crop demand.',
     note: 'Illustrative categories, not measured rates or loss percentages. Soil texture, weather, crop, carbon supply, placement and inhibitors also matter. Saturation affects different processes differently.'
   },
+  chain: {
+    h: 'From nitrogen to protein, and back', sub: 'Nitrogen, amino acids, peptides and protein are one chain, from the smallest piece to the largest.',
+    alt: 'Top: a nitrogen atom, one amino acid, a short peptide chain and a long folded protein. Bottom, in the soil: microbes break protein into peptides and amino acids, then into ammonium and nitrate, which the root takes up.',
+    items: [
+      ['Nitrogen (N):', 'the element, one atom. Every amino acid has at least one, in its amino group (NH₂).'],
+      ['Amino acid:', 'a small molecule built around that nitrogen, with carbon, hydrogen and oxygen.'],
+      ['Peptide:', 'a short chain of amino acids joined by peptide bonds.'],
+      ['Protein:', 'a long, folded chain of amino acids, as in leaves, fish and seeds.']
+    ],
+    back: 'In the soil the chain runs backwards: microbes break protein into peptides and amino acids, then into NH₄⁺, and other microbes turn that into NO₃⁻ (mineralization and nitrification above). Roots can take in some amino acids directly, but in farm soil microbes take up most of them within hours and release NH₄⁺. Roots still get most of their nitrogen as NH₄⁺ and NO₃⁻.',
+    faaH: 'Where fish amino acid (FAA) fits',
+    faa: 'FAA is a farm brew, not one substance: fish and brown sugar, about 1 to 1 by weight, fermented for 2 to 6 months. The fish protein breaks down into peptides and free amino acids. Batches differ a lot. A Thai study found fermented fish fertiliser salty: a strong mix (1:100) raised sodium in lettuce and in the soil, while 1:500 or weaker did not raise sodium in the plants.',
+    faaDo: 'Use FAA as a small extra: about 1 mL in 1 L of water (1:1,000), sprayed in the cool of morning or evening, and not while the tree is flowering or carrying fruit. Keep giving the compound fertiliser from the calendar, because FAA does not replace it.'
+  },
   sources: {
     h: 'Sources', intro: 'This guide uses Malaysian, Thai and Indonesian government sources, tropical university studies and FAO. Amounts per tree are examples from the Thai Department of Agriculture for bearing durian trees; always check the bag label.',
     nH: 'Durian nitrogen and fertilisers',
@@ -117,6 +131,16 @@ I18N.en = {
       'UF/IFAS · Mango growing in the Florida home landscape (excess N and internal breakdown)',
       'Brown 1997, IPGRI · Durio: a bibliographic review (durian roots: 72–87% in top 45 cm)',
       'University of Minnesota Extension · Understanding nitrogen in soils'
+    ],
+    chainH: 'Amino acids, peptides and fish amino acid',
+    chainLinks: [
+      'LibreTexts Microbiology · Amino acids (amino group, peptide bonds, proteins)',
+      'Weinert et al. 2014, University of Hawaiʻi CTAHR · Natural Farming: Fish Amino Acid (1:1 fish and brown sugar, 2–6 months, 1:1,000)',
+      'Gauthankar et al. 2021, Scientific Reports · Amino acids in fish silage',
+      'Colla et al. 2017, Frontiers in Plant Science · Protein hydrolysates (peptides and free amino acids, from fish by-products too)',
+      'Sukitprapanon 2026, Waste · Fermented fish fertiliser on tropical sandy soil, Thailand (salt at strong mixes)',
+      'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Uptake of organic nitrogen by plants',
+      'Jones et al. 2013, New Phytologist · Wheat roots and soil bacteria competing for amino acid nitrogen'
     ],
     soilH: 'Under one tree, all at once',
     readH: 'Read the field, not just the leaf.', readP: 'Yellowing is not a diagnosis on its own. Waterlogging, root damage, pests and natural leaf ageing can look like nitrogen shortage. Check drainage and roots before adding more nitrogen.',

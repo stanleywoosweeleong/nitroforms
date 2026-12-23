@@ -96,6 +96,20 @@ I18N.ms = {
     none: 'Keadaan yang baik pun tidak menjamin pengambilan yang cekap. Padankan bekalan dengan keperluan tanaman.',
     note: 'Kategori gambaran sahaja, bukan kadar yang diukur atau peratus kehilangan. Tekstur tanah, cuaca, tanaman, bekalan karbon, kedudukan baja dan perencat juga penting. Tanah tepu air memberi kesan berbeza kepada setiap proses.'
   },
+  chain: {
+    h: 'Dari nitrogen ke protein, dan kembali', sub: 'Nitrogen, asid amino, peptida dan protein ialah satu rantai, dari kepingan terkecil hingga terbesar.',
+    alt: 'Atas: satu atom nitrogen, satu asid amino, rantai peptida pendek dan protein yang panjang dan berlipat. Bawah, dalam tanah: mikrob memecahkan protein kepada peptida dan asid amino, kemudian kepada ammonium dan nitrat yang diserap akar.',
+    items: [
+      ['Nitrogen (N):', 'unsur, satu atom. Setiap asid amino ada sekurang-kurangnya satu, dalam kumpulan amino (NH₂).'],
+      ['Asid amino:', 'molekul kecil yang dibina di sekeliling nitrogen itu, bersama karbon, hidrogen dan oksigen.'],
+      ['Peptida:', 'rantai pendek asid amino yang disambung oleh ikatan peptida.'],
+      ['Protein:', 'rantai asid amino yang panjang dan berlipat, seperti dalam daun, ikan dan biji.']
+    ],
+    back: 'Dalam tanah rantai ini berjalan ke belakang: mikrob memecahkan protein kepada peptida dan asid amino, kemudian kepada NH₄⁺, dan mikrob lain menukarnya kepada NO₃⁻ (mineralisasi dan nitrifikasi di atas). Akar boleh menyerap sebahagian asid amino terus, tetapi dalam tanah ladang mikrob mengambil kebanyakannya dalam beberapa jam dan melepaskan NH₄⁺. Akar masih mendapat kebanyakan nitrogen sebagai NH₄⁺ dan NO₃⁻.',
+    faaH: 'Di mana asid amino ikan (FAA)',
+    faa: 'FAA ialah cecair yang dibancuh di ladang, bukan satu bahan: ikan dan gula perang kira-kira 1 berbanding 1 mengikut berat, diperam 2 hingga 6 bulan. Protein ikan pecah menjadi peptida dan asid amino bebas. Setiap kelompok sangat berbeza. Satu kajian di Thailand mendapati baja ikan yang diperam itu masin: campuran pekat (1:100) menaikkan natrium dalam daun salad dan dalam tanah, manakala 1:500 atau lebih cair tidak menaikkan natrium dalam pokok.',
+    faaDo: 'Gunakan FAA sebagai tambahan kecil: kira-kira 1 mL dalam 1 L air (1:1,000), sembur pada pagi atau petang yang sejuk, dan jangan semasa pokok berbunga atau berbuah. Teruskan baja sebatian dalam kalendar, kerana FAA tidak menggantikannya.'
+  },
   sources: {
     h: 'Sumber rujukan', intro: 'Panduan ini menggunakan sumber kerajaan Malaysia, Thailand dan Indonesia, kajian universiti tropika dan FAO. Kadar sepokok ialah contoh daripada Jabatan Pertanian Thailand untuk pokok durian berbuah; sentiasa semak label beg.',
     nH: 'Nitrogen dan baja durian',
@@ -115,6 +129,16 @@ I18N.ms = {
       'UF/IFAS · Penanaman mangga (N berlebihan dan kerosakan isi buah)',
       'Brown 1997, IPGRI · Durio: kajian bibliografi (akar durian: 72–87% dalam 45 cm atas)',
       'University of Minnesota Extension · Memahami nitrogen dalam tanah'
+    ],
+    chainH: 'Asid amino, peptida dan asid amino ikan',
+    chainLinks: [
+      'LibreTexts Microbiology · Asid amino (kumpulan amino, ikatan peptida, protein; Inggeris)',
+      'Weinert et al. 2014, University of Hawaiʻi CTAHR · Natural Farming: Fish Amino Acid (ikan dan gula perang 1:1, 2–6 bulan, 1:1,000; Inggeris)',
+      'Gauthankar et al. 2021, Scientific Reports · Asid amino dalam silaj ikan (Inggeris)',
+      'Colla et al. 2017, Frontiers in Plant Science · Hidrolisat protein (peptida dan asid amino bebas, juga daripada sisa ikan; Inggeris)',
+      'Sukitprapanon 2026, Waste · Baja ikan diperam pada tanah berpasir tropika, Thailand (masin pada campuran pekat; Inggeris)',
+      'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Penyerapan nitrogen organik oleh tumbuhan (Inggeris)',
+      'Jones et al. 2013, New Phytologist · Akar gandum dan bakteria tanah berebut nitrogen asid amino (Inggeris)'
     ],
     soilH: 'Di bawah satu pokok, serentak',
     readH: 'Lihat seluruh ladang, bukan daun sahaja.', readP: 'Daun kuning sahaja bukan diagnosis. Tanah bertakung air, akar rosak, perosak dan penuaan daun biasa boleh kelihatan seperti kekurangan nitrogen. Periksa saliran dan akar sebelum menambah nitrogen.',

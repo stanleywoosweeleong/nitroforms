@@ -62,8 +62,13 @@ function cycle() {
   const map = NARROW()
     ? `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}${chips}${card}<p class="map-note">${c.note1}</p><p class="map-note">${c.note2}</p></div>`
     : `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}<p class="map-note">${c.note1}</p>${chips}<p class="map-note">${c.note2}</p></div>${card}`;
-  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout">${map}</div>` + soilScene();
+  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout">${map}</div>` + chainSection() + soilScene();
   pathLight(['ammonium', 'nitrate'], ['nitrify']);
+}
+// Nitrogen → amino acid → peptide → protein, how the soil runs it backwards, and where fish amino acid fits.
+function chainSection() {
+  const c = T().chain;
+  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><figure class="chain-fig">${chainArt(c.alt)}</figure><div><ul class="chain-list">${c.items.map(([t, x]) => `<li><b>${t}</b> ${x}</li>`).join('')}</ul><p class="chain-back">${c.back}</p></div></div><details class="chain-faa"${WIDE() ? ' open' : ''}><summary>${c.faaH}</summary><div class="chain-faa-body">${faaArt()}<p>${c.faa}</p></div></details><p class="soil-do chain-do"><strong>${T().soil.do}</strong> ${c.faaDo}</p></section>`;
 }
 // Light up the boxes and arrows a choice involves, so the diagram itself shows what changed.
 const FORM_PATH = { organic: [['organic', 'ammonium'], ['down']], urea: [['urea', 'ammonium'], ['down']], ammonium: [['ammonium', 'nitrate'], ['nitrify']], nitrate: [['nitrate'], []] };
@@ -200,10 +205,19 @@ const SOURCE_URLS = [
   'https://cgspace.cgiar.org/server/api/core/bitstreams/386717c0-b971-43e3-8fe5-6648eb86a75b/content',
   'https://extension.umn.edu/nitrogen/understanding-nitrogen-soils'
 ];
+const CHAIN_SOURCE_URLS = [
+  'https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Boundless)/02:_Chemistry/2.05:_Organic_Compounds/2.5.04:_Amino_Acids',
+  'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/sa-12.pdf',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC8316558/',
+  'https://www.frontiersin.org/articles/10.3389/fpls.2017.02202/full',
+  'https://www.mdpi.com/2813-0391/4/3/29',
+  'https://pubmed.ncbi.nlm.nih.gov/19210725/',
+  'https://research.bangor.ac.uk/portal/files/7451008/PDB612-00.pdf'
+];
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';

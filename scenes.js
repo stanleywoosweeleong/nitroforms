@@ -209,3 +209,61 @@ function condArt(k) {
   };
   return `<svg class="cond-icon cond-art" viewBox="0 0 ${W} ${H}" aria-hidden="true">${(art[k] || '') + end}</svg>`;
 }
+
+// ---------- 6. Nitrogen → amino acid → peptide → protein, and back again in the soil ----------
+// Top row: how living things build protein from nitrogen. Bottom row: microbes take it apart in
+// the soil until roots get NH₄⁺ and NO₃⁻ (Näsholm et al. 2009; Jones et al. 2013).
+const BEAD = ['#d6b04a', '#6f9fc2', '#c9705a', '#8fb36a', '#b58ac9'];
+const nAtom = (x, y, r = 15) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#1f3f7a"/><text x="${x}" y="${y + r * .42}" text-anchor="middle" font-size="${r * 1.2}" font-weight="800" fill="#fff">N</text></g>`;
+const bead = (x, y, i, r = 9) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${BEAD[i % 5]}" stroke="#5a5040" stroke-width="1.4"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .32}" fill="#1f3f7a"/></g>`;
+const chainOf = pts => `<path d="M${pts.map(p => p.slice(0, 2).join(' ')).join(' L')}" stroke="#5a5040" stroke-width="2.4" fill="none"/>` + pts.map(([x, y], i) => bead(x, y, i, 7.5)).join('');
+function chainArt(label) {
+  const W = 340, H = 236, G = 118, a = uid('ch'), o = uid('cho'), g2 = uid('chg');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(o, C.no3)}${arrowDef(g2, C.nh4)}</defs>`;
+  // Top row on a pale panel: build up.
+  s += `<rect width="${W}" height="${G}" fill="#f4f6ec"/>`;
+  s += nAtom(26, 50);
+  s += arr('M46 50 H64', C.ink, a, 2.6);
+  s += bead(84, 50, 0, 13);
+  s += arr('M102 50 H120', C.ink, a, 2.6);
+  s += chainOf([[134, 50], [150, 42], [166, 50], [182, 42], [198, 50]]);
+  s += arr('M212 50 H228', C.ink, a, 2.6);
+  // Protein: a long folded chain.
+  const coilPts = (cx, cy, rx, ry, n, turns) => { const c = []; for (let k = 0; k < n; k++) { const t = k / (n - 1) * Math.PI * turns, f = 1 - k / (n * 2.2); c.push([Math.round(cx + rx * Math.cos(t) * f), Math.round(cy + ry * Math.sin(t) * f)]); } return c; };
+  s += chainOf(coilPts(286, 50, 38, 26, 13, 2.6));
+  // Small pictures of where protein is found: a leaf and a fish.
+  s += `<ellipse cx="250" cy="98" rx="13" ry="6" fill="#5f8a45" transform="rotate(-20 250 98)"/><g transform="translate(300 98)"><ellipse rx="15" ry="7" fill="#8aa2b4"/><path d="M13 0 l10 -7 v14 Z" fill="#8aa2b4"/><circle cx="-8" cy="-2" r="1.8" fill="#183f33"/></g>`;
+  // Bottom row in the soil: broken down again.
+  s += ground(W, H, G).replace(/<rect width="340" height="118" fill="#eef3e4"\/>/, '');
+  s += chainOf(coilPts(32, 150, 21, 16, 9, 2.4));
+  s += microbes([[40, 184, 20], [96, 176, -15]]);
+  s += arr('M66 150 H80', C.ink, a, 2.6);
+  s += chainOf([[90, 150], [104, 143], [118, 150]]);
+  s += arr('M128 150 H140', C.ink, a, 2.6);
+  s += bead(152, 150, 2, 9);
+  s += arr('M164 150 H172', C.ink, a, 2.6);
+  s += ion(202, 150, 'NH₄⁺', C.nh4) + arr('M230 150 H244', C.ink, a, 2.6) + ion(276, 150, 'NO₃⁻', C.no3);
+  // Root at the bottom right takes mostly NH₄⁺ and NO₃⁻; a thin dashed line for the few amino acids.
+  s += `<path d="M206 ${H} Q236 206 336 196" stroke="${C.root}" stroke-width="10" fill="none" stroke-linecap="round"/><g stroke="${C.root}" stroke-width="1.8">${[[250, 205], [276, 201], [302, 198]].map(([x, y]) => `<path d="M${x} ${y} l-4 -10 M${x + 6} ${y} l4 9"/>`).join('')}</g>`;
+  s += arr('M206 166 L228 204', C.nh4, g2, 3) + arr('M280 166 L286 192', C.no3, o, 3) + arr('M156 162 L210 214', '#9c9488', a, 1.6, '4 4');
+  return svg('sc-art chain-art', `0 0 ${W} ${H}`, s, label);
+}
+// Fish amino acid: fish and brown sugar about 1:1 by weight, fermented 2–6 months, the liquid
+// used at about 1:1,000 (Weinert et al. 2014, CTAHR SA-12). The liquid holds peptides and free amino acids.
+function faaArt() {
+  const W = 340, H = 130, a = uid('fa2');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect width="${W}" height="${H}" fill="#f4f6ec"/>`;
+  // Fish and sugar → jar.
+  s += `<g transform="translate(34 40)"><ellipse rx="22" ry="10" fill="#8aa2b4"/><path d="M20 0 l13 -10 v20 Z" fill="#8aa2b4"/><circle cx="-12" cy="-3" r="2.2" fill="#183f33"/></g>`;
+  s += `<path d="M14 96 Q34 70 54 96 Z" fill="#7a4a22"/><g fill="#9a6232">${[[24, 92], [34, 86], [44, 92]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" rx="1"/>`).join('')}</g>`;
+  s += `<text x="34" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#14261f">1 : 1</text>`;
+  s += arr('M70 66 H90', C.ink, a, 2.6);
+  // Jar with liquid holding short chains and single beads.
+  s += `<rect x="100" y="18" width="80" height="100" rx="12" fill="#fffef8" stroke="#8b8b80" stroke-width="2.4"/><rect x="104" y="46" width="72" height="68" rx="9" fill="#c9a85c" opacity=".55"/><rect x="108" y="10" width="64" height="12" rx="4" fill="#8b8b80"/>`;
+  s += chainOf([[116, 66], [128, 60], [140, 66], [152, 60]]) + chainOf([[126, 96], [138, 90], [150, 96]]) + bead(162, 82, 3, 7) + bead(118, 84, 1, 7) + bead(160, 104, 4, 7);
+  s += arr('M190 66 H210', C.ink, a, 2.6);
+  // Sprayer and the mix: about 1 mL in 1 L.
+  s += `<g transform="translate(222 22)"><rect x="0" y="18" width="34" height="66" rx="8" fill="#5f8fc0"/><path d="M8 18 v-10 h26 l14 -4" stroke="#3e5f80" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#7fb1cf">${[[58, 0], [64, 8], [58, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g></g>`;
+  s += `<text x="296" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#14261f">1 : 1000</text><text x="296" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6150">1 mL / 1 L</text>`;
+  return svg('sc-art faa-art', `0 0 ${W} ${H}`, s);
+}
