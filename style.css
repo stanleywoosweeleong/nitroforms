@@ -203,3 +203,4 @@ html:lang(zh-Hans) h1{font-family:system-ui,-apple-system,"PingFang SC","Microso
 .soil-pop-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;font-size:30px;line-height:1;color:var(--ink)}
 .soil-figure{max-height:none}
 @media(min-width:1101px){.soil-figure{max-height:calc(100vh - 24px);overflow:auto}}
+html:lang(zh-Hans) h1 em{font-style:normal}
