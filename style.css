@@ -456,3 +456,21 @@ h2{font-weight:700;letter-spacing:-.3px}
   .entry-nodes .node,.flow>.node{width:100%;min-height:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 6px}
   .node strong,.entry-nodes .node strong{font-size:20px;line-height:1.2}
 }
+
+/* One font for all text: system fonts carry proper ₂ ₃ ₄ ⁺ ⁻ glyphs, so formulas in sentences sit on the line. */
+body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans",sans-serif}
+/* Tap feedback in the nitrogen pathway. */
+.flow .node{transition:box-shadow .25s,border-color .25s,background .25s}
+.flow .node.hl:not(.selected){border:2px solid #c27642;background:#fbf1e6;box-shadow:0 0 0 3px #c2764233}
+.flow .node.selected{box-shadow:0 0 0 3px #c2764255}
+.flow .arrow{transition:color .25s,transform .25s}
+.flow .arrow.hl{color:#c27642;font-weight:800}
+.flow .entry-nodes+.arrow.hl::before{color:#c27642}
+.processes button{transition:background .2s,color .2s,border-color .2s}
+.processes button.active{background:var(--ink);border-color:var(--ink);color:#fffef8}
+.processes button.active::before{content:"✓ "}
+#detail{scroll-margin-top:84px;scroll-margin-bottom:12px}
+.cycle-map>.detail{margin:14px 0 4px;border:2px solid var(--ink)}
+@keyframes detailFlash{0%{background:#f6dcc2;border-color:#c27642}100%{background:#fffef8}}
+.detail.flash{animation:detailFlash .9s ease-out}
+@media (prefers-reduced-motion:reduce){.detail.flash{animation:none}}

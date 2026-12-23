@@ -52,10 +52,35 @@ $('#lang').onclick = () => showLangPick(true);
 // ---- Rendering ----
 function heading(title, sub, tag) { return `<div class="section-head"><div><h2>${title.replace(/[。.]$/, '')}</h2><p>${sub}</p></div><span class="tag">${tag}</span></div>`; }
 function detail(f) { const u = T().ui; return `<span class="label">${f.label}</span><h3>${f.name}</h3><div class="formula">${f.formula}</div><p>${f.text}</p><div class="benefit"><h4>${u.upside}</h4><p>${f.good}</p></div><div class="risk"><h4>${u.watch}</h4><p>${f.risk}</p></div>`; }
+const NARROW = () => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
 function cycle() {
   const t = T(), c = t.cycle, forms = t.forms;
-  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout"><div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div><div class="flow"><div class="entry-nodes">${forms.slice(0, 2).map(f => `<button class="node" data-form="${f.id}" aria-pressed="false"><strong>${f.id === 'organic' ? c.organic : f.formula}</strong><small>${f.id === 'organic' ? c.mineral : c.hydro}</small></button>`).join('')}</div><span class="arrow" aria-hidden="true">→</span>${forms.slice(2).map((f, i) => `${i ? '<span class="arrow" aria-hidden="true">→</span>' : ''}<button class="node ${i === 0 ? 'selected' : ''}" data-form="${f.id}" aria-pressed="${i === 0}"><strong>${f.formula}</strong><small>${f.name}</small></button>`).join('')}</div><p class="map-note">${c.note1}</p><h4>${c.exploreH}</h4><div class="processes">${t.processes.map((p, i) => `<button data-process="${i}" aria-pressed="false">${p[0]} →</button>`).join('')}</div><p class="map-note">${c.note2}</p></div><article class="detail" id="detail" aria-live="polite">${detail(forms[2])}</article></div>` + soilScene();
+  const flow = `<div class="flow"><div class="entry-nodes">${forms.slice(0, 2).map(f => `<button class="node" data-form="${f.id}" aria-pressed="false"><strong>${f.id === 'organic' ? c.organic : f.formula}</strong><small>${f.id === 'organic' ? c.mineral : c.hydro}</small></button>`).join('')}</div><span class="arrow" data-arrow="down" aria-hidden="true">→</span>${forms.slice(2).map((f, i) => `${i ? '<span class="arrow" data-arrow="nitrify" aria-hidden="true">→</span>' : ''}<button class="node ${i === 0 ? 'selected' : ''}" data-form="${f.id}" aria-pressed="${i === 0}"><strong>${f.formula}</strong><small>${f.name}</small></button>`).join('')}</div>`;
+  const chips = `<h4>${c.exploreH}</h4><div class="processes">${t.processes.map((p, i) => `<button data-process="${i}" aria-pressed="false">${p[0]} →</button>`).join('')}</div>`;
+  const card = `<article class="detail" id="detail" aria-live="polite">${detail(forms[2])}</article>`;
+  // Phones: the explanation sits right under the boxes and buttons that change it, so a tap shows its result where the eye already is.
+  const map = NARROW()
+    ? `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}${chips}${card}<p class="map-note">${c.note1}</p><p class="map-note">${c.note2}</p></div>`
+    : `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}<p class="map-note">${c.note1}</p>${chips}<p class="map-note">${c.note2}</p></div>${card}`;
+  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout">${map}</div>` + soilScene();
+  pathLight(['ammonium', 'nitrate'], ['nitrify']);
 }
+// Light up the boxes and arrows a choice involves, so the diagram itself shows what changed.
+const FORM_PATH = { organic: [['organic', 'ammonium'], ['down']], urea: [['urea', 'ammonium'], ['down']], ammonium: [['ammonium', 'nitrate'], ['nitrify']], nitrate: [['nitrate'], []] };
+const PROCESS_PATH = [[['urea', 'ammonium'], ['down']], [['organic', 'ammonium'], ['down']], [['ammonium', 'nitrate'], ['nitrify']], [['ammonium', 'nitrate'], []], [['ammonium', 'nitrate', 'organic'], []], [['urea', 'ammonium'], []], [['nitrate'], []], [['nitrate'], []], [['ammonium'], []]];
+function pathLight(nodes, arrows) {
+  document.querySelectorAll('.flow .node').forEach(n => n.classList.toggle('hl', nodes.includes(n.dataset.form)));
+  document.querySelectorAll('.flow .arrow').forEach(a => a.classList.toggle('hl', arrows.includes(a.dataset.arrow)));
+}
+function showDetail(html) {
+  const d = $('#detail'); if (!d) return;
+  d.innerHTML = html;
+  d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+  const r = d.getBoundingClientRect(), nav = $('#explore'), top = nav ? nav.getBoundingClientRect().bottom : 0;
+  if (r.top < top || r.top > window.innerHeight - 120) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+let lastNarrow = NARROW();
+window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') cycle(); } });
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
@@ -129,13 +154,15 @@ document.addEventListener('click', e => {
   if (b.dataset.form) {
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', false); });
-    $('#detail').innerHTML = detail(t.forms.find(x => x.id === b.dataset.form));
+    const fp = FORM_PATH[b.dataset.form] || [[b.dataset.form], []]; pathLight(fp[0], fp[1]);
+    showDetail(detail(t.forms.find(x => x.id === b.dataset.form)));
   }
   if (b.dataset.process !== undefined) {
     const p = t.processes[+b.dataset.process];
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', false); });
-    $('#detail').innerHTML = `<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3><div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`;
+    const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
+    showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3><div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
   }
   if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
   if (b.dataset.lab) {
