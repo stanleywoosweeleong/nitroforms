@@ -8,6 +8,7 @@ Live: https://stanleywoosweeleong.github.io/nitroforms/
 - Four major soil N pools, nine transformations, environmental losses and uptake.
 - Nine fertilizer sources with typical analyses, benefits and risks.
 - Establishment, vegetative, flowering and maturity guidance.
+- A soil-and-root drawing with nine nitrogen processes happening at once, plus how roots and the tree respond to moist, dry, rainy, waterlogged, acid and heaped-fertiliser conditions.
 - Interactive qualitative soil lab with source, moisture, temperature and pH controls.
 - Linked extension references and practical 4R stewardship context.
 
