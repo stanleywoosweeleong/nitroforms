@@ -1,0 +1,181 @@
+// More teaching pictures, built on the helpers in scenes.js (C, uid, ion, arrowDef, arr, prills,
+// microbes, raindrops, wisps, leaf, badge, svg, ground, bead, chainOf).
+// 1. Two animated scenes on ammonium harm to roots (CSS keyframes, paused off screen, a still
+//    picture under prefers-reduced-motion). 2. Wood-chip mulch and nitrogen. 3. Free versus total
+//    amino acids on a label. 4. Why calcium is sprayed, held by amino acids.
+// No words inside the drawings: only formulas, symbols and ✓/✗. Each picture shows only what a
+// sourced line in lang-*.js says.
+
+const CA = '#7b5aa6', HPLUS = '#b8452e';
+// A tiny repeatable "random" so the dots land in the same places on every load.
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+// One moving dot. kind: in (moves to the root and fades), bounce (goes towards the root and back),
+// out (leaves the root). z: 0 far … 2 near, for depth.
+function dot(x, y, dx, dy, col, z, kind, dur, del) {
+  const r = (2.6 + z * 1.5).toFixed(1), fo = (.45 + z * .27).toFixed(2);
+  return `<circle class="mv ${kind}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" fill-opacity="${fo}" stroke="#fffef8" stroke-width="${z > 1 ? 1.2 : 0}" style="--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;--d:${dur.toFixed(2)}s;--del:-${del.toFixed(2)}s"/>`;
+}
+const rootPath = (d, w, col = C.root, cls = '') => `<path${cls ? ` class="${cls}"` : ''} d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+
+// ---- Ammonium at the root: healthy root (left) beside a root given too much NH₄⁺ (right) ----
+// Esteban et al. 2016; Xie et al. 2025: high NH₄⁺ stops primary and lateral root elongation,
+// lowers K⁺/Ca²⁺/Mg²⁺ uptake and acidifies the root zone (H⁺ release).
+function nh4RootArt(label) {
+  const W = 360, H = 236, top = 58, a = uid('nr'), st = uid('ns'), gTop = uid('ng');
+  const rnd = rng(7);
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(st, HPLUS)}<linearGradient id="${gTop}" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc2"/><stop offset="1" stop-color="#d8c39c"/></linearGradient></defs>`;
+  // Legend strip.
+  s += `<rect width="${W}" height="${top - 14}" fill="${C.sky}"/>${ion(40, 20, 'NH₄⁺', C.nh4, 13)}${ion(102, 20, 'NO₃⁻', C.no3, 13)}${ion(154, 20, 'H⁺', HPLUS, 13)}${ion(240, 20, 'K⁺ Ca²⁺ Mg²⁺', CA, 13)}`;
+  // A block of soil drawn with a top and a side face, for depth.
+  const d = uid('np');
+  s += `<defs><pattern id="${d}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${C.soil}"/><circle cx="4" cy="5" r="1.7" fill="${C.dot}"/><circle cx="12" cy="12" r="1.4" fill="${C.dot2}"/></pattern></defs>`;
+  s += `<path d="M8 ${top} L28 ${top - 14} H352 L332 ${top} Z" fill="url(#${gTop})" stroke="${C.dot2}" stroke-width="1.5"/>`;
+  s += `<rect x="8" y="${top}" width="324" height="${H - top - 6}" fill="url(#${d})" stroke="${C.dot2}" stroke-width="1.5"/>`;
+  s += `<path d="M332 ${top} L352 ${top - 14} V${H - 20} L332 ${H - 6} Z" fill="#b8956a" stroke="${C.dot2}" stroke-width="1.5"/>`;
+  s += `<g stroke="#6f9a4f" stroke-width="2.4" stroke-linecap="round">${[40, 70, 120, 150, 200, 232, 280, 312].map(x => `<path d="M${x} ${top - 3} l-3 -8 M${x + 4} ${top - 3} l2 -9"/>`).join('')}</g>`;
+  s += `<path d="M170 ${top + 6} V${H - 10}" stroke="#fffef8" stroke-width="3" stroke-dasharray="6 6" opacity=".8"/>`;
+  // Faint far roots behind, for depth.
+  s += `<g opacity=".25">${rootPath(`M128 ${top} C130 110 124 150 128 190`, 5)}${rootPath(`M300 ${top} C302 84 298 96 300 104`, 5)}</g>`;
+  // Left: healthy root, main root reaches deep, side roots long, tip keeps growing.
+  s += rootPath(`M88 ${top} C90 100 84 150 88 196`, 9);
+  s += rootPath('M88 100 Q60 112 38 140', 5) + rootPath('M88 126 Q118 140 140 166', 5) + rootPath('M88 160 Q64 172 48 200', 5);
+  s += `<path class="grow" d="M88 194 L89 222" stroke="${C.root}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="30"/>`;
+  s += `<g stroke="${C.root}" stroke-width="1.3" opacity=".7">${[110, 130, 150, 170, 186].map(y => `<path d="M88 ${y} l-6 3 M88 ${y + 6} l6 3"/>`).join('')}</g>`;
+  // Right: too much NH₄⁺, short main root, stubby side roots.
+  s += rootPath(`M258 ${top} C260 88 256 110 258 128`, 10) + rootPath('M258 88 Q246 93 240 102', 6) + rootPath('M258 106 Q271 111 276 119', 6);
+  s += `<circle cx="258" cy="129" r="6" fill="#5e4329"/>`;
+  // Moving dots, left: a mix of NH₄⁺, NO₃⁻ and K⁺/Ca²⁺/Mg²⁺ all taken in.
+  const target = (x, y, rx, ymax) => [rx + (x < rx ? -6 : 6) - x, Math.min(y, ymax) - y + (y > ymax ? 0 : 0)];
+  let dots = '';
+  const mix = [[C.nh4, 5], [C.no3, 5], [CA, 4]];
+  mix.forEach(([col, n]) => { for (let k = 0; k < n; k++) { const x = 22 + rnd() * 136, y = top + 14 + rnd() * 150, z = Math.floor(rnd() * 3); const [dx, dy] = target(x, y, 88, 210); dots += dot(x, y, dx, dy * .3, col, z, 'in', 2.6 + (2 - z) * .7, rnd() * 3); } });
+  // Right: many NH₄⁺ pour in, K⁺/Ca²⁺/Mg²⁺ bounce off, H⁺ leaves the root.
+  for (let k = 0; k < 14; k++) { const x = 186 + rnd() * 140, y = top + 12 + rnd() * 150, z = Math.floor(rnd() * 3); const ty = Math.min(y, 126); dots += dot(x, y, (x < 258 ? 252 : 264) - x, (ty - y) * .8, C.nh4, z, 'in', 2.2 + (2 - z) * .6, rnd() * 3); }
+  for (let k = 0; k < 4; k++) { const x = 196 + rnd() * 120, y = top + 20 + rnd() * 120, z = 1 + Math.floor(rnd() * 2); const ty = Math.min(y, 126); dots += dot(x, y, ((x < 258 ? 248 : 268) - x) * .7, (ty - y) * .5, CA, z, 'bounce', 3, rnd() * 3); }
+  for (let k = 0; k < 7; k++) { const y = top + 10 + rnd() * 64, side = k % 2 ? 1 : -1, z = Math.floor(rnd() * 3); dots += dot(258 + side * 7, y, side * (26 + rnd() * 30), (rnd() - .5) * 20, HPLUS, z, 'out', 2.4, rnd() * 2.4); }
+  s += `<g class="dots">${dots}</g>`;
+  // Arrows only shown in the still picture (reduced motion), to say what the dots would do.
+  s += `<g class="still-only">${arr('M34 116 H74', C.ink, a, 2.6)}${arr('M146 118 H104', C.ink, a, 2.6)}${arr('M206 100 H242', C.ink, a, 3)}${arr('M312 112 H276', C.ink, a, 3)}${arr('M266 76 H300', HPLUS, st, 2.6)}${arr('M250 70 H216', HPLUS, st, 2.6)}<path d="M206 162 H236 M236 152 V172" stroke="${CA}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
+  s += badge(30, H - 22, true) + badge(316, H - 24, false);
+  return svg('sc-art anim-art', `0 0 ${W} ${H}`, s, label);
+}
+
+// ---- Free ammonia (NH₃) near a dissolving urea granule (UMN Extension, Fertilizer urea):
+// a high-pH zone for a few hours that can kill young roots; it fades as NH₃ becomes NH₄⁺. ----
+function ureaBurnArt(label) {
+  const W = 360, H = 200, G = 64, cx = 116, a = uid('ub'), cl = uid('uc'), hg = uid('uh');
+  const rnd = rng(11);
+  let s = `<defs>${arrowDef(a, C.ink)}<clipPath id="${cl}"><rect x="0" y="${G}" width="238" height="${H - G}"/></clipPath><radialGradient id="${hg}"><stop offset="0" stop-color="#b9a7e6" stop-opacity=".95"/><stop offset=".7" stop-color="#cfc2ef" stop-opacity=".75"/><stop offset="1" stop-color="#dcd2f4" stop-opacity="0"/></radialGradient></defs>`;
+  s += ground(W, H, G);
+  s += `<rect x="240" y="0" width="6" height="${H}" fill="#fffef8"/>`;
+  // Clock: the zone lasts hours, not days.
+  s += `<g transform="translate(26 26)"><circle r="14" fill="${C.paper}" stroke="#5a5040" stroke-width="2.4"/><path class="hand" d="M0 0 V-9" stroke="#5a5040" stroke-width="2.6" stroke-linecap="round"/><path d="M0 0 L6 3" stroke="#5a5040" stroke-width="2.6" stroke-linecap="round"/></g>`;
+  // The high-pH zone.
+  s += `<g clip-path="url(#${cl})"><circle class="halo" cx="${cx}" cy="${G}" r="66" fill="url(#${hg})"/></g>`;
+  s += `<g class="halo-t">${ion(30, G + 42, 'pH ↑', '#6a55a8', 13)}</g>`;
+  // A root kept away from the zone (stays healthy) and a young root tip that reaches into it.
+  s += rootPath(`M236 ${H - 16} Q140 ${H - 26} 24 ${H - 14}`, 6);
+  s += rootPath(`M238 ${G + 58} Q206 ${G + 54} 182 ${G + 46}`, 5);
+  s += `<path class="die" d="M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}" stroke="#a7a79c" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  // Granule dissolving on the surface.
+  s += `<circle class="dissolve" cx="${cx}" cy="${G - 6}" r="9" fill="${C.prill}" stroke="${C.prillLine}" stroke-width="1.8"/>`;
+  // NH₃ spreading out, then NH₄⁺ further out once it turns over.
+  let gas = '', nh4 = '';
+  for (let k = 0; k < 12; k++) {
+    const ang = Math.PI * (.08 + .84 * k / 11), r0 = 6, r1 = 28 + rnd() * 18, z = Math.floor(rnd() * 3);
+    // Drawn where it ends up (so the still picture shows the spread); the animation starts it at the granule.
+    const x = cx + Math.cos(ang) * r1, y = G + Math.sin(ang) * r1 + 4;
+    gas += dot(x, y, -Math.cos(ang) * (r1 - r0), -Math.sin(ang) * (r1 - r0), C.gas, z, 'gas', 6, 0);
+    const r2 = 52 + rnd() * 10;
+    nh4 += `<circle class="late" cx="${(cx + Math.cos(ang) * r2).toFixed(1)}" cy="${(G + Math.sin(ang) * r2).toFixed(1)}" r="${(2.6 + z * 1.4).toFixed(1)}" fill="${C.nh4}"/>`;
+  }
+  s += `<g>${gas}</g><g>${nh4}</g>`;
+  s += `<g class="rise">${wisps([cx - 18, cx, cx + 18], G - 12, 22)}</g>${ion(178, 28, 'NH₃', C.gas, 14)}${ion(206, G + 24, 'NH₄⁺', C.nh4, 13)}`;
+  s += badge(222, 24, false);
+  // Right: urea spread thin and watered in, no zone, healthy root.
+  s += raindrops([[262, 8], [282, 14], [302, 6], [322, 12], [342, 6]]) + prills([[264, G + 6, 4], [290, G + 10, 4], [316, G + 5, 4], [340, G + 9, 4]]);
+  s += rootPath(`M356 ${G + 70} Q310 ${G + 62} 270 ${G + 52}`, 5) + badge(334, 40, true);
+  return svg('sc-art anim-art', `0 0 ${W} ${H}`, s, label);
+}
+
+// ---- Wood chips: why leaves can yellow, what goes wrong, what to do ----
+// OSU EC 1629 (tie-up in the top 3–6 inches; small plants suffer; rake back or water through;
+// keep off the trunk; ≤4 in deep), UVM (chips worked into soil tie up N), UW–Madison (urea on
+// residue loses more NH₃), UC IPM (older leaves yellow first).
+function mulchArt(label) {
+  const W = 420, H = 176, G = 112, a = uid('ma'), gr = uid('mg');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(gr, C.nh4)}</defs>` + ground(W, H, G);
+  s += `<rect x="136" y="0" width="6" height="${H}" fill="#fffef8"/><rect x="278" y="0" width="6" height="${H}" fill="#fffef8"/>`;
+  const chips = (x0, x1, y = G, rows = 2, seed = 3) => { const r = rng(seed); let o = ''; for (let j = 0; j < rows; j++) for (let x = x0; x < x1; x += 9) o += `<rect x="${(x + r() * 4).toFixed(1)}" y="${(y - 6 - j * 6 + r() * 2).toFixed(1)}" width="9" height="4.5" rx="1.5" fill="${r() > .5 ? '#c99a5a' : '#b5824a'}" transform="rotate(${Math.round(r() * 40 - 20)} ${x + 4} ${y - 4 - j * 6})"/>`; return o; };
+  const tree = (x, s1 = 1) => `<path d="M${x} ${G} V${G - 64 * s1}" stroke="#6b4a2e" stroke-width="${6 * s1}" stroke-linecap="round"/>`;
+  // Panel 1: young tree, fresh chips, microbes pull N up from the topsoil, older (lower) leaves yellow.
+  s += tree(30);
+  s += [[30, 44, -30, '#4f7a3c'], [44, 50, 20, '#4f7a3c'], [18, 54, -10, '#5f8f3a'], [46, 66, 30, '#d9b93a'], [14, 70, -30, '#d9b93a'], [36, 76, 10, '#e1c24a']].map(([x, y, r, c]) => leaf(x, y, r, c, 1.15)).join('');
+  s += chips(44, 130, G, 2, 5) + microbes([[66, G - 10, 10], [96, G - 12, -15], [122, G - 9, 20]]);
+  s += rootPath(`M30 ${G} Q60 ${G + 16} 128 ${G + 20}`, 3.5) + rootPath(`M30 ${G + 4} Q50 ${G + 34} 110 ${G + 46}`, 3);
+  s += [[60, 150], [88, 146], [116, 152]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${C.nh4}"/>` + arr(`M${x} ${y - 8} V${G + 4}`, C.nh4, gr, 2.4)).join('');
+  // Panel 2: wrong. Urea on top of the chips loses NH₃; chips dug into the soil.
+  s += tree(156, .8) + leaf(160, 60, 20, '#5f8f3a') + leaf(150, 66, -20, '#5f8f3a');
+  s += chips(168, 272, G, 2, 9) + prills([[188, G - 16, 4], [210, G - 17, 4], [232, G - 15, 4], [254, G - 17, 4]]);
+  s += wisps([196, 222, 248], G - 24, 40) + ion(222, 22, 'NH₃', C.gas, 13);
+  s += `<g opacity=".95">${chips(168, 272, G + 34, 1, 21)}${chips(176, 270, G + 54, 1, 22)}</g>`;
+  s += badge(262, 70, false);
+  // Panel 3: right. Gap at the trunk, chips raked back, urea spread thin on soil, chips back, water.
+  s += tree(300, .8) + leaf(304, 60, 20, '#4f7a3c') + leaf(294, 66, -20, '#4f7a3c');
+  s += `<path d="M304 ${G - 20} H318" stroke="${C.ink}" stroke-width="2" marker-start="url(#${a})" marker-end="url(#${a})"/>`;
+  s += chips(320, 344, G, 1, 13) + chips(372, 414, G, 3, 14);
+  s += prills([[350, G - 4, 3.6], [360, G - 4, 3.6], [370, G - 4, 3.6]]);
+  s += `<path d="M396 ${G - 26} Q372 ${G - 52} 352 ${G - 22}" stroke="${C.ink}" stroke-width="2.6" fill="none" marker-end="url(#${a})"/>`;
+  s += raindrops([[330, 14], [352, 20], [374, 12], [396, 18]]) + badge(404, 40, true);
+  return svg('sc-art fold-art', `0 0 ${W} ${H}`, s, label);
+}
+
+// ---- Free versus total amino acids on a label (Cavani et al. 2017) ----
+function labelArt(label) {
+  const W = 330, H = 150, a = uid('la');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect width="${W}" height="${H}" fill="#f4f6ec"/>`;
+  // Bottle with a two-line label: a solid ring line (free) and a dashed box line (total).
+  s += `<path d="M30 40 V28 H52 V40 Q72 50 72 72 V134 Q72 142 64 142 H18 Q10 142 10 134 V72 Q10 50 30 40 Z" fill="#7aa56a" stroke="#3f6a3a" stroke-width="2"/><rect x="26" y="20" width="30" height="10" rx="3" fill="#3f6a3a"/>`;
+  s += `<rect x="16" y="76" width="50" height="50" rx="4" fill="#fffef8"/>`;
+  s += `<circle cx="26" cy="90" r="6" fill="none" stroke="${C.no3}" stroke-width="2.6"/><rect x="36" y="87" width="14" height="6" rx="3" fill="${C.ink}"/>`;
+  s += `<rect x="20" y="105" width="13" height="12" rx="2" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="3 2"/><rect x="36" y="108" width="26" height="6" rx="3" fill="${C.ink}"/>`;
+  s += arr('M78 100 H96', C.ink, a, 2.4);
+  // Everything in the bottle, inside a dashed line: total.
+  s += `<rect x="102" y="10" width="220" height="130" rx="14" fill="#fffef8" stroke="${C.ink}" stroke-width="2.4" stroke-dasharray="8 6"/>`;
+  const coil = []; for (let k = 0; k < 11; k++) { const t = k / 10 * Math.PI * 2.4, f = 1 - k / 24; coil.push([Math.round(270 + 30 * Math.cos(t) * f), Math.round(96 + 24 * Math.sin(t) * f)]); }
+  s += chainOf(coil) + chainOf([[208, 30], [222, 22], [236, 30], [250, 22], [264, 30]]) + chainOf([[198, 104], [212, 96], [226, 104]]);
+  // Loose single amino acids, circled: free.
+  s += `<ellipse cx="150" cy="76" rx="36" ry="50" fill="#fbf1e6" stroke="${C.no3}" stroke-width="3"/>` + bead(140, 44, 0, 9) + bead(162, 62, 1, 9) + bead(138, 84, 2, 9) + bead(160, 104, 3, 9) + bead(144, 118, 4, 8);
+  return svg('sc-art fold-art', `0 0 ${W} ${H}`, s, label);
+}
+
+// ---- Calcium travels with the water the leaves give off and does not move back out of old
+// leaves (University of Delaware); sprays put it on fruit and young leaves, more than once
+// (Kuzin et al. 2021). ----
+function caArt(label) {
+  const W = 340, H = 200, G = 168, a = uid('ca'), w = uid('cw');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(w, C.wave)}</defs>` + ground(W, H, G);
+  const caDot = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${CA}" stroke="#fffef8" stroke-width="1.4"/>`;
+  // Tree.
+  s += `<path d="M170 ${G} V54" stroke="#6b4a2e" stroke-width="12" stroke-linecap="round"/><path d="M170 96 Q206 78 238 72 M170 112 Q140 106 112 116 M170 70 Q166 50 164 36" stroke="#6b4a2e" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  s += `<g stroke="#6b4a2e" stroke-width="4" stroke-linecap="round" fill="none"><path d="M170 ${G} q-30 10 -60 14"/><path d="M170 ${G} q30 12 64 14"/><path d="M170 ${G} v24"/></g>`;
+  // Big old leaf (gives off most water) with much calcium; vapour leaving it.
+  s += `<g transform="translate(270 66) rotate(-12)"><path d="M-40 0 C-18 -26 26 -26 52 0 C26 26 -18 26 -40 0 Z" fill="#3f6f34"/><path d="M-36 0 H48" stroke="#2c5226" stroke-width="2"/></g>`;
+  s += caDot(254, 60) + caDot(268, 72) + caDot(282, 58) + caDot(292, 72) + caDot(276, 50, 4);
+  s += wisps([262, 286, 308], 36, 6, C.wave);
+  // Young leaf at the top: little calcium.
+  s += `<g transform="translate(160 26) rotate(-30)"><path d="M-18 0 C-8 -11 12 -11 22 0 C12 11 -8 11 -18 0 Z" fill="#9cc26a"/></g>`;
+  // Durian fruit on the left branch: little calcium.
+  s += `<path d="M112 116 V126" stroke="#6b4a2e" stroke-width="3"/><ellipse cx="112" cy="146" rx="18" ry="22" fill="#8fa648" stroke="#5f7a2e" stroke-width="2"/><g fill="#5f7a2e">${[[100, 132], [112, 128], [124, 132], [98, 146], [112, 144], [126, 146], [102, 160], [114, 162], [124, 158]].map(([x, y]) => `<path d="M${x} ${y - 3} l3 5 h-6 Z"/>`).join('')}</g>` + caDot(118, 138, 4);
+  // Water flow up the trunk to the big leaf.
+  s += arr(`M178 ${G - 6} V108 Q200 84 236 74`, C.wave, w, 3.4) + caDot(184, 146, 4.5) + caDot(184, 122, 4.5) + caDot(206, 88, 4.5);
+  // Sprayer on the left: calcium held by amino acids, onto the fruit and young leaf, again and again.
+  s += `<g transform="translate(26 54)"><rect x="-10" y="-8" width="26" height="16" rx="4" fill="#5a6b72"/><path d="M16 0 H26" stroke="#5a6b72" stroke-width="5" stroke-linecap="round"/></g>`;
+  s += `<g fill="#7fb1cf">${[[62, 66], [74, 82], [86, 98], [92, 116], [70, 98], [82, 56], [104, 46], [124, 38]].map(([x, y]) => `<path d="M${x} ${y - 5} q4 5 0 8 q-4 -3 0 -8 Z"/>`).join('')}</g>`;
+  // Legend chip: Ca²⁺ held between two amino acids.
+  s += `<g transform="translate(46 22)">${bead(-16, 0, 0, 7)}${bead(16, 0, 3, 7)}${caDot(0, 0, 7)}</g>`;
+  // "Again and again": two curved arrows in a circle.
+  s += `<g transform="translate(26 92)"><path d="M-10 -2 A11 11 0 0 1 10 -4" stroke="${C.ink}" stroke-width="2.6" fill="none" marker-end="url(#${a})"/><path d="M10 4 A11 11 0 0 1 -10 6" stroke="${C.ink}" stroke-width="2.6" fill="none" marker-end="url(#${a})"/></g>`;
+  s += ion(300, 184, 'Ca²⁺', CA, 13) + badge(76, 150, true);
+  return svg('sc-art fold-art', `0 0 ${W} ${H}`, s, label);
+}

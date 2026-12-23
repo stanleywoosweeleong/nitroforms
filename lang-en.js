@@ -104,12 +104,71 @@ I18N.en = {
     back: 'In the soil the chain runs backwards: microbes break protein into peptides and amino acids, then into NH₄⁺, and other microbes turn that into NO₃⁻ (mineralization and nitrification above). Roots can take in some amino acids directly, but in farm soil microbes take up most of them within hours and release NH₄⁺. Roots still get most of their nitrogen as NH₄⁺ and NO₃⁻.',
     tap: 'Tap one to see it up close:', farmH: 'ON THE FARM',
     parts: [
-      ['THE ELEMENT', 'Nitrogen (N)', 'One atom: the N in urea, NH₄⁺, NO₃⁻ and every amino acid. About 79% of the air is nitrogen gas (N₂), but most plants cannot use it; legumes can, through their root nodules.', 'Roots take up nitrogen as ammonium (NH₄⁺) or nitrate (NO₃⁻). On a fertiliser bag, the first number is the nitrogen percentage.', 'Read the first number on the bag. Urea 46-0-0 holds 46 kg of nitrogen in every 100 kg; 15-15-15 holds 15 kg.'],
+      ['THE ELEMENT', 'Nitrogen (N)', 'One atom: the N in urea, NH₄⁺, NO₃⁻ and every amino acid. About 78% of the air is nitrogen gas (N₂), but most plants cannot use it; legumes can, through their root nodules.', 'Roots take up nitrogen as ammonium (NH₄⁺) or nitrate (NO₃⁻). On a fertiliser bag, the first number is the nitrogen percentage.', 'Read the first number on the bag. Urea 46-0-0 holds 46 kg of nitrogen in every 100 kg; 15-15-15 holds 15 kg.'],
       ['BUILDING BLOCK', 'Amino acid', 'A small molecule with a central carbon holding an amino group (NH₂, where the nitrogen sits), an acid group (COOH), a hydrogen and a side chain. About 20 kinds build all proteins.', 'Shops sell amino acid products made by breaking down plant or animal protein, fish included. Studies treat them as biostimulants: EU rules define a biostimulant as a product that helps the plant use nutrients or cope with stress, apart from the nutrients it carries. In the soil, microbes take up most free amino acids within hours.', 'Use them as a small extra at the label rate, not in place of the nitrogen fertiliser in the calendar. Spray in the cool of the day; too much on the leaves can upset the leaf’s own amino acid balance.'],
       ['SHORT CHAIN', 'Peptide', 'Two or more amino acids joined by peptide bonds into a short chain. Cutting protein with acid, heat or enzymes gives a mix of peptides and free amino acids.', 'Products sold as peptide or protein hydrolysate fertilisers are this mix. Some small peptides act as signals in the plant: a review describes one that makes roots grow more root hairs. Only a few have been studied, and products vary with their source and how they are made.', 'Treat it like an amino acid product: a small extra at the label rate, not a replacement for the fertiliser in the calendar.'],
       ['LONG CHAIN', 'Protein', 'Long chains of amino acids folded into shape. Protein is about 16% nitrogen, which is why labs multiply nitrogen by 6.25 to estimate protein.', 'Leaves, prunings, fish and seeds all hold protein. When they rot, soil microbes break the protein down and release ammonium slowly (mineralization).', 'Spread compost under the canopy after harvest, as in the calendar, so microbes feed the tree slowly.'],
       ['FARM BREW', 'Fish amino acid (FAA)', 'A farm brew, not one substance: fish and brown sugar, about 1 to 1 by weight, fermented for 2 to 6 months. The fish protein breaks down into peptides and free amino acids.', 'Batches differ a lot. A Thai study found fermented fish fertiliser salty: a strong mix (1:100) raised sodium in lettuce and in the soil, while 1:500 or weaker did not raise sodium in the plants.', 'Use FAA as a small extra: about 1 mL in 1 L of water (1:1,000), sprayed in the cool of morning or evening, and not while the tree is flowering or carrying fruit. Keep giving the compound fertiliser from the calendar, because FAA does not replace it.']
     ]
+  },
+  nh4: {
+    h: 'When ammonium hurts the root',
+    sub: 'Roots need ammonium, but too much in one place harms them. Watch both pictures.',
+    alt1: 'Animation in a block of soil. Left: a root among ammonium, nitrate, potassium, calcium and magnesium takes them in and its tip keeps growing. Right: a root among much more ammonium releases acid, the potassium, calcium and magnesium bounce away, and the root stays short.',
+    cap1: 'Left: with mixed nitrogen the root keeps growing and takes in potassium, calcium and magnesium. Right: with too much ammonium the root gives off acid, takes in less of those nutrients and stops growing.',
+    alt2: 'Animation: a urea granule dissolves on the soil, a zone of high pH spreads around it, ammonia gas escapes and a young root tip inside the zone dies. The zone then fades as the ammonia turns into ammonium. Right: urea spread thin and watered in, beside a healthy root.',
+    cap2: 'Where a urea granule dissolves, the soil turns alkaline for a few hours and gives off free ammonia (NH₃), which can kill young roots in that small zone. It fades as the ammonia turns into ammonium. Spread thin and washed in, urea is much safer.',
+    pause: 'Pause', play: 'Play',
+    points: [
+      'Too much ammonium at once: the root tip and side roots stop lengthening, the root takes in less potassium, calcium and magnesium, and later the leaves can turn yellow.',
+      'Near a dissolving urea granule: free ammonia (NH₃) burns young roots for a few hours. This is a different harm, and it happens where urea lies in a heap or a band close to roots.',
+      'Durian: we found no study of ammonium harm in durian. Everything here comes from other plants, mostly lab studies on Arabidopsis, rice and barley.'
+    ],
+    todo: [
+      ['To avoid it', 'spread urea and ammonium fertiliser thinly and evenly over the ring under the edge of the canopy, never in a heap or against the trunk. Spread on moist soil before rain, or water it in; about 6 mm of water is enough. Give the year’s nitrogen in the separate doses of the calendar, not all at once.'],
+      ['To recognise it', 'where fertiliser lay in a heap, the feeder roots stay short and stubby with few side roots, and later the leaves may turn yellow. Yellow leaves alone prove nothing: nitrogen shortage, waterlogging and root disease look alike.'],
+      ['If it has happened', 'rake any heap out thin over the whole ring. Give that tree no more urea or ammonium fertiliser until its next dose in the calendar. Keep the soil moist but not waterlogged, so new roots can grow.']
+    ],
+    moreH: 'For experts: what is known and what is still debated',
+    more: [
+      'Agreed: high ammonium first slows the growth of the main root and side roots, lowers the root-to-shoot ratio and can yellow the leaves (Esteban et al. 2016; Xie et al. 2025). Some species are far more sensitive than others.',
+      'Well supported: less uptake of potassium, calcium and magnesium, which Esteban et al. call a major cause; and acid around the root, because the root releases H⁺ as it takes up and uses ammonium. Xie et al. call the acid “only a contributing factor”.',
+      'Debated: the main cause. Both reviews say there is no agreement. Candidates include the nutrient imbalance, the acid, oxidative stress, hormone changes and a carbon–nitrogen imbalance. An older idea, that the root wastes energy pumping ammonium in and out, was shown to be wrong: ammonium crosses the root’s membranes mostly as NH₃ (Esteban et al. 2016).',
+      'pH cuts both ways. In lab tests, acid around the root makes ammonium harm worse: raising the pH from 5.7 to 7 eased it in Arabidopsis. But at high pH, as around a dissolving urea granule, more ammonium turns into ammonia gas, which injures roots directly (UMN). So the safe step is not to change the pH but to keep ammonium spread thin.',
+      'In lab tests a little nitrate, even at low levels, and more potassium eased the harm (Esteban et al. 2016; Xie et al. 2025). The compound fertilisers in the calendar all carry potassium.',
+      'Limits: lab studies used 1 to 80 mM ammonium in nutrient solution. Soil is different, and no limit for durian has been published, so this app gives none.'
+    ]
+  },
+  mulch: {
+    h: 'Wood chips and yellow leaves',
+    alt: 'Three panels. A young tree with fresh wood chips: microbes in the chips draw nitrogen up from the topsoil and the lower leaves turn yellow. Wrong: urea spread on top of the chips loses ammonia gas, and chips dug into the soil. Right: chips raked back, urea spread thin on the soil, chips put back with a gap at the trunk, and water.',
+    text: [
+      'Why: wood is mostly carbon with little nitrogen. The microbes that rot fresh chips take nitrogen from the soil beneath them, mostly the top 8 to 15 cm, where many durian feeder roots are (OSU EC 1629; Brown 1997). As the wood rots, that nitrogen is slowly given back.',
+      'Who suffers: young trees and new plantings. Big established trees usually are not affected, because their roots go deeper and they store nitrogen (OSU).',
+      'Check the leaves first: nitrogen shortage yellows the older leaves first (UC IPM). If the youngest leaves yellow first, look for another cause.'
+    ],
+    todo: 'Leave chips on top. Don’t dig them in: chips worked into the soil tie up more nitrogen (UVM). Keep them a hand’s width off the trunk and no deeper than about 10 cm (OSU). If a young tree’s older leaves turn yellow, rake the chips back, spread that stage’s dose from the calendar thinly on the soil, put the chips back and water it in. Don’t spread urea on top of the chips: on plant residue more of it escapes as ammonia (UW–Madison).',
+    note: 'These studies were on temperate shrubs, vegetables and other crops, not durian.'
+  },
+  freeAA: {
+    h: 'Free or total amino acids on the label?',
+    alt: 'A bottle label with two lines. The first matches the loose single amino acids, circled in orange. The second matches everything in the bottle, inside a dashed line: loose amino acids, short peptide chains and long protein.',
+    text: [
+      'A free amino acid is a single amino acid, not joined to anything. A peptide is two or more joined in a chain. They are opposites, not two names for one thing.',
+      '“Total amino acids” counts every amino acid in the bottle, including those still joined in peptides and protein. “Free amino acids” counts only the loose ones. A lab study of 22 products found free amino acids from under 1% to about 20%, and how a product was made mattered more than what it was made from (Cavani et al. 2017).'
+    ],
+    todo: 'When you compare bottles, look for the free amino acid figure, not only the total. If only the total is printed, ask the seller for the free figure, and compare the price per litre on the same figure.'
+  },
+  calcium: {
+    h: 'Why mix calcium with amino acids?',
+    alt: 'A tree seen from the side. Water carries calcium up from the roots, mostly to the big old leaf that gives off the most water; the fruit and the young leaf get little. A sprayer puts calcium held by amino acids straight onto the fruit, again and again.',
+    text: [
+      'Calcium moves only upward, with the water the leaves give off, and it does not move back out of old leaves into young leaves or fruit (University of Delaware). Fruit and young shoots give off little water, so they get little calcium.',
+      'Makers bind calcium to amino acids so that it stays dissolved in the tank and enters the leaf more easily, and they say it burns leaves less. We found no study that measured these claims.',
+      'What trials show: in apples, sprays of calcium chloride, calcium nitrate, an amino acid calcium product and other chelates all raised fruit calcium after 10 sprays, none did after 2 or 6, and another chelate did best (Kuzin et al. 2021). In olives, an amino-acid-type chelate gave higher yields than calcium chloride, but fruit calcium was not measured (El-Hady et al. 2020). UMass finds calcium chloride, calcium nitrate and a branded product equally effective at the same amount of calcium. No trial on durian.'
+    ],
+    todo: 'Compare bottles by how much calcium you get for each ringgit: labels give it as Ca or as CaO, and 10% CaO is about 7% Ca. Spray the young leaves and small fruit themselves, more than once; in trials one or two sprays rarely raised fruit calcium. Calcium from the soil reaches the fruit only with a steady flow of water, so keep the soil moist. Read the label before mixing with other products.',
+    note: 'Trials were on apple, olive and cranberry, not durian.'
   },
   sources: {
     h: 'Sources', intro: 'This guide uses Malaysian, Thai and Indonesian government sources, tropical university studies and FAO. Amounts per tree are examples from the Thai Department of Agriculture for bearing durian trees; always check the bag label.',
@@ -141,7 +200,30 @@ I18N.en = {
       'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Uptake of organic nitrogen by plants',
       'Jones et al. 2013, New Phytologist · Wheat roots and soil bacteria competing for amino acid nitrogen',
       'FAO 2003 · Food energy: methods of analysis, ch. 2 (protein is about 16% nitrogen; factor 6.25)',
-      'Regulation (EU) 2019/1009, Annex I, PFC 6 · Definition of a plant biostimulant'
+      'Regulation (EU) 2019/1009, Annex I, PFC 6 · Definition of a plant biostimulant',
+      'NASA · Earth fact sheet (air is 78.08% N₂)'
+    ],
+    nh4H: 'Ammonium and the root',
+    nh4Links: [
+      'Esteban et al. 2016, Plant Science · Mechanisms of ammonium toxicity and the quest for tolerance',
+      'Xie et al. 2025, Int. J. Mol. Sci. · Phenotypes and putative mechanisms of ammonium toxicity',
+      'University of Minnesota Extension · Fertilizer urea (high-pH zone and free ammonia near the granule)'
+    ],
+    mulchH: 'Wood-chip mulch',
+    mulchLinks: [
+      'Bell, Sullivan & Cook 2009, Oregon State University EC 1629 · Mulching woody ornamentals',
+      'Caldwell, University of Vermont · Wood chips in vegetable production',
+      'Rayne & Bandura, UW–Madison Extension · Ammonia loss from urea fertilisers',
+      'UC IPM · Nitrogen deficiency (older leaves yellow first)'
+    ],
+    labelH: 'Amino acid labels and calcium sprays',
+    labelLinks: [
+      'Cavani et al. 2017, AIMS Agriculture and Food · Protein hydrolysate biostimulants (free and total amino acids)',
+      'Johnson & Ernest 2022, University of Delaware · Calcium disorders in vegetables and fruits',
+      'Autio & Bramlage, UMass Extension F-119R · Foliar calcium sprays for apples',
+      'Kuzin et al. 2021, Acta Horticulturae · Calcium products and fruit calcium in apple',
+      'El-Hady et al. 2020, Bulletin of the National Research Centre · Calcium sprays on olive',
+      'Rojas-Barros et al. 2025, J. Soil Sci. Plant Nutr. · Foliar calcium in cranberry'
     ],
     soilH: 'Under one tree, all at once',
     readH: 'Read the field, not just the leaf.', readP: 'Yellowing is not a diagnosis on its own. Waterlogging, root damage, pests and natural leaf ageing can look like nitrogen shortage. Check drainage and roots before adding more nitrogen.',

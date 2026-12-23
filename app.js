@@ -62,8 +62,9 @@ function cycle() {
   const map = NARROW()
     ? `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}${chips}${card}<p class="map-note">${c.note1}</p><p class="map-note">${c.note2}</p></div>`
     : `<div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div>${flow}<p class="map-note">${c.note1}</p>${chips}<p class="map-note">${c.note2}</p></div>${card}`;
-  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout">${map}</div>` + chainSection() + soilScene();
+  $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout">${map}</div>` + chainSection() + nh4Section() + soilScene();
   pathLight(['ammonium', 'nitrate'], ['nitrify']);
+  watchAnim();
 }
 // Nitrogen → amino acid → peptide → protein, how the soil runs it backwards, and where fish amino acid fits.
 function chainCard(i) {
@@ -73,7 +74,25 @@ function chainCard(i) {
 function chainSection() {
   const c = T().chain;
   const chips = `<h4 class="chain-tap">${c.tap}</h4><div class="processes chain-chips">${c.parts.map((p, i) => `<button type="button" data-chain="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${p[1]}</button>`).join('')}</div>`;
-  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><figure class="chain-fig">${chainArt(c.alt).replace('data-part="0"', 'data-part="0" class="hl"')}</figure><div class="chain-side">${chips}<article class="detail chain-card" id="chain-card" aria-live="polite">${chainCard(0)}</article></div><p class="chain-back">${c.back}</p></div></section>`;
+  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><figure class="chain-fig">${chainArt(c.alt).replace('data-part="0"', 'data-part="0" class="hl"')}</figure><div class="chain-side">${chips}<article class="detail chain-card" id="chain-card" aria-live="polite">${chainCard(0)}</article></div><p class="chain-back">${c.back}</p></div><div class="chain-folds">${foldCard(T().freeAA.h, labelArt(T().freeAA.alt), T().freeAA.text, T().freeAA.todo)}${foldCard(T().calcium.h, caArt(T().calcium.alt), T().calcium.text, T().calcium.todo, T().calcium.note)}</div></section>`;
+}
+// A card that folds open in place, with a picture, a few paragraphs, a Do line and a note on where the evidence comes from.
+function foldCard(title, art, paras, todo, note, cls = '') {
+  return `<details class="fold-card${cls ? ' ' + cls : ''}"><summary>${title}</summary><div class="fold-body">${art}${paras.map(p => `<p>${p}</p>`).join('')}${todo ? `<p class="soil-do"><strong>${T().soil.do}</strong> ${todo}</p>` : ''}${note ? `<p class="fold-note">${note}</p>` : ''}</div></details>`;
+}
+// Ammonium harm to roots: two animated scenes, plain points, what to do, and an expert fold.
+function nh4Section() {
+  const n = T().nh4;
+  return `<section class="nh4" aria-labelledby="nh4-h"><h2 id="nh4-h" class="cond-h">${n.h}</h2><p class="map-note">${n.sub}</p><div class="nh4-grid"><figure class="nh4-fig">${nh4RootArt(n.alt1)}<figcaption>${n.cap1}</figcaption></figure><figure class="nh4-fig">${ureaBurnArt(n.alt2)}<figcaption>${n.cap2}</figcaption></figure></div><button type="button" class="anim-toggle" aria-pressed="false"><span aria-hidden="true">❚❚</span> <span>${n.pause}</span></button><ul class="nh4-points">${n.points.map(p => `<li>${p}</li>`).join('')}</ul><div class="nh4-do">${n.todo.map(([h, x]) => `<p class="soil-do"><strong>${h}:</strong> ${x}</p>`).join('')}</div><details class="fold-card"><summary>${n.moreH}</summary><div class="fold-body">${n.more.map(p => `<p>${p}</p>`).join('')}</div></details></section>`;
+}
+// Animations run only while on screen, and stop for good when the reader presses Pause.
+let animWatch = null;
+function watchAnim() {
+  if (animWatch) animWatch.disconnect();
+  const sec = $('.nh4');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  animWatch = new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('off', !e.isIntersecting)));
+  animWatch.observe(sec);
 }
 // Light up the boxes and arrows a choice involves, so the diagram itself shows what changed.
 const FORM_PATH = { organic: [['organic', 'ammonium'], ['down']], urea: [['urea', 'ammonium'], ['down']], ammonium: [['ammonium', 'nitrate'], ['nitrify']], nitrate: [['nitrate'], []] };
@@ -94,7 +113,7 @@ window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarr
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure><div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
@@ -187,6 +206,11 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.chain-art [data-part]').forEach(g => g.classList.toggle('hl', +g.dataset.part === i));
     showDetail(chainCard(i), $('#chain-card'));
   }
+  if (b.classList.contains('anim-toggle')) {
+    const sec = b.closest('.nh4'), paused = sec.classList.toggle('paused'), n = t.nh4;
+    b.setAttribute('aria-pressed', paused);
+    b.innerHTML = `<span aria-hidden="true">${paused ? '▶' : '❚❚'}</span> <span>${paused ? n.play : n.pause}</span>`;
+  }
   if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
   if (b.dataset.lab) {
     labPick[b.dataset.lab] = b.dataset.val;
@@ -225,12 +249,32 @@ const CHAIN_SOURCE_URLS = [
   'https://pubmed.ncbi.nlm.nih.gov/19210725/',
   'https://research.bangor.ac.uk/portal/files/7451008/PDB612-00.pdf',
   'https://www.fao.org/4/y5022e/y5022e03.htm',
-  'https://www.legislation.gov.uk/eur/2019/1009/annex/I/part/II/division/37'
+  'https://www.legislation.gov.uk/eur/2019/1009/annex/I/part/II/division/37',
+  'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'
+];
+const NH4_SOURCE_URLS = [
+  'https://pubmed.ncbi.nlm.nih.gov/27181951/',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC11941816/',
+  'https://extension.umn.edu/nitrogen/fertilizer-urea'
+];
+const MULCH_SOURCE_URLS = [
+  'https://extension.oregonstate.edu/sites/extd8/files/documents/ec1629.pdf',
+  'https://www.uvm.edu/vtvegandberry/Pubs/Wood%20Chips%20in%20Vegetable%20Production.pdf',
+  'https://cropsandsoils.extension.wisc.edu/articles/ammonia-loss-from-urea-containing-fertilizers',
+  'https://ipm.ucanr.edu/home-and-landscape/nitrogen-deficiency/'
+];
+const LABEL_SOURCE_URLS = [
+  'https://doi.org/10.3934/agrfood.2017.3.221',
+  'https://sites.udel.edu/weeklycropupdate/?p=20474',
+  'https://www.umass.edu/agriculture-food-environment/fruit/fact-sheets/f-119r-foliar-calcium-sprays-for-apples',
+  'https://doi.org/10.17660/ActaHortic.2021.1327.25',
+  'https://bnrc.springeropen.com/articles/10.1186/s42269-020-00452-3',
+  'https://link.springer.com/article/10.1007/s42729-025-02843-9'
 ];
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';

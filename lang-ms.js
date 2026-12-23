@@ -102,12 +102,71 @@ I18N.ms = {
     back: 'Dalam tanah rantai ini berjalan ke belakang: mikrob memecahkan protein kepada peptida dan asid amino, kemudian kepada NH₄⁺, dan mikrob lain menukarnya kepada NO₃⁻ (mineralisasi dan nitrifikasi di atas). Akar boleh menyerap sebahagian asid amino terus, tetapi dalam tanah ladang mikrob mengambil kebanyakannya dalam beberapa jam dan melepaskan NH₄⁺. Akar masih mendapat kebanyakan nitrogen sebagai NH₄⁺ dan NO₃⁻.',
     tap: 'Ketik satu untuk melihatnya dengan dekat:', farmH: 'DI LADANG',
     parts: [
-      ['UNSUR', 'Nitrogen (N)', 'Satu atom: N dalam urea, NH₄⁺, NO₃⁻ dan setiap asid amino. Kira-kira 79% udara ialah gas nitrogen (N₂), tetapi kebanyakan tumbuhan tidak boleh menggunakannya; kekacang boleh, melalui bintil akar.', 'Akar menyerap nitrogen sebagai ammonium (NH₄⁺) atau nitrat (NO₃⁻). Pada beg baja, nombor pertama ialah peratus nitrogen.', 'Baca nombor pertama pada beg. Urea 46-0-0 mengandungi 46 kg nitrogen dalam setiap 100 kg; 15-15-15 mengandungi 15 kg.'],
+      ['UNSUR', 'Nitrogen (N)', 'Satu atom: N dalam urea, NH₄⁺, NO₃⁻ dan setiap asid amino. Kira-kira 78% udara ialah gas nitrogen (N₂), tetapi kebanyakan tumbuhan tidak boleh menggunakannya; kekacang boleh, melalui bintil akar.', 'Akar menyerap nitrogen sebagai ammonium (NH₄⁺) atau nitrat (NO₃⁻). Pada beg baja, nombor pertama ialah peratus nitrogen.', 'Baca nombor pertama pada beg. Urea 46-0-0 mengandungi 46 kg nitrogen dalam setiap 100 kg; 15-15-15 mengandungi 15 kg.'],
       ['BLOK BINAAN', 'Asid amino', 'Molekul kecil dengan karbon di tengah yang memegang kumpulan amino (NH₂, tempat nitrogen), kumpulan asid (COOH), satu hidrogen dan satu rantai sisi. Kira-kira 20 jenis membina semua protein.', 'Kedai menjual produk asid amino yang dibuat dengan memecahkan protein tumbuhan atau haiwan, termasuk ikan. Kajian menganggapnya biostimulan: peraturan EU mentakrifkan biostimulan sebagai produk yang membantu tumbuhan menggunakan nutrien atau menahan tekanan, bukan kerana nutrien yang dibawanya. Dalam tanah, mikrob mengambil kebanyakan asid amino bebas dalam beberapa jam.', 'Gunakan sebagai tambahan kecil mengikut kadar label, bukan pengganti baja nitrogen dalam kalendar. Sembur pada waktu sejuk; terlalu banyak pada daun boleh mengganggu keseimbangan asid amino daun.'],
       ['RANTAI PENDEK', 'Peptida', 'Dua atau lebih asid amino yang disambung oleh ikatan peptida menjadi rantai pendek. Memotong protein dengan asid, haba atau enzim menghasilkan campuran peptida dan asid amino bebas.', 'Produk yang dijual sebagai baja peptida atau hidrolisat protein ialah campuran ini. Sesetengah peptida kecil bertindak sebagai isyarat dalam tumbuhan: satu ulasan menyebut satu peptida yang menambah bulu akar. Hanya sedikit yang telah dikaji, dan produk berbeza mengikut bahan asal dan cara dibuat.', 'Anggap seperti produk asid amino: tambahan kecil mengikut kadar label, bukan pengganti baja dalam kalendar.'],
       ['RANTAI PANJANG', 'Protein', 'Rantai asid amino yang panjang dan berlipat. Protein mengandungi kira-kira 16% nitrogen, sebab itu makmal mendarab nitrogen dengan 6.25 untuk menganggar protein.', 'Daun, ranting cantasan, ikan dan biji semuanya mengandungi protein. Apabila reput, mikrob tanah memecahkan protein dan melepaskan ammonium perlahan-lahan (mineralisasi).', 'Tabur kompos di bawah kanopi selepas tuaian, seperti dalam kalendar, supaya mikrob memberi makan pokok perlahan-lahan.'],
       ['BANCUHAN LADANG', 'Asid amino ikan (FAA)', 'Cecair yang dibancuh di ladang, bukan satu bahan: ikan dan gula perang kira-kira 1 berbanding 1 mengikut berat, diperam 2 hingga 6 bulan. Protein ikan pecah menjadi peptida dan asid amino bebas.', 'Setiap kelompok sangat berbeza. Satu kajian di Thailand mendapati baja ikan yang diperam itu masin: campuran pekat (1:100) menaikkan natrium dalam daun salad dan dalam tanah, manakala 1:500 atau lebih cair tidak menaikkan natrium dalam pokok.', 'Gunakan FAA sebagai tambahan kecil: kira-kira 1 mL dalam 1 L air (1:1,000), sembur pada pagi atau petang yang sejuk, dan jangan semasa pokok berbunga atau berbuah. Teruskan baja sebatian dalam kalendar, kerana FAA tidak menggantikannya.']
     ]
+  },
+  nh4: {
+    h: 'Apabila ammonium mencederakan akar',
+    sub: 'Akar memerlukan ammonium, tetapi terlalu banyak di satu tempat mencederakannya. Lihat kedua-dua gambar.',
+    alt1: 'Animasi dalam seketul tanah. Kiri: akar di antara ammonium, nitrat, kalium, kalsium dan magnesium menyerap semuanya dan hujungnya terus memanjang. Kanan: akar di antara ammonium yang jauh lebih banyak membebaskan asid, kalium, kalsium dan magnesium melantun pergi, dan akar kekal pendek.',
+    cap1: 'Kiri: dengan nitrogen bercampur, akar terus memanjang dan menyerap kalium, kalsium dan magnesium. Kanan: dengan terlalu banyak ammonium, akar mengeluarkan asid, kurang menyerap nutrien itu dan berhenti memanjang.',
+    alt2: 'Animasi: butiran urea larut di atas tanah, kawasan pH tinggi merebak di sekelilingnya, gas ammonia terlepas dan satu hujung akar muda di dalam kawasan itu mati. Kemudian kawasan itu hilang apabila ammonia bertukar menjadi ammonium. Kanan: urea ditabur nipis dan disiram, di sebelah akar yang sihat.',
+    cap2: 'Di tempat butiran urea larut, tanah menjadi beralkali selama beberapa jam dan membebaskan ammonia bebas (NH₃), yang boleh membunuh akar muda di kawasan kecil itu. Kawasan itu hilang apabila ammonia bertukar menjadi ammonium. Jika ditabur nipis dan disiram masuk, urea jauh lebih selamat.',
+    pause: 'Jeda', play: 'Main',
+    points: [
+      'Terlalu banyak ammonium sekali gus: hujung akar dan akar sisi berhenti memanjang, akar kurang menyerap kalium, kalsium dan magnesium, dan kemudian daun boleh menguning.',
+      'Dekat butiran urea yang sedang larut: ammonia bebas (NH₃) membakar akar muda selama beberapa jam. Ini kecederaan yang lain, dan berlaku di tempat urea bertimbun atau berjalur dekat akar.',
+      'Durian: kami tidak menemui kajian tentang kecederaan ammonium pada durian. Semua di sini datang daripada tumbuhan lain, kebanyakannya kajian makmal pada Arabidopsis, padi dan barli.'
+    ],
+    todo: [
+      ['Untuk mengelak', 'tabur urea dan baja ammonium secara nipis dan sekata di gelang bawah hujung kanopi, jangan bertimbun atau rapat ke batang. Tabur ketika tanah lembap sebelum hujan, atau siram selepas itu; air kira-kira 6 mm sudah cukup. Beri nitrogen setahun mengikut dos berasingan dalam kalendar, bukan sekali gus.'],
+      ['Untuk mengenal', 'di tempat baja pernah bertimbun, akar penyerap kekal pendek dan tumpul dengan sedikit akar sisi, dan kemudian daun mungkin menguning. Daun kuning sahaja tidak membuktikan apa-apa: kekurangan nitrogen, tanah bertakung air dan penyakit akar kelihatan serupa.'],
+      ['Jika sudah berlaku', 'garu timbunan baja supaya nipis ke seluruh gelang. Jangan beri pokok itu urea atau baja ammonium lagi sehingga dos seterusnya dalam kalendar. Pastikan tanah lembap tetapi tidak bertakung, supaya akar baharu boleh tumbuh.']
+    ],
+    moreH: 'Untuk pakar: apa yang diketahui dan apa yang masih dipertikaikan',
+    more: [
+      'Disepakati: ammonium tinggi mula-mula melambatkan pemanjangan akar utama dan akar sisi, menurunkan nisbah akar kepada pucuk dan boleh menguningkan daun (Esteban et al. 2016; Xie et al. 2025). Sesetengah spesies jauh lebih sensitif daripada yang lain.',
+      'Disokong kukuh: kurang penyerapan kalium, kalsium dan magnesium, yang disebut oleh Esteban et al. sebagai punca utama; dan asid di sekeliling akar, kerana akar membebaskan H⁺ semasa menyerap dan menggunakan ammonium. Xie et al. menyebut asid itu “mungkin hanya faktor penyumbang”.',
+      'Dipertikaikan: punca utamanya. Kedua-dua ulasan mengatakan belum ada persetujuan. Calonnya termasuk ketidakseimbangan nutrien, asid, tekanan oksidatif, perubahan hormon dan ketidakseimbangan karbon–nitrogen. Idea lama, bahawa akar membazir tenaga mengepam ammonium masuk dan keluar, telah dibuktikan salah: ammonium merentas membran akar kebanyakannya sebagai NH₃ (Esteban et al. 2016).',
+      'pH memberi kesan dua hala. Dalam ujian makmal, asid di sekeliling akar memburukkan kecederaan ammonium: menaikkan pH dari 5.7 ke 7 meredakannya pada Arabidopsis. Tetapi pada pH tinggi, seperti di sekeliling butiran urea yang larut, lebih banyak ammonium bertukar menjadi gas ammonia, yang mencederakan akar secara terus (UMN). Jadi langkah selamat bukan mengubah pH, tetapi menabur ammonium secara nipis.',
+      'Dalam ujian makmal, sedikit nitrat, walaupun pada paras rendah, dan lebih banyak kalium meredakan kecederaan itu (Esteban et al. 2016; Xie et al. 2025). Semua baja sebatian dalam kalendar mengandungi kalium.',
+      'Had: kajian makmal menggunakan 1 hingga 80 mM ammonium dalam larutan nutrien. Tanah berbeza, dan tiada had untuk durian pernah diterbitkan, jadi aplikasi ini tidak memberikannya.'
+    ]
+  },
+  mulch: {
+    h: 'Sungkupan serpihan kayu dan daun kuning',
+    alt: 'Tiga panel. Pokok muda dengan serpihan kayu segar: mikrob dalam serpihan menarik nitrogen dari tanah atas dan daun bawah menguning. Salah: urea ditabur di atas serpihan kehilangan gas ammonia, dan serpihan dicangkul masuk ke tanah. Betul: serpihan digaru ke tepi, urea ditabur nipis di atas tanah, serpihan diletak semula dengan ruang di batang, dan disiram.',
+    text: [
+      'Sebabnya: kayu kebanyakannya karbon dengan sedikit nitrogen. Mikrob yang mereputkan serpihan segar mengambil nitrogen dari tanah di bawahnya, kebanyakannya 8 hingga 15 cm teratas, tempat banyak akar penyerap durian berada (OSU EC 1629; Brown 1997). Apabila kayu reput, nitrogen itu dikembalikan perlahan-lahan.',
+      'Siapa terjejas: pokok muda dan tanaman baharu. Pokok besar yang sudah mantap biasanya tidak terjejas, kerana akarnya lebih dalam dan ia menyimpan nitrogen (OSU).',
+      'Periksa daun dahulu: kekurangan nitrogen menguningkan daun tua dahulu (UC IPM). Jika daun paling muda menguning dahulu, cari punca lain.'
+    ],
+    todo: 'Biarkan serpihan di atas. Jangan cangkul masuk ke tanah: serpihan yang dicampur ke dalam tanah mengikat lebih banyak nitrogen (UVM). Jauhkan kira-kira selebar tapak tangan dari batang dan jangan lebih tebal daripada kira-kira 10 cm (OSU). Jika daun tua pokok muda menguning, garu serpihan ke tepi, tabur dos peringkat itu dari kalendar secara nipis di atas tanah, letak semula serpihan dan siram. Jangan tabur urea di atas serpihan: di atas sisa tumbuhan, lebih banyak hilang sebagai ammonia (UW–Madison).',
+    note: 'Kajian ini dibuat pada pokok renek iklim sederhana, sayur-sayuran dan tanaman lain, bukan durian.'
+  },
+  freeAA: {
+    h: 'Asid amino bebas atau jumlah asid amino pada label?',
+    alt: 'Label botol dengan dua baris. Baris pertama sepadan dengan asid amino tunggal yang lepas, dibulatkan dengan oren. Baris kedua sepadan dengan semua isi botol, di dalam garis putus-putus: asid amino lepas, rantai peptida pendek dan protein panjang.',
+    text: [
+      'Asid amino bebas ialah satu asid amino tunggal, tidak bercantum dengan apa-apa. Peptida ialah dua atau lebih asid amino yang bercantum dalam rantai. Kedua-duanya bertentangan, bukan dua nama untuk satu benda.',
+      '“Jumlah asid amino” mengira setiap asid amino dalam botol, termasuk yang masih bercantum dalam peptida dan protein. “Asid amino bebas” hanya mengira yang lepas. Satu kajian makmal terhadap 22 produk mendapati asid amino bebas antara kurang daripada 1% hingga kira-kira 20%, dan cara produk dibuat lebih penting daripada bahan asalnya (Cavani et al. 2017).'
+    ],
+    todo: 'Apabila membandingkan botol, cari angka asid amino bebas, bukan jumlahnya sahaja. Jika hanya jumlah yang dicetak, tanya penjual angka bebasnya, dan bandingkan harga seliter dengan angka yang sama.'
+  },
+  calcium: {
+    h: 'Mengapa kalsium dicampur dengan asid amino?',
+    alt: 'Pokok dilihat dari sisi. Air membawa kalsium naik dari akar, kebanyakannya ke daun tua yang besar yang paling banyak melepaskan air; buah dan daun muda mendapat sedikit. Penyembur meletakkan kalsium yang dipegang oleh asid amino terus pada buah, berulang kali.',
+    text: [
+      'Kalsium hanya bergerak ke atas bersama air yang dilepaskan oleh daun, dan ia tidak bergerak keluar dari daun tua ke daun muda atau buah (University of Delaware). Buah dan pucuk muda melepaskan sedikit air, jadi ia mendapat sedikit kalsium.',
+      'Pengeluar mengikat kalsium dengan asid amino supaya ia kekal larut dalam tangki dan lebih mudah masuk ke daun, dan mereka mengatakan ia kurang membakar daun. Kami tidak menemui kajian yang mengukur dakwaan ini.',
+      'Apa yang ditunjukkan ujian: pada epal, semburan kalsium klorida, kalsium nitrat, satu produk kalsium asid amino dan kelat lain semuanya menaikkan kalsium buah selepas 10 semburan, tiada yang berjaya selepas 2 atau 6, dan kelat lain paling baik (Kuzin et al. 2021). Pada zaitun, kelat jenis asid amino memberi hasil lebih tinggi daripada kalsium klorida, tetapi kalsium buah tidak diukur (El-Hady et al. 2020). UMass mendapati kalsium klorida, kalsium nitrat dan satu produk berjenama sama berkesan pada jumlah kalsium yang sama. Tiada ujian pada durian.'
+    ],
+    todo: 'Bandingkan botol mengikut berapa banyak kalsium yang anda dapat bagi setiap ringgit: label menulisnya sebagai Ca atau CaO, dan 10% CaO kira-kira 7% Ca. Sembur terus pada daun muda dan buah kecil, lebih daripada sekali; dalam ujian, satu atau dua semburan jarang menaikkan kalsium buah. Kalsium dari tanah sampai ke buah hanya dengan aliran air yang berterusan, jadi pastikan tanah lembap. Baca label sebelum mencampur dengan produk lain.',
+    note: 'Ujian dibuat pada epal, zaitun dan kranberi, bukan durian.'
   },
   sources: {
     h: 'Sumber rujukan', intro: 'Panduan ini menggunakan sumber kerajaan Malaysia, Thailand dan Indonesia, kajian universiti tropika dan FAO. Kadar sepokok ialah contoh daripada Jabatan Pertanian Thailand untuk pokok durian berbuah; sentiasa semak label beg.',
@@ -139,7 +198,30 @@ I18N.ms = {
       'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Penyerapan nitrogen organik oleh tumbuhan (Inggeris)',
       'Jones et al. 2013, New Phytologist · Akar gandum dan bakteria tanah berebut nitrogen asid amino (Inggeris)',
       'FAO 2003 · Tenaga makanan: kaedah analisis, bab 2 (protein kira-kira 16% nitrogen; faktor 6.25; Inggeris)',
-      'Peraturan (EU) 2019/1009, Lampiran I, PFC 6 · Takrif biostimulan tumbuhan (Inggeris)'
+      'Peraturan (EU) 2019/1009, Lampiran I, PFC 6 · Takrif biostimulan tumbuhan (Inggeris)',
+      'NASA · Helaian fakta Bumi (udara 78.08% N₂)'
+    ],
+    nh4H: 'Ammonium dan akar',
+    nh4Links: [
+      'Esteban et al. 2016, Plant Science · Mekanisme ketoksikan ammonium dan usaha mencari toleransi',
+      'Xie et al. 2025, Int. J. Mol. Sci. · Fenotip dan mekanisme ketoksikan ammonium',
+      'University of Minnesota Extension · Baja urea (kawasan pH tinggi dan ammonia bebas dekat butiran)'
+    ],
+    mulchH: 'Sungkupan serpihan kayu',
+    mulchLinks: [
+      'Bell, Sullivan & Cook 2009, Oregon State University EC 1629 · Sungkupan untuk pokok hiasan berkayu',
+      'Caldwell, University of Vermont · Serpihan kayu dalam pengeluaran sayur',
+      'Rayne & Bandura, UW–Madison Extension · Kehilangan ammonia daripada baja urea',
+      'UC IPM · Kekurangan nitrogen (daun tua menguning dahulu)'
+    ],
+    labelH: 'Label asid amino dan semburan kalsium',
+    labelLinks: [
+      'Cavani et al. 2017, AIMS Agriculture and Food · Biostimulan hidrolisat protein (asid amino bebas dan jumlah)',
+      'Johnson & Ernest 2022, University of Delaware · Gangguan kalsium pada sayur dan buah',
+      'Autio & Bramlage, UMass Extension F-119R · Semburan kalsium pada daun epal',
+      'Kuzin et al. 2021, Acta Horticulturae · Produk kalsium dan kalsium buah epal',
+      'El-Hady et al. 2020, Bulletin of the National Research Centre · Semburan kalsium pada zaitun',
+      'Rojas-Barros et al. 2025, J. Soil Sci. Plant Nutr. · Kalsium daun pada kranberi'
     ],
     soilH: 'Di bawah satu pokok, serentak',
     readH: 'Lihat seluruh ladang, bukan daun sahaja.', readP: 'Daun kuning sahaja bukan diagnosis. Tanah bertakung air, akar rosak, perosak dan penuaan daun biasa boleh kelihatan seperti kekurangan nitrogen. Periksa saliran dan akar sebelum menambah nitrogen.',

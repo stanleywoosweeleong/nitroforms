@@ -519,3 +519,51 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
 .chain-layout{grid-template-areas:"fig side" "back side"}
 .chain-fig{grid-area:fig}.chain-side{grid-area:side;min-width:0}.chain-back{grid-area:back}
 @media(max-width:768px){.chain-layout{grid-template-areas:"fig" "side" "back"}}
+/* Ammonium harm: two animated scenes (CSS only, paused off screen, still under reduced motion) */
+.nh4{margin-top:40px}
+.nh4-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+.nh4-fig{margin:0;background:#fffef8;border:1px solid var(--line);border-radius:10px;padding:10px}
+.nh4-fig figcaption{font-size:17px;line-height:1.5;color:var(--ink);margin-top:8px}
+.anim-toggle{display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;padding:9px 16px;border:2px solid var(--ink);border-radius:6px;background:#fffef8;color:var(--ink);font-size:17px;font-weight:700}
+.nh4-points{margin:14px 0 0;padding-left:22px}
+.nh4-points li{font-size:17px;line-height:1.55;color:var(--ink);margin:6px 0}
+.nh4-do p{font-size:17px;line-height:1.55;color:var(--ink);margin:10px 0}
+.anim-art .mv{animation:var(--d) linear var(--del) infinite both}
+.anim-art .in,.anim-art .out{animation-name:mvIn}
+.anim-art .bounce{animation-name:mvBounce}
+.anim-art .gas{animation-name:mvGas;animation-timing-function:ease-out}
+@keyframes mvIn{0%{transform:translate(0,0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes mvBounce{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(var(--dx),var(--dy))}88%{opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes mvGas{0%{transform:translate(var(--dx),var(--dy));opacity:0}15%{opacity:1}55%{transform:translate(0,0);opacity:1}72%,100%{transform:translate(0,0);opacity:0}}
+.anim-art .late{animation:late 6s linear infinite}
+@keyframes late{0%,60%{opacity:0}72%,92%{opacity:1}100%{opacity:0}}
+.anim-art .halo{transform-origin:116px 64px;animation:halo 6s ease-in-out infinite}
+@keyframes halo{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(1)}}
+.anim-art .halo-t{animation:haloT 6s ease-in-out infinite}
+@keyframes haloT{0%,10%{opacity:0}25%,60%{opacity:1}80%,100%{opacity:0}}
+.anim-art .dissolve{transform-origin:116px 58px;animation:dissolve 6s ease-in infinite}
+@keyframes dissolve{0%{transform:scale(1);opacity:1}30%{transform:scale(.2);opacity:1}38%,94%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.anim-art .rise{animation:rise 6s ease-out infinite}
+@keyframes rise{0%,15%{opacity:0;transform:translateY(6px)}30%,55%{opacity:1;transform:translateY(0)}75%,100%{opacity:0;transform:translateY(-8px)}}
+.anim-art .die{animation:die 6s linear infinite}
+@keyframes die{0%,22%{stroke:#7a5a3a}45%,100%{stroke:#a7a79c}}
+.anim-art .hand{transform-origin:0 0;animation:hand 6s linear infinite}
+@keyframes hand{to{transform:rotate(360deg)}}
+.anim-art .grow{animation:grow 5s ease-out infinite}
+@keyframes grow{0%{stroke-dashoffset:30}70%,100%{stroke-dashoffset:0}}
+.anim-art .still-only{display:none}
+.nh4.paused .anim-art *,.nh4.off .anim-art *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.anim-art *{animation:none!important}.anim-art .still-only{display:inline}.anim-toggle{display:none}}
+/* Fold-open cards with a picture (expert detail, wood chips, labels, calcium) */
+.fold-card{border:1px solid var(--line);border-radius:10px;background:#fffef8;margin:14px 0}
+.fold-card>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:18px;line-height:1.35;color:var(--ink);list-style:none;display:flex;gap:12px;align-items:center}
+.fold-card>summary::-webkit-details-marker{display:none}
+.fold-card>summary::after{content:'+';margin-left:auto;font-size:24px;line-height:1;font-weight:400}
+.fold-card[open]>summary::after{content:'−'}
+.fold-body{padding:0 16px 14px}
+.fold-body p{font-size:17px;line-height:1.55;color:var(--ink);margin:10px 0}
+.fold-body .fold-art{max-width:560px;margin:2px 0 12px}
+.fold-body .soil-do{margin-top:12px}
+.fold-note{border-top:1px solid var(--line);padding-top:8px}
+.chain-folds{margin-top:18px}
+@media(max-width:768px){.nh4-grid{grid-template-columns:1fr;gap:12px}.nh4{margin-top:28px}.fold-card>summary{font-size:17px;padding:13px 12px}.fold-body{padding:0 12px 12px}}
