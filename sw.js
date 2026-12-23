@@ -1,4 +1,4 @@
-const CACHE = 'nitroforms-v28';
+const CACHE = 'nitroforms-v29';
 const ASSETS = ['./', './index.html', './style.css', './lang-en.js', './lang-zh.js', './lang-ms.js', './soil.js', './art.js', './scenes.js', './scenes-more.js', './app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)

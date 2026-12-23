@@ -76,7 +76,8 @@ function ureaBurnArt(label) {
   // A root kept away from the zone (stays healthy) and a young root tip that reaches into it.
   s += rootPath(`M236 ${H - 16} Q140 ${H - 26} 24 ${H - 14}`, 6);
   s += rootPath(`M238 ${G + 58} Q206 ${G + 54} 182 ${G + 46}`, 5);
-  s += `<path class="die" d="M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}" stroke="#3f3d38" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  // The tip inside the zone: drawn alive, then a dark dead tip fades in over it (an opacity change, which every browser animates).
+  s += rootPath(`M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}`, 5) + `<path class="die" d="M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}" stroke="#2f2d29" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   // Granule dissolving on the surface.
   s += `<circle class="dissolve" cx="${cx}" cy="${G - 6}" r="9" fill="${C.prill}" stroke="${C.prillLine}" stroke-width="1.8"/>`;
   // NH₃ spreading out, then NH₄⁺ further out once it turns over.
