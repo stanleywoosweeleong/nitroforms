@@ -172,3 +172,34 @@ footer p, #connection { font-size: 14px; }
 @media(max-width:1100px){.soil-layout{grid-template-columns:minmax(0,1fr)}.soil-figure{position:static;max-width:640px;width:100%;margin:0 auto}.cond-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.soil-section p,.cond dd{font-size:19px}.cond dt{font-size:17px}.cond-grid{grid-template-columns:minmax(0,1fr)}.soil-steps li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:14px}.soil-figure{padding:4px}}
 @media(min-width:769px){.soil-section p,.cond dd{font-size:20px}}
+
+/* Language button (shows the current language) and first-launch picker. */
+header{flex-wrap:nowrap;gap:10px}
+.brand{min-width:0}
+.head-tools{display:flex;align-items:center;gap:10px;flex:none}
+.lang-btn{min-width:56px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fffef8;color:var(--ink);font-size:18px;font-weight:800;line-height:1}
+.lang-btn:hover{background:#eaf0df}
+#langpick{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+#langpick[hidden]{display:none}
+#langpick:focus{outline:0}
+#langpick .lp-logo{width:72px;height:76px;font-size:48px;border-radius:16px}
+#langpick .lp-logo span{font-size:28px;right:8px;top:-4px}
+.lp-title{font-size:34px;font-weight:800;color:var(--ink);margin:6px 0 0;letter-spacing:-1px}
+.lp-sub{font-size:17px;font-weight:600;color:#3d4a3f;margin:0 0 14px;text-align:center}
+#langpick button{width:min(18rem,84vw);min-height:60px;border-radius:10px;border:2px solid var(--ink);background:#fffef8;color:var(--ink);font-size:22px;font-weight:800}
+#langpick button:hover,#langpick button:focus-visible{background:var(--ink);color:#fffef8}
+body.picking{overflow:hidden}
+/* Chinese text: no tight Latin letter-spacing. */
+html:lang(zh-Hans) h1,html:lang(zh-Hans) h2,html:lang(zh-Hans) .eyebrow,html:lang(zh-Hans) .tag,html:lang(zh-Hans) .label,html:lang(zh-Hans) .map-top{letter-spacing:0}
+html:lang(zh-Hans) h1{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+.primary b{font-weight:inherit}
+
+/* Tapped number: explanation opens in place, under the drawing. */
+.soil-pop{position:relative;margin:8px 4px 4px;border:2px solid #c27642;border-radius:10px;background:#fbf1e6;padding:14px 16px}
+.soil-pop[hidden]{display:none}
+.soil-pop-head{display:flex;align-items:center;gap:12px;padding-right:44px}
+.soil-pop-head h3{margin:0}
+.soil-pop .soil-num{background:#c27642;flex:none}
+.soil-pop-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;font-size:30px;line-height:1;color:var(--ink)}
+.soil-figure{max-height:none}
+@media(min-width:1101px){.soil-figure{max-height:calc(100vh - 24px);overflow:auto}}

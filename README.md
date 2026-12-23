@@ -1,6 +1,8 @@
 # Nitroforms
 
-An installable, offline-capable nitrogen field guide for agriculture.
+An installable, offline-capable nitrogen field guide for agriculture, in 中文, English and Malay.
+
+On first launch the app asks for a language (中文 / English / Malay) and remembers it; the header button shows the current language (中文 / EN / BM) and reopens the picker. All words live in `lang-zh.js`, `lang-en.js` and `lang-ms.js` with identical keys and array order.
 
 Live: https://stanleywoosweeleong.github.io/nitroforms/
 
@@ -17,7 +19,7 @@ No build step or production dependencies. From the parent directory run `python 
 
 GitHub Pages can serve the repository root on `main`. All assets are local and relative to the project path. The dedicated manifest identity is `/nitroforms/`. Includes 192px and 512px icons, a maskable icon, SVG favicon and Apple touch icon.
 
-The service worker precaches the complete application; external sources need internet. Bump the cache version in `sw.js` when changing application assets. Online requests prefer fresh content and fall back to the offline cache. Old app caches are removed on activation, and existing app windows reload once when upgrading to show the new design. No analytics or user data collection.
+The service worker precaches the complete application; external sources need internet. Bump the cache version in `sw.js` when changing application assets, and list any new file in its `ASSETS`. Online requests prefer fresh content and fall back to the offline cache. Old app caches are removed on activation, and existing app windows reload once when upgrading to show the new design. No analytics or user data collection.
 
 Content is educational, not a fertilizer prescription. Source links appear in the app; actual product labels and local agronomic recommendations take precedence. Soil lab categories are illustrative, not quantitative predictions.
 
