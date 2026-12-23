@@ -15,7 +15,7 @@ I18N.en = {
     noteTitle: 'Right source. Right rate. Right time. Right place.',
     noteText: 'Feed the leaf flushes after harvest, hold straight nitrogen before flowering, and lean on potassium while fruit grows.',
     noteTag: 'THE 4R PRINCIPLE', footer: 'A little chemistry. A better understanding of growth.', sourcesBtn: 'Sources & field notes →', close: 'Close dialog',
-    size: 'Text size', share: 'Share', shareTitle: 'Share this app', shareHint: 'Scan this code with a phone camera to open the app.', moreApps: 'More apps:', wa: 'Share on WhatsApp', copy: 'Copy link', more: 'More…', copied: 'Link copied.', copyFail: 'Could not copy. Press and hold the link above to copy it.', shareMsg: 'Nitroforms: see how nitrogen fertiliser changes in the soil and what roots do about it. Free, works offline:',
+    size: 'Text size', share: 'Share', shareTitle: 'Share this app', shareHint: 'Scan this code with a phone camera to open the app.', moreApps: 'More apps:', wa: 'Share on WhatsApp', copy: 'Copy link',more: 'More…', copied: 'Link copied.', copyFail: 'Could not copy. Press and hold the link above to copy it.', shareMsg: 'Nitroforms: see how nitrogen fertiliser changes in the soil and what roots do about it. Free, works offline:',
     ready: 'Ready to explore', online: '● Online', offline: '● Offline mode', offlineReady: '● Offline ready', offlineNo: 'Online · offline setup unavailable',
     upside: 'THE UPSIDE', watch: 'WATCH FOR', transformation: 'TRANSFORMATION', inField: 'IN THE FIELD', inTheField: 'In the field:'
   },
@@ -43,7 +43,7 @@ I18N.en = {
     ['Denitrification','NO₃⁻ → NO₂⁻ → NO → N₂O → N₂ ↑','In oxygen-limited wet soils, microbes can use nitrate instead of oxygen. Gaseous N is lost; nitrous oxide is a potent greenhouse gas. N₂O can also arise during nitrification.','Avoid large nitrate pools before saturation. Drainage management and timing matter; waterlogged roots also struggle to take up nutrients.'],
     ['Fixation','N₂ → Ammonia → Organic N','Specialized microbes convert atmospheric N₂ into biologically usable N. Legume root-nodule bacteria exchange fixed N for plant carbon. Industrial fixation supplies ammonia used to manufacture fertilizers.','Most crops cannot use N₂ gas directly. Effective legume fixation requires suitable rhizobia and growing conditions; excessive mineral N can suppress nodulation.']
   ],
-  formsTab: { h: 'What the shop sells, and when to use it.', sub: 'Common nitrogen fertilisers in Malaysian shops, with when each one fits a durian orchard.', tag: 'FERTILISER LIBRARY', filter: 'Filter fertilisers',
+  formsTab: {more: 'How it works and what to watch', h: 'What the shop sells, and when to use it.', sub: 'Common nitrogen fertilisers in Malaysian shops, with when each one fits a durian orchard.', tag: 'FERTILISER LIBRARY', filter: 'Filter fertilisers',
     behaves: 'HOW IT BEHAVES', choose: 'CHOOSE THIS WHEN', speedL: 'How fast the nitrogen is ready', speeds: { fast: 'Fast', mid: 'Medium', slow: 'Slow' },
     note: 'Grades are % N – P₂O₅ – K₂O by weight; the first number is the nitrogen. Always check the bag label. The kg per tree in the Thai programme are for bearing trees.' },
   types: { All:'All', Straight:'Nitrogen only', Compound:'Compound NPK', Slow:'Slow-release', Organic:'Organic' },
@@ -125,7 +125,7 @@ I18N.en = {
   },
   soil: {
     h: 'Under one tree, all at once.', sub: 'In real soil these nine changes happen at the same time, side by side. Tap a number to read what it means.', tag: 'SOIL & ROOTS',
-    caption: 'Drawing, not to scale.', step: 'Step {n}', do: 'Do:',
+    caption: 'Drawing, not to scale.', allSteps: 'All 9 explanations', step: 'Step {n}', do: 'Do:',
     svgTitle: 'Cross-section of soil under a tree, showing nine nitrogen processes at once: urea turning into ammonium, ammonia escaping, ammonium held on clay, nitrification, root uptake, roots growing into a nitrogen patch, nitrate leaching, denitrification in waterlogged soil and surface runoff.',
     urea: 'Urea → NH₄⁺', ground: 'Groundwater', wet: 'Waterlogged', sand: 'Sandy subsoil', patch: 'Nitrogen-rich patch',
     condH: 'When the soil changes, the roots and the tree change too.', cSoil: 'Soil', cRoots: 'Roots', cTree: 'The tree shows',

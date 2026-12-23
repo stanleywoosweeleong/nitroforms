@@ -283,3 +283,102 @@ dialog h3{font-size:19px;margin:22px 0 6px}
 .art-caption{position:static;margin-top:8px;text-align:center}
 .map-note,.section-head p,.card p,.detail p{color:#2c3a30}
 .fert-card .card-top>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+
+/* ===== Compact layout (Dec 2026): less empty space on phones, use the width on desktop. Text sizes stay large. ===== */
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper)}
+.tabs::-webkit-scrollbar{display:none}
+.soil-all{margin:0}
+.soil-all>summary,.cond summary{cursor:pointer;list-style:none}
+.soil-all>summary::-webkit-details-marker,.cond summary::-webkit-details-marker{display:none}
+.soil-all>summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:#fffef8;color:var(--ink);font-size:18px;font-weight:750;margin-bottom:12px}
+.soil-all>summary::after,.cond summary::after{content:"";width:10px;height:10px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px auto;flex:none;transition:transform .2s}
+.soil-all[open]>summary::after,.cond details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.cond summary{min-height:48px}
+.cond details[open] summary{margin-bottom:4px}
+.stage-buttons button b{font-size:20px;font-weight:800;margin-right:6px}
+.growth-side{min-width:0}
+
+@media (max-width:768px){
+  header{padding:8px 14px}
+  .hero{padding:16px 16px 10px;min-height:0;gap:0}
+  .hero-art,.hero-foot,.hero .primary{display:none}
+  .eyebrow{font-size:15px!important}
+  .hero h1{font-size:34px;line-height:1.12;letter-spacing:-1px;margin:8px 0 6px}
+  .hero p{font-size:17px;line-height:1.55;margin:0}
+  .hero p br{display:none}
+  .tabs{display:flex;grid-template-columns:none;gap:4px;margin:6px 0 0;padding:0 10px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);box-shadow:0 2px 0 #00000008}
+  .tabs button{flex:none;font-size:0;min-height:50px;padding:8px 12px;border-bottom:3px solid transparent;border-radius:0}
+  .tabs button.active{background:#e7edda;border-radius:6px 6px 0 0;border-bottom-color:var(--ink)}
+  .tabs span{font-size:17px;white-space:nowrap;line-height:1.2}
+  #panel{padding:14px 14px 6px;min-height:0}
+  .section-head{margin-bottom:12px}
+  h2{font-size:26px;margin-bottom:6px}
+  h3{font-size:21px;margin:6px 0}
+  .section-head p{line-height:1.5}
+  .cycle-map,.detail,.card,.controls,.lab-result,.cond{padding:14px}
+  .cycle-layout,.lab,.cards{gap:12px}
+  .map-top{font-size:14px;gap:4px}
+  .flow{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr) auto minmax(0,1fr);flex-direction:row;align-items:center;gap:4px;margin:12px 0}
+  .entry-nodes{flex-direction:column;gap:6px}
+  .entry-nodes .node,.flow>.node{min-height:0;padding:8px 4px;width:auto}
+  .node strong,.entry-nodes .node strong{font-size:19px}
+  .node small{font-size:15px;line-height:1.25;display:block;overflow-wrap:anywhere}
+  .flow>.arrow{transform:none;font-size:18px}
+  .processes{gap:6px}
+  .processes button,.chips button{min-height:44px;padding:6px 10px;font-size:16px}
+  .chips{gap:6px;margin-bottom:12px}
+  .map-note{margin-top:10px}
+  .soil-section{margin-top:22px;padding-top:16px}
+  .soil-layout{gap:12px}
+  .soil-figure{padding:4px}
+  .soil-steps{gap:8px}
+  .soil-steps li{padding:12px}
+  .cond-h{margin-top:22px;font-size:24px}
+  .cond-grid{gap:10px;margin-top:10px}
+  .cond-icon{width:40px;height:40px}
+  .cond .soil-do{margin-top:8px}
+  .fert-card .card-top{gap:10px}
+  .fert-icon{width:56px;height:46px}
+  .card .formula{font-size:24px}
+  .speed-row{margin:6px 0 2px}
+  .benefit h4,.risk h4{margin-top:10px}
+  .cal-figure{padding:4px;margin-bottom:10px}
+  .cal-legend{font-size:15px;padding:4px}
+  .stage-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:12px}
+  .stage-buttons button{min-height:56px;padding:4px 2px;font-size:15px!important;text-align:center!important;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .stage-buttons button b{margin:0}
+  .stage-content{gap:10px}
+  .stage-intro{padding:14px}
+  .annual{margin-top:14px;padding:12px 14px}
+  .leaf-grid{gap:10px;margin-top:10px}
+  .leaf-card{grid-template-columns:56px minmax(0,1fr);gap:10px;padding:12px}
+  .leaf-art{width:56px}
+  .pick-group{margin-bottom:14px}
+  .pick{min-height:48px}
+  .do-now{margin-top:12px;padding:12px}
+  .field-note{margin:14px;padding:14px 0}
+  footer{padding:6px 14px 18px}
+}
+
+@media (min-width:769px){
+  .hero{min-height:0;padding:36px 45px 20px}
+  .hero-art{min-height:320px;height:340px}
+  .tabs{margin-top:0}
+  .tabs button{padding:16px 12px}
+  #panel{min-height:0;padding-top:28px}
+}
+@media (min-width:1101px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .growth-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+  .growth-side{position:sticky;top:80px}
+  .growth-layout .stage-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .growth-layout .stage-intro,.growth-layout .stage-do{grid-column:1/-1}
+  .stage-buttons{flex-wrap:wrap}
+  .stage-buttons button{flex:1 1 30%}
+  .leaf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.more{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;color:var(--ink)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"";width:9px;height:9px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);margin:0 6px 4px auto;transition:transform .2s}
+.more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}

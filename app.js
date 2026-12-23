@@ -59,16 +59,16 @@ function cycle() {
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><p>${x[4]}</p><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
   const t = T(), g = t.growthTab, s = t.stages[n];
-  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
-<div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}">${i + 1} · ${x[1]}</button>`).join('')}</div>
+  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="growth-layout"><div class="growth-side"><figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
+<div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}"><b>${i + 1}</b><span>${x[1]}</span></button>`).join('')}</div></div>
 <div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p><div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
-<article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div>
+<article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
 <div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
 <h2 class="cond-h">${g.leafH}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
 }
@@ -102,12 +102,19 @@ function renderTab(tab) {
   currentTab = tab;
   document.querySelectorAll('[data-tab]').forEach(x => { const on = x.dataset.tab === tab; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
   ({ cycle, forms: renderForms, growth, lab })[tab]();
+  const nav = $('#explore'), btn = nav && nav.querySelector('.active');
+  if (btn && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = btn.offsetLeft - 16;
+}
+// After a tab is chosen far down the page, bring the start of the new content under the sticky tab bar.
+function toPanelTop() {
+  const nav = $('#explore'); if (!nav) return;
+  if (nav.getBoundingClientRect().top <= 1) window.scrollTo({ top: $('#panel').getBoundingClientRect().top + window.scrollY - nav.offsetHeight, behavior: 'auto' });
 }
 function showDialog(html) { $('#dialog-content').innerHTML = html; $('#info').showModal(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = T();
-  if (b.dataset.tab) renderTab(b.dataset.tab);
+  if (b.dataset.tab) { renderTab(b.dataset.tab); toPanelTop(); }
   if (b.dataset.form) {
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', false); });

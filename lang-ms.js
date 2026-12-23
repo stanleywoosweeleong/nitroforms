@@ -15,7 +15,7 @@ I18N.ms = {
     noteTitle: 'Sumber betul. Kadar betul. Masa betul. Tempat betul.',
     noteText: 'Beri makan pucuk baru selepas tuaian, tahan baja nitrogen sebelum berbunga, dan utamakan kalium semasa buah membesar.',
     noteTag: 'PRINSIP 4R', footer: 'Sedikit kimia. Lebih faham tentang pertumbuhan.', sourcesBtn: 'Sumber & nota ladang →', close: 'Tutup',
-    size: 'Saiz teks', share: 'Kongsi', shareTitle: 'Kongsi aplikasi ini', shareHint: 'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.', moreApps: 'Aplikasi lain:', wa: 'Kongsi di WhatsApp', copy: 'Salin pautan', more: 'Lagi…', copied: 'Pautan disalin.', copyFail: 'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalinnya.', shareMsg: 'Nitroforms: lihat bagaimana baja nitrogen berubah dalam tanah dan apa yang akar lakukan. Percuma, boleh digunakan di luar talian:',
+    size: 'Saiz teks', share: 'Kongsi', shareTitle: 'Kongsi aplikasi ini', shareHint: 'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.', moreApps: 'Aplikasi lain:', wa: 'Kongsi di WhatsApp', copy: 'Salin pautan',more: 'Lagi…', copied: 'Pautan disalin.', copyFail: 'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalinnya.', shareMsg: 'Nitroforms: lihat bagaimana baja nitrogen berubah dalam tanah dan apa yang akar lakukan. Percuma, boleh digunakan di luar talian:',
     ready: 'Sedia untuk diterokai', online: '● Dalam talian', offline: '● Mod luar talian', offlineReady: '● Sedia di luar talian', offlineNo: 'Dalam talian · tetapan luar talian tidak tersedia',
     upside: 'KEBAIKAN', watch: 'BERHATI-HATI', transformation: 'PERUBAHAN', inField: 'DI LADANG', inTheField: 'Di ladang:'
   },
@@ -43,7 +43,7 @@ I18N.ms = {
     ['Denitrifikasi','NO₃⁻ → NO₂⁻ → NO → N₂O → N₂ ↑','Dalam tanah basah yang kurang oksigen, mikrob boleh menggunakan nitrat sebagai ganti oksigen. N hilang sebagai gas; nitrus oksida ialah gas rumah hijau yang kuat. N₂O juga boleh terhasil semasa nitrifikasi.','Elakkan banyak nitrat dalam tanah sebelum ia bertakung air. Pengurusan saliran dan masa penting; akar yang terendam juga sukar menyerap nutrien.'],
     ['Pengikatan nitrogen','N₂ → Ammonia → N organik','Mikrob khas menukar N₂ dari udara kepada N yang boleh digunakan oleh hidupan. Bakteria nodul akar kekacang menukar N yang diikat dengan karbon daripada tanaman. Pengikatan industri menghasilkan ammonia untuk membuat baja.','Kebanyakan tanaman tidak boleh menggunakan gas N₂ terus. Pengikatan oleh kekacang memerlukan rizobium dan keadaan tumbesaran yang sesuai; N mineral berlebihan boleh menghalang pembentukan nodul.']
   ],
-  formsTab: { h: 'Apa yang dijual di kedai, dan bila menggunakannya.', sub: 'Baja nitrogen biasa di kedai pertanian Malaysia, dan bila setiap satu sesuai untuk kebun durian.', tag: 'PERPUSTAKAAN BAJA', filter: 'Tapis baja',
+  formsTab: {more: 'Cara ia bertindak dan perkara diperhati', h: 'Apa yang dijual di kedai, dan bila menggunakannya.', sub: 'Baja nitrogen biasa di kedai pertanian Malaysia, dan bila setiap satu sesuai untuk kebun durian.', tag: 'PERPUSTAKAAN BAJA', filter: 'Tapis baja',
     behaves: 'CARA IA BERTINDAK', choose: 'PILIH INI APABILA', speedL: 'Berapa cepat nitrogen sedia diserap', speeds: { fast: 'Cepat', mid: 'Sederhana', slow: 'Perlahan' },
     note: 'Gred ialah % N – P₂O₅ – K₂O mengikut berat; nombor pertama ialah nitrogen. Sentiasa semak label beg. Kadar kg sepokok dalam program Thailand adalah untuk pokok yang sudah berbuah.' },
   types: { All:'Semua', Straight:'Nitrogen sahaja', Compound:'Sebatian NPK', Slow:'Lepasan perlahan', Organic:'Organik' },
@@ -123,7 +123,7 @@ I18N.ms = {
   },
   soil: {
     h: 'Di bawah satu pokok, serentak.', sub: 'Dalam tanah sebenar, sembilan perubahan ini berlaku pada masa yang sama, bersebelahan. Ketik satu nombor untuk membaca maksudnya.', tag: 'TANAH & AKAR',
-    caption: 'Lukisan, bukan mengikut skala.', step: 'Langkah {n}', do: 'Buat:',
+    caption: 'Lukisan, bukan mengikut skala.', allSteps: 'Semua 9 penerangan', step: 'Langkah {n}', do: 'Buat:',
     svgTitle: 'Keratan rentas tanah di bawah sebatang pokok, menunjukkan sembilan proses nitrogen serentak: urea menjadi ammonium, ammonia terlepas, ammonium dipegang tanah liat, nitrifikasi, pengambilan oleh akar, akar tumbuh ke kawasan kaya nitrogen, larut lesap nitrat, denitrifikasi dalam tanah bertakung air dan air larian di permukaan.',
     urea: 'Urea → NH₄⁺', ground: 'Air bawah tanah', wet: 'Bertakung air', sand: 'Subtanah berpasir', patch: 'Kawasan kaya N',
     condH: 'Apabila tanah berubah, akar dan pokok juga berubah.', cSoil: 'Tanah', cRoots: 'Akar', cTree: 'Tanda pada pokok',
