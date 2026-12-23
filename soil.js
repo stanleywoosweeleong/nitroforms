@@ -109,7 +109,7 @@ ${pill(470, 622, 'NO₃⁻', '#c27642')}
 <g fill="#fffef8" stroke="#5d93b5" stroke-width="2"><circle cx="176" cy="590" r="7"/><circle cx="190" cy="566" r="5"/><circle cx="172" cy="546" r="8"/></g>
 ${pill(196, 506, 'N₂O, N₂ ↑', '#5d93b5', 132)}
 ${pill(54, 636, 'NO₃⁻', '#c27642')}
-<g fill="#14261f" font-size="19" font-weight="700"><text x="16" y="740">Groundwater</text><text x="14" y="692">Waterlogged</text><text x="296" y="470">Sandy subsoil</text><text x="330" y="376">Nitrogen-rich patch</text></g>
+<g fill="#14261f" font-size="22" font-weight="700"><text x="16" y="742">Groundwater</text><text x="14" y="692">Waterlogged</text><text x="296" y="470">Sandy subsoil</text><text x="330" y="376">Nitrogen-rich patch</text></g>
 ${mark(1, 246, 214)}${mark(2, 384, 92)}${mark(3, 212, 300)}${mark(4, 520, 244)}${mark(5, 246, 438)}${mark(6, 438, 270)}${mark(7, 528, 560)}${mark(8, 226, 600)}${mark(9, 584, 226)}
 </svg>`;
 }
