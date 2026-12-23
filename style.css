@@ -515,3 +515,7 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
 .chain-card .sc-art{max-width:480px;margin:10px 0 14px}
 .chain-card .soil-do{font-size:17px;line-height:1.5;color:var(--ink);margin:12px 0 0}
 @media(max-width:768px){.chain-card{border:2px solid var(--ink)}}
+/* Desktop: picture and soil paragraph on the left, buttons and card on the right. Phones: picture, buttons and card together, paragraph after. */
+.chain-layout{grid-template-areas:"fig side" "back side"}
+.chain-fig{grid-area:fig}.chain-side{grid-area:side;min-width:0}.chain-back{grid-area:back}
+@media(max-width:768px){.chain-layout{grid-template-areas:"fig" "side" "back"}}

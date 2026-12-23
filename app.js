@@ -73,7 +73,7 @@ function chainCard(i) {
 function chainSection() {
   const c = T().chain;
   const chips = `<h4 class="chain-tap">${c.tap}</h4><div class="processes chain-chips">${c.parts.map((p, i) => `<button type="button" data-chain="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${p[1]}</button>`).join('')}</div>`;
-  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><div><figure class="chain-fig">${chainArt(c.alt).replace('data-part="0"', 'data-part="0" class="hl"')}</figure><p class="chain-back">${c.back}</p></div><div>${chips}<article class="detail chain-card" id="chain-card" aria-live="polite">${chainCard(0)}</article></div></div></section>`;
+  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><figure class="chain-fig">${chainArt(c.alt).replace('data-part="0"', 'data-part="0" class="hl"')}</figure><div class="chain-side">${chips}<article class="detail chain-card" id="chain-card" aria-live="polite">${chainCard(0)}</article></div><p class="chain-back">${c.back}</p></div></section>`;
 }
 // Light up the boxes and arrows a choice involves, so the diagram itself shows what changed.
 const FORM_PATH = { organic: [['organic', 'ammonium'], ['down']], urea: [['urea', 'ammonium'], ['down']], ammonium: [['ammonium', 'nitrate'], ['nitrify']], nitrate: [['nitrate'], []] };
