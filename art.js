@@ -18,7 +18,7 @@ function stageIcon(i, x) {
 }
 function calendarArt(active) {
   const cols = [0, 1, 2, 3, 4];
-  return `<svg class="cal-art" viewBox="0 0 500 236" role="img" aria-hidden="true">
+  return `<svg class="cal-art" viewBox="0 0 500 236" aria-hidden="true">
 <path d="M18 186 H482" stroke="#a9845a" stroke-width="2"/>
 ${cols.map(i => {
     const x = 50 + i * 100, [n, k] = STAGE_BARS[i], on = i === active;

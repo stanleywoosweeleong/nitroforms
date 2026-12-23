@@ -78,7 +78,7 @@ ${pill(282, 250, 'NH₄⁺', '#6f9a4f')}
 ${pill(306, 340, 'NH₄⁺', '#6f9a4f')}
 <!-- nitrification: air pores, microbes -->
 <g fill="#fffef8" stroke="#a9845a" stroke-width="2"><circle cx="476" cy="262" r="14"/><circle cx="560" cy="278" r="11"/><circle cx="566" cy="392" r="12"/></g>
-<g fill="#183f33" font-size="13" font-weight="700" text-anchor="middle"><text x="476" y="267">O₂</text><text x="560" y="283">O₂</text><text x="566" y="397">O₂</text></g>
+<g fill="#183f33" font-size="18" font-weight="700" text-anchor="middle"><text x="476" y="267">O₂</text><text x="560" y="283">O₂</text><text x="566" y="397">O₂</text></g>
 <g fill="#5f8f3e"><rect x="496" y="294" width="26" height="11" rx="5.5" transform="rotate(-20 509 299)"/><rect x="530" y="304" width="26" height="11" rx="5.5" transform="rotate(25 543 309)"/><rect x="470" y="300" width="22" height="10" rx="5" transform="rotate(10 481 305)"/></g>
 ${pill(506, 344, 'NH₄⁺ → NO₃⁻', '#c27642', 172)}
 <!-- root uptake at a root tip -->
@@ -96,17 +96,6 @@ ${pill(54, 636, 'NO₃⁻', '#c27642')}
 <g fill="#14261f" font-size="22" font-weight="700"><text x="16" y="742">${S().ground}</text><text x="14" y="692">${S().wet}</text><text x="436" y="486" text-anchor="end">${S().sand}</text><text x="392" y="376" text-anchor="middle">${S().patch}</text></g>
 ${mark(1, 246, 214)}${mark(2, 384, 92)}${mark(3, 212, 300)}${mark(4, 520, 244)}${mark(5, 246, 438)}${mark(6, 438, 270)}${mark(7, 528, 560)}${mark(8, 226, 600)}${mark(9, 584, 226)}
 </svg>`;
-}
-function soilIcon(k) {
-  const icons = {
-    good: '<circle cx="24" cy="24" r="11" fill="#e1b23a"/><path d="M8 40 Q24 32 40 40" stroke="#6f9a4f" stroke-width="5" fill="none"/>',
-    dry: '<circle cx="24" cy="16" r="9" fill="#e1b23a"/><path d="M6 32 L42 32 M10 38 L18 44 M24 38 L22 46 M34 38 L40 44" stroke="#8d6b48" stroke-width="4" fill="none" stroke-linecap="round"/>',
-    rain: '<path d="M10 20 Q10 8 24 9 Q38 8 38 20 Z" fill="#9aa7af"/><path d="M14 26 L11 36 M24 26 L21 40 M34 26 L31 36" stroke="#4f86a8" stroke-width="4" stroke-linecap="round"/>',
-    flood: '<path d="M4 20 q5 -5 10 0 t10 0 t10 0 t10 0 M4 32 q5 -5 10 0 t10 0 t10 0 t10 0" stroke="#4f86a8" stroke-width="4" fill="none"/><circle cx="24" cy="42" r="4" fill="#4f86a8"/>',
-    acid: '<rect x="8" y="8" width="32" height="32" rx="6" fill="#f1d58a" stroke="#c27642" stroke-width="3"/><text x="24" y="31" text-anchor="middle" font-size="16" font-weight="800" fill="#14261f">pH</text>',
-    heap: '<path d="M6 40 Q24 8 42 40 Z" fill="#fffef8" stroke="#8b8b80" stroke-width="3"/><path d="M4 42 L44 42" stroke="#8d6b48" stroke-width="4"/>'
-  };
-  return `<svg class="cond-icon" viewBox="0 0 48 48" aria-hidden="true">${icons[k]}</svg>`;
 }
 function soilScene() {
   const s = S();

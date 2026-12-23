@@ -567,3 +567,21 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
 .fold-note{border-top:1px solid var(--line);padding-top:8px}
 .chain-folds{margin-top:18px}
 @media(max-width:768px){.nh4-grid{grid-template-columns:1fr;gap:12px}.nh4{margin-top:28px}.fold-card>summary{font-size:17px;padding:13px 12px}.fold-body{padding:0 12px 12px}}
+/* ---- Type floor, applied last (Stanley's standard: text at least 17px, medium weight or heavier, dark ink).
+   Earlier rules above set some labels to 14–16px and a few paragraphs to normal weight; this block wins over them. ---- */
+.tabs .tab-short,.processes button,.chips button,.node small,.detail .label,.card .label,.label,.tag,.map-top,.map-top span,
+.soil-figure figcaption,footer p,#connection,.cal-legend,.cal-legend .key,.cond dt,.brand-note,.share-url,#shareDlg .share-url{font-size:17px}
+.eyebrow,.art-caption,.hero-foot small,.note-tag{font-size:17px!important}
+.stage-buttons button{font-size:17px!important}
+footer p,#connection{font-weight:500}
+.map-top,.map-top span{color:var(--ink)}
+.detail .label,.card .label,.label{color:#2f4a2a}
+#connection{color:#2c3a30}
+.source-link b{color:#2c3a30}
+.flow .arrow{color:#4f6440}
+h1 em{color:#4c6e36}
+.nh4-fig figcaption,.nh4-points li,.nh4-do p,.fold-body p,.chain-back,.anim-toggle{font-weight:500}
+/* Five stage buttons in one row fit Chinese at 17px, but English and Malay words ("Recover", "Tahan N") overflowed on
+   narrow phones and at the larger Aa sizes. There they go in rows of three. */
+@media(max-width:430px){html:not(:lang(zh-Hans)) .stage-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){html:not(:lang(zh-Hans))[data-textsize="1"] .stage-buttons,html:not(:lang(zh-Hans))[data-textsize="2"] .stage-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}

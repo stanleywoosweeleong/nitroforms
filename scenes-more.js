@@ -25,7 +25,7 @@ function nh4RootArt(label) {
   const rnd = rng(7);
   let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(st, HPLUS)}<linearGradient id="${gTop}" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc2"/><stop offset="1" stop-color="#d8c39c"/></linearGradient></defs>`;
   // Legend strip.
-  s += `<rect width="${W}" height="${top - 14}" fill="${C.sky}"/>${ion(40, 20, 'NH₄⁺', C.nh4, 13)}${ion(102, 20, 'NO₃⁻', C.no3, 13)}${ion(154, 20, 'H⁺', HPLUS, 13)}${ion(240, 20, 'K⁺ Ca²⁺ Mg²⁺', CA, 13)}`;
+  s += `<rect width="${W}" height="${top - 14}" fill="${C.sky}"/>${ion(32, 21, 'NH₄⁺', C.nh4, 15)}${ion(90, 21, 'NO₃⁻', C.no3, 15)}${ion(140, 21, 'H⁺', HPLUS, 15)}${ion(232, 21, 'K⁺ Ca²⁺ Mg²⁺', CA, 15)}`;
   // A block of soil drawn with a top and a side face, for depth.
   const d = uid('np');
   s += `<defs><pattern id="${d}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${C.soil}"/><circle cx="4" cy="5" r="1.7" fill="${C.dot}"/><circle cx="12" cy="12" r="1.4" fill="${C.dot2}"/></pattern></defs>`;
@@ -72,7 +72,7 @@ function ureaBurnArt(label) {
   s += `<g transform="translate(26 26)"><circle r="14" fill="${C.paper}" stroke="#5a5040" stroke-width="2.4"/><path class="hand" d="M0 0 V-9" stroke="#5a5040" stroke-width="2.6" stroke-linecap="round"/><path d="M0 0 L6 3" stroke="#5a5040" stroke-width="2.6" stroke-linecap="round"/></g>`;
   // The high-pH zone.
   s += `<g clip-path="url(#${cl})"><circle class="halo" cx="${cx}" cy="${G}" r="66" fill="url(#${hg})"/></g>`;
-  s += `<g class="halo-t">${ion(30, G + 42, 'pH ↑', '#6a55a8', 13)}</g>`;
+  s += `<g class="halo-t">${ion(32, G + 42, 'pH ↑', '#6a55a8', 15)}</g>`;
   // A root kept away from the zone (stays healthy) and a young root tip that reaches into it.
   s += rootPath(`M236 ${H - 16} Q140 ${H - 26} 24 ${H - 14}`, 6);
   s += rootPath(`M238 ${G + 58} Q206 ${G + 54} 182 ${G + 46}`, 5);
@@ -91,7 +91,7 @@ function ureaBurnArt(label) {
     nh4 += `<circle class="late" cx="${(cx + Math.cos(ang) * r2).toFixed(1)}" cy="${(G + Math.sin(ang) * r2).toFixed(1)}" r="${(2.6 + z * 1.4).toFixed(1)}" fill="${C.nh4}"/>`;
   }
   s += `<g>${gas}</g><g>${nh4}</g>`;
-  s += `<g class="rise">${wisps([cx - 18, cx, cx + 18], G - 12, 22)}</g>${ion(178, 28, 'NH₃', C.gas, 14)}${ion(206, G + 24, 'NH₄⁺', C.nh4, 13)}`;
+  s += `<g class="rise">${wisps([cx - 18, cx, cx + 18], G - 12, 22)}</g>${ion(176, 28, 'NH₃', C.gas, 16)}${ion(204, G + 24, 'NH₄⁺', C.nh4, 15)}`;
   s += badge(222, 24, false);
   // Right: urea spread thin and watered in, no zone, healthy root.
   s += raindrops([[262, 8], [282, 14], [302, 6], [322, 12], [342, 6]]) + prills([[264, G + 6, 4], [290, G + 10, 4], [316, G + 5, 4], [340, G + 9, 4]]);
@@ -118,7 +118,7 @@ function mulchArt(label) {
   // Panel 2: wrong. Urea on top of the chips loses NH₃; chips dug into the soil.
   s += tree(156, .8) + leaf(160, 60, 20, '#5f8f3a') + leaf(150, 66, -20, '#5f8f3a');
   s += chips(168, 272, G, 2, 9) + prills([[188, G - 16, 4], [210, G - 17, 4], [232, G - 15, 4], [254, G - 17, 4]]);
-  s += wisps([196, 222, 248], G - 24, 40) + ion(222, 22, 'NH₃', C.gas, 13);
+  s += wisps([196, 222, 248], G - 24, 40) + ion(222, 22, 'NH₃', C.gas, 16);
   s += `<g opacity=".95">${chips(168, 272, G + 34, 1, 21)}${chips(176, 270, G + 54, 1, 22)}</g>`;
   s += badge(262, 70, false);
   // Panel 3: right. Gap at the trunk, chips raked back, urea spread thin on soil, chips back, water.
@@ -177,6 +177,6 @@ function caArt(label) {
   s += `<g transform="translate(46 22)">${bead(-16, 0, 0, 7)}${bead(16, 0, 3, 7)}${caDot(0, 0, 7)}</g>`;
   // "Again and again": two curved arrows in a circle.
   s += `<g transform="translate(26 92)"><path d="M-10 -2 A11 11 0 0 1 10 -4" stroke="${C.ink}" stroke-width="2.6" fill="none" marker-end="url(#${a})"/><path d="M10 4 A11 11 0 0 1 -10 6" stroke="${C.ink}" stroke-width="2.6" fill="none" marker-end="url(#${a})"/></g>`;
-  s += ion(300, 184, 'Ca²⁺', CA, 13) + badge(76, 150, true);
+  s += ion(296, 182, 'Ca²⁺', CA, 16) + badge(76, 150, true);
   return svg('sc-art fold-art', `0 0 ${W} ${H}`, s, label);
 }

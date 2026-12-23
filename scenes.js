@@ -204,7 +204,7 @@ function condArt(k) {
     dry: base('#e2c9a0') + trunk + `<g stroke="${C.root}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M16 ${G} Q24 ${G + 8} 36 ${G + 12}"/></g>` + sun(48, 11, 7) + `<g stroke="${C.dot2}" stroke-width="1.6" fill="none">${[40, 54].map(x => `<path d="M${x} ${G} l3 6 l-3 5 l4 7"/>`).join('')}</g>`,
     rain: base(0, 1) + `<path d="M30 12 Q30 3 40 4 Q50 0 54 8 Q62 8 60 14 Z" fill="#9aa7af"/>` + raindrops([[36, 14], [46, 14], [56, 14]], 7) + trunk + root() + `<path d="M50 ${G + 4} V${H - 4}" stroke="${C.no3}" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M46 ${H - 7} l4 5 l4 -5" stroke="${C.no3}" stroke-width="2.4" fill="none"/>`,
     flood: base() + `<rect y="${G}" width="${W}" height="${H - G}" fill="${C.water}" opacity=".55"/><rect y="${G - 7}" width="${W}" height="7" fill="${C.water}"/><path d="M0 ${G - 7} q4 -2 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" stroke="${C.wave}" stroke-width="1.6" fill="none"/>` + trunk + root('#3e3026', '4 3'),
-    acid: base() + trunk + `<g stroke="${C.root}" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M16 ${G} Q20 ${G + 6} 26 ${G + 8}"/><path d="M14 ${G} Q13 ${G + 6} 10 ${G + 10}"/></g><g fill="#2f2620"><circle cx="27" cy="${G + 9}" r="2.8"/><circle cx="10" cy="${G + 11}" r="2.8"/></g><rect x="34" y="4" width="26" height="16" rx="4" fill="#f1d58a" stroke="${C.no3}" stroke-width="2"/><text x="47" y="16.5" text-anchor="middle" font-size="11" font-weight="800" fill="#14261f">pH</text><path d="M47 ${G + 4} v12" stroke="${C.no3}" stroke-width="2.4"/><path d="M43 ${G + 12} l4 5 l4 -5" stroke="${C.no3}" stroke-width="2.4" fill="none"/>`,
+    acid: base() + trunk + `<g stroke="${C.root}" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M16 ${G} Q20 ${G + 6} 26 ${G + 8}"/><path d="M14 ${G} Q13 ${G + 6} 10 ${G + 10}"/></g><g fill="#2f2620"><circle cx="27" cy="${G + 9}" r="2.8"/><circle cx="10" cy="${G + 11}" r="2.8"/></g><rect x="34" y="4" width="26" height="16" rx="4" fill="#f1d58a" stroke="${C.no3}" stroke-width="2"/><text x="47" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#14261f">pH</text><path d="M47 ${G + 4} v12" stroke="${C.no3}" stroke-width="2.4"/><path d="M43 ${G + 12} l4 5 l4 -5" stroke="${C.no3}" stroke-width="2.4" fill="none"/>`,
     heap: base() + trunk + root() + `<path d="M22 ${G} Q31 ${G - 18} 40 ${G} Z" fill="${C.prill}" stroke="${C.prillLine}" stroke-width="1.6"/>` + wisps([28, 35], G - 14, 2).replaceAll('stroke-width="2.6"', 'stroke-width="1.8"')
   };
   return `<svg class="cond-icon cond-art" viewBox="0 0 ${W} ${H}" aria-hidden="true">${(art[k] || '') + end}</svg>`;
@@ -272,17 +272,17 @@ function faaArt() {
 // ---------- 7. One picture for each link of the chain (opens under the chain picture) ----------
 // Nitrogen: about 79% of air is N₂, which most plants cannot use but legumes can (UMN Extension);
 // roots take N as NH₄⁺ or NO₃⁻; the first number on a bag is % N (FAO).
-const n2 = (x, y) => `<g><circle cx="${x - 9}" cy="${y}" r="9" fill="#1f3f7a"/><circle cx="${x + 9}" cy="${y}" r="9" fill="#1f3f7a"/><text x="${x - 9}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text><text x="${x + 9}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text></g>`;
+const n2 = (x, y) => `<g><circle cx="${x - 11}" cy="${y}" r="11" fill="#1f3f7a"/><circle cx="${x + 11}" cy="${y}" r="11" fill="#1f3f7a"/><text x="${x - 11}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">N</text><text x="${x + 11}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">N</text></g>`;
 function nArt() {
   const W = 340, H = 150, G = 92, a = uid('na'), b = uid('nb');
   let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(b, '#6a8aa0')}</defs>` + ground(W, H, G);
-  s += [[40, 22], [92, 34], [146, 18], [204, 30]].map(([x, y]) => n2(x, y)).join('');
+  s += [[38, 22], [96, 36], [152, 18], [206, 32]].map(([x, y]) => n2(x, y)).join('');
   // Legume with root nodules takes N₂ from the air.
   s += `<g fill="#5f8a45">${[[40, G - 10], [70, G - 13]].map(([x, y]) => `<g><ellipse cx="${x - 8}" cy="${y}" rx="8" ry="4.5" transform="rotate(-25 ${x - 8} ${y})"/><ellipse cx="${x + 8}" cy="${y}" rx="8" ry="4.5" transform="rotate(25 ${x + 8} ${y})"/><ellipse cx="${x}" cy="${y - 7}" rx="4.5" ry="8"/></g>`).join('')}</g><path d="M28 ${G - 2} Q55 ${G - 6} 84 ${G - 2}" stroke="#4f7a3c" stroke-width="3" fill="none"/>`;
   s += `<g stroke="${C.root}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M56 ${G} Q52 ${G + 22} 44 ${G + 46}"/><path d="M56 ${G} Q66 ${G + 20} 78 ${G + 38}"/></g><g fill="#e7a3a0" stroke="#b9615c" stroke-width="1.4">${[[50, G + 20], [46, G + 36], [68, G + 22], [76, G + 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>`;
-  s += arr(`M86 40 Q70 60 62 ${G + 14}`, '#6a8aa0', b, 2.2, '5 4');
+  s += arr(`M96 50 Q74 64 62 ${G + 14}`, '#6a8aa0', b, 2.2, '5 4');
   // Bag: the first number is the nitrogen.
-  s += `<g transform="translate(236 24)"><path d="M6 6 Q36 0 66 6 L68 66 Q36 72 4 66 Z" fill="#f4efe0" stroke="#8b8b80" stroke-width="2"/><rect x="12" y="20" width="22" height="20" rx="4" fill="#1f3f7a"/><text x="23" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">46</text><text x="50" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#14261f">-0-0</text></g>`;
+  s += `<g transform="translate(234 20)"><path d="M4 6 Q40 0 78 6 L80 70 Q40 76 2 70 Z" fill="#f4efe0" stroke="#8b8b80" stroke-width="2"/><rect x="8" y="20" width="28" height="24" rx="4" fill="#1f3f7a"/><text x="22" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">46</text><text x="58" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#14261f">-0-0</text></g>`;
   s += arr(`M262 98 L232 ${G + 24}`, C.ink, a, 2.4) + ion(204, G + 34, 'NH₄⁺', C.nh4) + ion(290, G + 34, 'NO₃⁻', C.no3) + arr(`M282 98 L288 ${G + 18}`, C.ink, a, 2.4);
   return svg('sc-art', `0 0 ${W} ${H}`, s);
 }
