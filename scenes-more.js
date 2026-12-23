@@ -50,7 +50,7 @@ function nh4RootArt(label) {
   const mix = [[C.nh4, 5], [C.no3, 5], [CA, 4]];
   mix.forEach(([col, n]) => { for (let k = 0; k < n; k++) { const x = 22 + rnd() * 136, y = top + 14 + rnd() * 150, z = Math.floor(rnd() * 3); const [dx, dy] = target(x, y, 88, 210); dots += dot(x, y, dx, dy * .3, col, z, 'in', 2.6 + (2 - z) * .7, rnd() * 3); } });
   // Right: many NH₄⁺ pour in, K⁺/Ca²⁺/Mg²⁺ bounce off, H⁺ leaves the root.
-  for (let k = 0; k < 14; k++) { const x = 186 + rnd() * 140, y = top + 12 + rnd() * 150, z = Math.floor(rnd() * 3); const ty = Math.min(y, 126); dots += dot(x, y, (x < 258 ? 252 : 264) - x, (ty - y) * .8, C.nh4, z, 'in', 2.2 + (2 - z) * .6, rnd() * 3); }
+  for (let k = 0; k < 22; k++) { const x = 186 + rnd() * 140, y = top + 12 + rnd() * 150, z = Math.floor(rnd() * 3); const ty = Math.min(y, 126); dots += dot(x, y, (x < 258 ? 252 : 264) - x, (ty - y) * .8, C.nh4, z, 'in', 2.2 + (2 - z) * .6, rnd() * 3); }
   for (let k = 0; k < 4; k++) { const x = 196 + rnd() * 120, y = top + 20 + rnd() * 120, z = 1 + Math.floor(rnd() * 2); const ty = Math.min(y, 126); dots += dot(x, y, ((x < 258 ? 248 : 268) - x) * .7, (ty - y) * .5, CA, z, 'bounce', 3, rnd() * 3); }
   for (let k = 0; k < 7; k++) { const y = top + 10 + rnd() * 64, side = k % 2 ? 1 : -1, z = Math.floor(rnd() * 3); dots += dot(258 + side * 7, y, side * (26 + rnd() * 30), (rnd() - .5) * 20, HPLUS, z, 'out', 2.4, rnd() * 2.4); }
   s += `<g class="dots">${dots}</g>`;
@@ -76,7 +76,7 @@ function ureaBurnArt(label) {
   // A root kept away from the zone (stays healthy) and a young root tip that reaches into it.
   s += rootPath(`M236 ${H - 16} Q140 ${H - 26} 24 ${H - 14}`, 6);
   s += rootPath(`M238 ${G + 58} Q206 ${G + 54} 182 ${G + 46}`, 5);
-  s += `<path class="die" d="M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}" stroke="#a7a79c" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s += `<path class="die" d="M184 ${G + 46} Q166 ${G + 40} 150 ${G + 34}" stroke="#3f3d38" stroke-width="6" fill="none" stroke-linecap="round"/>`;
   // Granule dissolving on the surface.
   s += `<circle class="dissolve" cx="${cx}" cy="${G - 6}" r="9" fill="${C.prill}" stroke="${C.prillLine}" stroke-width="1.8"/>`;
   // NH₃ spreading out, then NH₄⁺ further out once it turns over.

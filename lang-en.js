@@ -125,9 +125,9 @@ I18N.en = {
       'Durian: we found no study of ammonium harm in durian. Everything here comes from other plants, mostly lab studies on Arabidopsis, rice and barley.'
     ],
     todo: [
-      ['To avoid it', 'spread urea and ammonium fertiliser thinly and evenly over the ring under the edge of the canopy, never in a heap or against the trunk. Spread on moist soil before rain, or water it in; about 6 mm of water is enough. Give the year’s nitrogen in the separate doses of the calendar, not all at once.'],
-      ['To recognise it', 'where fertiliser lay in a heap, the feeder roots stay short and stubby with few side roots, and later the leaves may turn yellow. Yellow leaves alone prove nothing: nitrogen shortage, waterlogging and root disease look alike.'],
-      ['If it has happened', 'rake any heap out thin over the whole ring. Give that tree no more urea or ammonium fertiliser until its next dose in the calendar. Keep the soil moist but not waterlogged, so new roots can grow.']
+      ['To avoid it:', 'spread urea and ammonium fertiliser thinly and evenly over the ring under the edge of the canopy, never in a heap or against the trunk. Spread on moist soil before rain, or water it in; about 6 mm of water is enough. Give the year’s nitrogen in the separate doses of the calendar, not all at once.'],
+      ['To recognise it:', 'where fertiliser lay in a heap, the feeder roots stay short and stubby with few side roots, and later the leaves may turn yellow. Yellow leaves alone prove nothing: nitrogen shortage, waterlogging and root disease look alike.'],
+      ['If it has happened:', 'rake any heap out thin over the whole ring. Give that tree no more urea or ammonium fertiliser until its next dose in the calendar. Keep the soil moist but not waterlogged, so new roots can grow.']
     ],
     moreH: 'For experts: what is known and what is still debated',
     more: [

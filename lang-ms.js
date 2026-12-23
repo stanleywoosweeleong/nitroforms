@@ -123,9 +123,9 @@ I18N.ms = {
       'Durian: kami tidak menemui kajian tentang kecederaan ammonium pada durian. Semua di sini datang daripada tumbuhan lain, kebanyakannya kajian makmal pada Arabidopsis, padi dan barli.'
     ],
     todo: [
-      ['Untuk mengelak', 'tabur urea dan baja ammonium secara nipis dan sekata di gelang bawah hujung kanopi, jangan bertimbun atau rapat ke batang. Tabur ketika tanah lembap sebelum hujan, atau siram selepas itu; air kira-kira 6 mm sudah cukup. Beri nitrogen setahun mengikut dos berasingan dalam kalendar, bukan sekali gus.'],
-      ['Untuk mengenal', 'di tempat baja pernah bertimbun, akar penyerap kekal pendek dan tumpul dengan sedikit akar sisi, dan kemudian daun mungkin menguning. Daun kuning sahaja tidak membuktikan apa-apa: kekurangan nitrogen, tanah bertakung air dan penyakit akar kelihatan serupa.'],
-      ['Jika sudah berlaku', 'garu timbunan baja supaya nipis ke seluruh gelang. Jangan beri pokok itu urea atau baja ammonium lagi sehingga dos seterusnya dalam kalendar. Pastikan tanah lembap tetapi tidak bertakung, supaya akar baharu boleh tumbuh.']
+      ['Untuk mengelak:', 'tabur urea dan baja ammonium secara nipis dan sekata di gelang bawah hujung kanopi, jangan bertimbun atau rapat ke batang. Tabur ketika tanah lembap sebelum hujan, atau siram selepas itu; air kira-kira 6 mm sudah cukup. Beri nitrogen setahun mengikut dos berasingan dalam kalendar, bukan sekali gus.'],
+      ['Untuk mengenal:', 'di tempat baja pernah bertimbun, akar penyerap kekal pendek dan tumpul dengan sedikit akar sisi, dan kemudian daun mungkin menguning. Daun kuning sahaja tidak membuktikan apa-apa: kekurangan nitrogen, tanah bertakung air dan penyakit akar kelihatan serupa.'],
+      ['Jika sudah berlaku:', 'garu timbunan baja supaya nipis ke seluruh gelang. Jangan beri pokok itu urea atau baja ammonium lagi sehingga dos seterusnya dalam kalendar. Pastikan tanah lembap tetapi tidak bertakung, supaya akar baharu boleh tumbuh.']
     ],
     moreH: 'Untuk pakar: apa yang diketahui dan apa yang masih dipertikaikan',
     more: [
