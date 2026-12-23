@@ -56,27 +56,34 @@ function cycle() {
   const t = T(), c = t.cycle, forms = t.forms;
   $('#panel').innerHTML = heading(c.h, c.sub, c.tag) + `<div class="cycle-layout"><div class="cycle-map"><div class="map-top"><span>${c.top1}</span><span>${c.top2}</span></div><div class="flow"><div class="entry-nodes">${forms.slice(0, 2).map(f => `<button class="node" data-form="${f.id}" aria-pressed="false"><strong>${f.id === 'organic' ? c.organic : f.formula}</strong><small>${f.id === 'organic' ? c.mineral : c.hydro}</small></button>`).join('')}</div><span class="arrow" aria-hidden="true">→</span>${forms.slice(2).map((f, i) => `${i ? '<span class="arrow" aria-hidden="true">→</span>' : ''}<button class="node ${i === 0 ? 'selected' : ''}" data-form="${f.id}" aria-pressed="${i === 0}"><strong>${f.formula}</strong><small>${f.name}</small></button>`).join('')}</div><p class="map-note">${c.note1}</p><h4>${c.exploreH}</h4><div class="processes">${t.processes.map((p, i) => `<button data-process="${i}" aria-pressed="false">${p[0]} →</button>`).join('')}</div><p class="map-note">${c.note2}</p></div><article class="detail" id="detail" aria-live="polite">${detail(forms[2])}</article></div>` + soilScene();
 }
-const TYPE_KEYS = ['All', 'Amide', 'Ammonium', 'Nitrate', 'Mixed', 'Organic', 'Ammonia'];
+const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card"><div class="card-top"><span class="formula">${x[3]}</span><span class="tag">${t.types[x[2]]}</span></div><h3>${x[0]}</h3><span class="label">${x[1]}</span><p>${x[4]}</p><div class="benefit"><h4>${f.bestAs}</h4><p>${x[5]}</p></div><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><p>${x[4]}</p><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
 }
+const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
   const t = T(), g = t.growthTab, s = t.stages[n];
-  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}">0${i + 1} · ${x[1]}</button>`).join('')}</div><div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${s[0]}</h3><p>${s[2]}</p></div><article class="card"><span class="label">${g.enough}</span><h3>${g.enoughH}</h3><p>${s[3]}</p></article><article class="card"><span class="label">${g.little}</span><h3>${g.littleH}</h3><p>${s[4]}</p></article><article class="card"><span class="label">${g.much}</span><h3>${g.muchH}</h3><p>${s[5]}</p></article></div><p class="map-note"><strong>${t.ui.inTheField}</strong> ${s[6]}</p>`;
+  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key-n"></span>${g.legendN}<span class="key-k"></span>${g.legendK}</figcaption></figure>
+<div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}">${i + 1} · ${x[1]}</button>`).join('')}</div>
+<div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
+<article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p><div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
+<article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div>
+<div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
+<h2 class="cond-h">${g.leafH}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
 }
 // Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
 const labPick = { source: 'urea', moisture: 'balanced' };
 function lab() {
   const L = T().lab;
   const group = (key, label, o) => `<div class="pick-group" role="group" aria-label="${label}"><span class="pick-label">${label}</span><div class="pick-row">${Object.entries(o).map(([k, v]) => `<button type="button" class="pick" data-lab="${key}" data-val="${k}" aria-pressed="${labPick[key] === k}">${v}</button>`).join('')}</div></div>`;
-  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + `<div class="lab"><div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">20</output> °C<input id="temp" type="range" min="5" max="35" value="20"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div><article class="lab-result" id="lab-result" aria-live="polite"></article></div>`;
+  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + `<div class="lab"><div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">28</output> °C<input id="temp" type="range" min="20" max="40" value="28"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div><article class="lab-result" id="lab-result" aria-live="polite"></article></div>`;
   updateLab();
 }
 function updateLab() {
   const L = T().lab, source = labPick.source, m = labPick.moisture, t = +$('#temp').value, p = +$('#ph').value;
   $('#temp-out').value = t; $('#ph-out').value = p.toFixed(1);
-  const speed = m === 'dry' || t < 10 ? 'Slow' : m === 'saturated' ? 'Oxygen-limited' : t >= 20 ? 'Active' : 'Moderate';
+  const speed = m === 'dry' ? 'Slow' : m === 'saturated' ? 'Oxygen-limited' : t >= 25 ? 'Active' : 'Moderate';
   const risk = [], notes = [];
   if (source === 'urea') { notes.push(L.ureaHydro); risk.push(p >= 7.5 && t >= 20 ? L.ureaRiskHigh : L.ureaRisk); if (m === 'dry') notes.push(L.ureaDry); }
   if (source === 'ammonium') notes.push(m === 'saturated' ? L.ammSat : L.amm);
@@ -86,9 +93,10 @@ function updateLab() {
   if (m === 'saturated') risk.push(L.sat);
   if (m === 'dry') risk.push(L.dry);
   if (p < 5.5) risk.push(L.acid);
-  if (t < 10) notes.push(L.cold);
   if (!risk.length) risk.push(L.none);
-  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3><div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><p class="map-note">${L.note}</p>`;
+  const doNow = m === 'saturated' ? L.doSat : m === 'draining' ? L.doDrain : m === 'dry' ? L.doDry : p < 5.5 ? L.doAcid
+    : source === 'urea' ? (p >= 7.5 ? L.doUreaHigh : L.doUrea) : source === 'ammonium' ? L.doAmm : source === 'nitrate' ? L.doNitrate : L.doOrganic;
+  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3><div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
 }
 function renderTab(tab) {
   currentTab = tab;
@@ -119,14 +127,31 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.stage !== undefined) { growth(+b.dataset.stage); document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus(); }
 });
+$('#panel').addEventListener('click', e => { const c = e.target.closest('.cal-col'); if (c) growth(+c.dataset.stage); });
 $('#panel').addEventListener('input', e => { if (e.target.matches('input')) updateLab(); });
 $('#close-dialog').onclick = () => $('#info').close();
 $('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
-const SOURCE_URLS = ['https://extension.umn.edu/nitrogen/understanding-nitrogen-soils', 'https://extension.umn.edu/nitrogen/fertilizer-urea', 'https://extension.umn.edu/nitrogen', 'https://nutrientstewardship.org/'];
+const SOURCE_URLS = [
+  'https://www.fao.org/4/a0443e/a0443e03.pdf',
+  'https://www.fao.org/4/y2780e/y2780e04.htm',
+  'https://doa.go.th/oard8/wp-content/uploads/2020/09/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%87n.pdf',
+  'https://epublikasi.pertanian.go.id/pertanianpress/catalog/download/73/72/787?inline=1',
+  'https://www.degruyterbrill.com/document/doi/10.1515/opag-2025-0422/html',
+  'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf',
+  'https://ebook.lib.ku.ac.th/ebook27/ebook/20200042/files/basic-html/page165.html',
+  'https://www.ukdr.uplb.edu.ph/journal-articles/4471/',
+  'https://agris.fao.org/search/ar/records/6472266d77fd37171a72cbd6',
+  'https://doa.sarawak.gov.my/web/subpage/webpage_view/127',
+  'https://ipm.ucanr.edu/home-and-landscape/nitrogen-deficiency/',
+  'https://ipm.ucanr.edu/home-and-landscape/nitrogen-excess/',
+  'https://ask.ifas.ufl.edu/MG216',
+  'https://cgspace.cgiar.org/server/api/core/bitstreams/386717c0-b971-43e3-8fe5-6648eb86a75b/content',
+  'https://extension.umn.edu/nitrogen/understanding-nitrogen-soils'
+];
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener">${t} →</a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2>${s.h}</h2><p>${s.intro}</p>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2>${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';

@@ -1,6 +1,6 @@
 # Nitroforms
 
-An installable, offline-capable nitrogen field guide for agriculture, in 中文, English and Malay.
+An installable, offline-capable nitrogen field guide for Malaysian tropical orchards (durian first), in 中文, English and Malay.
 
 On first launch the app asks for a language (中文 / English / Malay) and remembers it; the header button shows the current language (中文 / EN / BM) and reopens the picker. All words live in `lang-zh.js`, `lang-en.js` and `lang-ms.js` with identical keys and array order.
 
@@ -10,11 +10,14 @@ Live: https://stanleywoosweeleong.github.io/nitroforms/
 
 ## Explore
 - Four major soil N pools, nine transformations, environmental losses and uptake.
-- Nine fertilizer sources with typical analyses, benefits and risks.
-- Establishment, vegetative, flowering and maturity guidance.
 - A soil-and-root drawing with nine nitrogen processes happening at once, plus how roots and the tree respond to moist, dry, rainy, waterlogged, acid and heaped-fertiliser conditions.
-- Interactive qualitative soil lab with source, moisture, temperature and pH controls.
-- Linked extension references and practical 4R stewardship context.
+- Fertilisers sold in Malaysian shops (urea, ammonium sulphate, CAN, 15-15-15, flowering and fruiting compounds, 12-12-17-2+TE, slow-release, compost), each with a drawn granule icon, a speed meter and a "choose this when" line.
+- A durian nitrogen calendar: five stages (after harvest, leaf flushes, before flowering, flowering and fruit set, fruit growth) drawn as one timeline, each with what to do and the Thai Department of Agriculture example programme for bearing trees. Bar heights come from that programme's doses. Full-year amounts are left to Fertilizer Planner.
+- Drawn leaf signs for enough, too little and too much nitrogen.
+- A soil lab with tappable choices for source, moisture, temperature (20 to 40 °C) and pH, ending in a "do this now" line.
+- Linked sources: FAO, Thai DOA, Indonesian and Vietnamese durian studies, CTAHR, Kasetsart, DOA Sarawak, UC IPM, UF/IFAS, Bioversity and UMN.
+
+Amounts appear only where a source gives them. Not found online, so left out: a Malaysian MARDI or DOA durian fertiliser package, durian-specific signs of excess nitrogen (general fruit-tree signs are used), and how many days a durian flush takes to harden. Manure amounts are left out on purpose.
 
 ## Run
 No build step or production dependencies. From the parent directory run `python -m http.server 3000 --bind 0.0.0.0`, then open `/nitroforms/`. HTTPS or localhost is required for service workers.
