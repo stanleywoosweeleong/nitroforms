@@ -492,3 +492,11 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
   .place-item p{font-size:17px;margin-top:6px}
   .cond-icon.cond-art{width:58px;height:44px}
 }
+.lab-scene{margin:0}
+.lab-scene .lab-art{margin:0}
+.lab-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(max-width:768px){
+  .lab-top .lab-scene{position:sticky;top:var(--tabs-h,58px);z-index:2;background:var(--paper);padding:6px 0 8px}
+  .lab-top .lab-scene .lab-art{max-height:34vh;width:auto;max-width:100%;margin:0 auto}
+  .lab-top{margin-bottom:16px}
+}

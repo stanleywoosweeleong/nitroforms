@@ -80,7 +80,7 @@ function showDetail(html) {
   if (r.top < top || r.top > window.innerHeight - 120) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 let lastNarrow = NARROW();
-window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') cycle(); } });
+window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') cycle(); if (currentTab === 'lab') lab(); } });
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
@@ -102,7 +102,13 @@ const labPick = { source: 'urea', moisture: 'balanced' };
 function lab() {
   const L = T().lab;
   const group = (key, label, o) => `<div class="pick-group" role="group" aria-label="${label}"><span class="pick-label">${label}</span><div class="pick-row">${Object.entries(o).map(([k, v]) => `<button type="button" class="pick" data-lab="${key}" data-val="${k}" aria-pressed="${labPick[key] === k}">${v}</button>`).join('')}</div></div>`;
-  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + `<div class="lab"><div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">28</output> °C<input id="temp" type="range" min="20" max="40" value="28"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div><article class="lab-result" id="lab-result" aria-live="polite"></article></div>`;
+  $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + (() => {
+    // The picture changes with every choice, so it sits where the eye is: above the buttons on phones (and stays in view while they are used), above the result on wide screens.
+    const fig = `<figure class="lab-scene" id="lab-scene" aria-hidden="true"></figure>`;
+    const controls = `<div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">28</output> °C<input id="temp" type="range" min="20" max="40" value="28"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div>`;
+    const result = `<article class="lab-result" id="lab-result" aria-live="polite"></article>`;
+    return NARROW() ? `<div class="lab"><div class="lab-top">${fig}${controls}</div>${result}</div>` : `<div class="lab">${controls}<div class="lab-right">${fig}${result}</div></div>`;
+  })();
   updateLab();
 }
 function updateLab() {
@@ -121,7 +127,8 @@ function updateLab() {
   if (!risk.length) risk.push(L.none);
   const doNow = m === 'saturated' ? L.doSat : m === 'draining' ? L.doDrain : m === 'dry' ? L.doDry : p < 5.5 ? L.doAcid
     : source === 'urea' ? (p >= 7.5 ? L.doUreaHigh : L.doUrea) : source === 'ammonium' ? L.doAmm : source === 'nitrate' ? L.doNitrate : L.doOrganic;
-  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3>${labScene(source, m, t, p)}<div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
+  const sc = $('#lab-scene'); if (sc) sc.innerHTML = labScene(source, m, t, p);
+  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3><div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
 }
 function renderTab(tab) {
   currentTab = tab;
