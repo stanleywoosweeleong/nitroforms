@@ -419,3 +419,4 @@ html[data-textsize="2"] dialog{max-height:calc((100dvh - 24px - env(safe-area-in
 .hero p br.desktop{display:none}
 .art-caption{display:none}
 @media (min-width:769px){.hero{padding:28px 45px 12px}.hero-art{min-height:280px;height:300px}.hero-foot{margin-top:20px}.hero h1{margin:14px 0}}
+.fert-card .card-top{flex-wrap:nowrap;align-items:center}
