@@ -115,7 +115,7 @@ function soilScene() {
 <div class="soil-layout"><figure class="soil-figure">${soilArt()}<div class="soil-pop" id="soil-pop" aria-live="polite" hidden></div><figcaption>${s.caption}</figcaption></figure>
 <details class="soil-all"${WIDE() ? ' open' : ''}><summary>${s.allSteps}</summary><ol class="soil-steps">${s.steps.map((st, i) => `<li id="soil-step-${i + 1}" data-step="${i + 1}"><span class="soil-num" aria-hidden="true">${i + 1}</span><div><h3>${st[0]}</h3><div class="soil-formula">${st[1]}</div><p>${st[2]}</p><p class="soil-do"><strong>${s.do}</strong> ${st[3]}</p></div></li>`).join('')}</ol></details></div>
 <h2 class="cond-h">${s.condH.replace(/[。.]$/, '')}</h2>
-<div class="cond-grid">${s.conds.map(c => `<article class="cond"><details${WIDE() ? ' open' : ''}><summary class="cond-top">${soilIcon(c[1])}<h3>${c[0]}</h3></summary><dl><dt>${s.cSoil}</dt><dd>${c[2]}</dd><dt>${s.cRoots}</dt><dd>${c[3]}</dd><dt>${s.cTree}</dt><dd>${c[4]}</dd></dl></details><p class="soil-do"><strong>${s.do}</strong> ${c[5]}</p></article>`).join('')}</div>
+<div class="cond-grid">${s.conds.map(c => `<article class="cond"><details${WIDE() ? ' open' : ''}><summary class="cond-top">${condArt(c[1])}<h3>${c[0]}</h3></summary><dl><dt>${s.cSoil}</dt><dd>${c[2]}</dd><dt>${s.cRoots}</dt><dd>${c[3]}</dd><dt>${s.cTree}</dt><dd>${c[4]}</dd></dl></details><p class="soil-do"><strong>${s.do}</strong> ${c[5]}</p></article>`).join('')}</div>
 <p class="map-note">${s.note}</p></section>`;
 }
 // Tapping a number opens its explanation right under the drawing, in place (no page jump).

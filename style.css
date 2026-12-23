@@ -474,3 +474,21 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
 @keyframes detailFlash{0%{background:#f6dcc2;border-color:#c27642}100%{background:#fffef8}}
 .detail.flash{animation:detailFlash .9s ease-out}
 @media (prefers-reduced-motion:reduce){.detail.flash{animation:none}}
+
+/* Teaching scenes (scenes.js) */
+.sc-art{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #dfe4d4}
+.sc-art text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.detail .sc-art{max-width:480px;margin:10px 0 14px}
+.lab-result .lab-art{margin:6px 0 12px;max-width:560px}
+.place-fig{margin:0 0 22px}
+.place-h{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.place-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.place-item p{font-size:17px;font-weight:500;line-height:1.4;color:var(--ink);margin:8px 0 0}
+.bag-art{border:0;margin:12px 0 4px;background:transparent}
+.bag-art .bag-no{opacity:.62}
+.cond-icon.cond-art{width:64px;height:48px;border:0;border-radius:9px}
+@media(max-width:768px){
+  .place-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .place-item p{font-size:17px;margin-top:6px}
+  .cond-icon.cond-art{width:58px;height:44px}
+}

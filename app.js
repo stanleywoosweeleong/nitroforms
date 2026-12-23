@@ -51,7 +51,7 @@ $('#lang').onclick = () => showLangPick(true);
 
 // ---- Rendering ----
 function heading(title, sub, tag) { return `<div class="section-head"><div><h2>${title.replace(/[。.]$/, '')}</h2><p>${sub}</p></div><span class="tag">${tag}</span></div>`; }
-function detail(f) { const u = T().ui; return `<span class="label">${f.label}</span><h3>${f.name}</h3><div class="formula">${f.formula}</div><p>${f.text}</p><div class="benefit"><h4>${u.upside}</h4><p>${f.good}</p></div><div class="risk"><h4>${u.watch}</h4><p>${f.risk}</p></div>`; }
+function detail(f) { const u = T().ui; return `<span class="label">${f.label}</span><h3>${f.name}</h3>${formArt(f.id)}<div class="formula">${f.formula}</div><p>${f.text}</p><div class="benefit"><h4>${u.upside}</h4><p>${f.good}</p></div><div class="risk"><h4>${u.watch}</h4><p>${f.risk}</p></div>`; }
 const NARROW = () => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
 function cycle() {
   const t = T(), c = t.cycle, forms = t.forms;
@@ -84,7 +84,7 @@ window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarr
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure><div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
@@ -92,7 +92,7 @@ function growth(n = 0) {
   $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="growth-layout"><div class="growth-side"><figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
 <div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}"><b>${i + 1}</b><span>${x[1]}</span></button>`).join('')}</div></div>
 <div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
-<article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p><div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
+<article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p>${bagArt(n)}<div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
 <article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
 <div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
 <h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
@@ -121,7 +121,7 @@ function updateLab() {
   if (!risk.length) risk.push(L.none);
   const doNow = m === 'saturated' ? L.doSat : m === 'draining' ? L.doDrain : m === 'dry' ? L.doDry : p < 5.5 ? L.doAcid
     : source === 'urea' ? (p >= 7.5 ? L.doUreaHigh : L.doUrea) : source === 'ammonium' ? L.doAmm : source === 'nitrate' ? L.doNitrate : L.doOrganic;
-  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3><div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
+  $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3>${labScene(source, m, t, p)}<div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
 }
 function renderTab(tab) {
   currentTab = tab;
@@ -162,7 +162,7 @@ document.addEventListener('click', e => {
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', false); });
     const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
-    showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3><div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
+    showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3>${processArt(+b.dataset.process)}<div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
   }
   if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
   if (b.dataset.lab) {
