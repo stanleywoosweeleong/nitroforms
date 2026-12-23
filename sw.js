@@ -1,4 +1,4 @@
-const CACHE = 'nitroforms-v4';
+const CACHE = 'nitroforms-v5';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
@@ -14,8 +14,10 @@ self.addEventListener('activate', event => {
     // Refresh pages still displaying an older cached stylesheet after upgrading.
     if (previous.length) {
       const windows = await self.clients.matchAll({ type: 'window' });
-      await Promise.all(windows.filter(client => client.url.startsWith(self.registration.scope))
-        .map(client => client.navigate(client.url).catch(() => {})));
+      // Do not await navigation: its fetch must wait for activation to finish.
+      for (const client of windows.filter(client => client.url.startsWith(self.registration.scope))) {
+        void client.navigate(client.url).catch(() => {});
+      }
     }
   })());
 });
