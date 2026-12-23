@@ -12,4 +12,6 @@ iframe{border:1px solid #888;background:#fff;height:860px}
 <script>
 var q=new URLSearchParams(location.search),tab=q.get('tab')||'',ws=(q.get('w')||'360,390,414').split(',');
 document.getElementById('row').innerHTML=ws.map(function(w){return '<figure><figcaption>'+w+' px</figcaption><iframe style="width:'+w+'px" src="../index.html'+(tab?'#tab='+tab:'')+'"></iframe></figure>'}).join('');
+function measure(){[].forEach.call(document.querySelectorAll('iframe'),function(f){try{var d=f.contentDocument,t=d.querySelector('.tabs'),cap=f.previousSibling;cap.textContent=f.style.width+' · page '+d.documentElement.scrollHeight+' px · tabs at '+Math.round(t.getBoundingClientRect().top+f.contentWindow.scrollY)+' px';}catch(e){}});}
+setInterval(measure,1500);
 </script></body></html>
