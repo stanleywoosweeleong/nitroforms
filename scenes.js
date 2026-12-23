@@ -186,7 +186,7 @@ function bagArt(n) {
 <text x="${x + 54}" y="44" text-anchor="middle" font-size="${grade.length > 7 ? 17 : 19}" font-weight="800" fill="#14261f">${grade}</text>
 <path d="M${x + 16} 118 H${x + 92}" stroke="#b8b09a" stroke-width="1.5"/>${bar(N, 0, '#4f8a3c')}${bar(P, 1, '#5f8fc0')}${bar(K, 2, '#d08a3e')}
 <g font-size="11" font-weight="800" text-anchor="middle" fill="#5a6150">${['N', 'P', 'K'].map((l, j) => `<text x="${x + 31 + j * 26}" y="131">${l}</text>`).join('')}</g>
-${badge(x + 98, 14, !no)}</g>`;
+</g>${badge(x + 98, 14, !no)}`;
   };
   return svg('sc-art bag-art', `0 0 ${bags.length * 120} 140`, bags.map(one).join('')).replace('<svg ', `<svg style="max-width:${bags.length * 132}px" `);
 }
