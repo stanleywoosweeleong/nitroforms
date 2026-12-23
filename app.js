@@ -50,7 +50,7 @@ $('#langpick').addEventListener('click', e => {
 $('#lang').onclick = () => showLangPick(true);
 
 // ---- Rendering ----
-function heading(title, sub, tag) { return `<div class="section-head"><div><h2>${title}</h2><p>${sub}</p></div><span class="tag">${tag}</span></div>`; }
+function heading(title, sub, tag) { return `<div class="section-head"><div><h2>${title.replace(/[。.]$/, '')}</h2><p>${sub}</p></div><span class="tag">${tag}</span></div>`; }
 function detail(f) { const u = T().ui; return `<span class="label">${f.label}</span><h3>${f.name}</h3><div class="formula">${f.formula}</div><p>${f.text}</p><div class="benefit"><h4>${u.upside}</h4><p>${f.good}</p></div><div class="risk"><h4>${u.watch}</h4><p>${f.risk}</p></div>`; }
 function cycle() {
   const t = T(), c = t.cycle, forms = t.forms;
@@ -70,7 +70,7 @@ function growth(n = 0) {
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p><div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
 <article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
 <div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
-<h2 class="cond-h">${g.leafH}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
+<h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
 }
 // Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
 const labPick = { source: 'urea', moisture: 'balanced' };

@@ -11,7 +11,7 @@ I18N.zh = {
     heroP: '从我们头顶的空气，到地下的根。<br>看看氮如何改变形态，<br class="desktop">而每一次变化又如何影响作物生长。',
     explore: '探索氮循环', atomicNo: '原子序数', atomicMass: '原子量', macro: '必需大量元素',
     heroArt: '氮帮助植物生长的插图', plantArt: '叶、茎和分枝的根', artCaption: '每一片绿叶的根本',
-    nav: '浏览主题', tab1: '氮循环', tab2: '氮肥形态', tab3: '榴莲施氮时间表', tab4: '土壤实验室',
+    nav: '浏览主题', tab1s: '氮循环', tab2s: '肥料', tab3s: '时间表', tab4s: '土壤', tab1: '氮循环', tab2: '氮肥形态', tab3: '榴莲施氮时间表', tab4: '土壤实验室',
     noteTitle: '对的肥料，对的用量，对的时间，对的位置。',
     noteText: '收果后喂新叶，开花前停用单一氮肥，结果期多给钾。',
     noteTag: '4R 原则', footer: '一点化学，更懂作物生长。', sourcesBtn: '资料来源与田间笔记 →', close: '关闭',

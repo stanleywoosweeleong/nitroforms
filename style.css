@@ -420,3 +420,39 @@ html[data-textsize="2"] dialog{max-height:calc((100dvh - 24px - env(safe-area-in
 .art-caption{display:none}
 @media (min-width:769px){.hero{padding:28px 45px 12px}.hero-art{min-height:280px;height:300px}.hero-foot{margin-top:20px}.hero h1{margin:14px 0}}
 .fert-card .card-top{flex-wrap:nowrap;align-items:center}
+
+/* ===== Layout pass 2 (Dec 2026) ===== */
+/* Tabs: icon plus label. Full label on wide screens, short label on phones; four equal tabs, no sideways scrolling. */
+.tabs button{display:flex;align-items:center;gap:10px}
+.tab-ico{width:24px;height:24px;flex:none}
+.tab-short{display:none}
+.tabs button.active .tab-ico{color:var(--ink)}
+/* One font family for headings and chemical formulas, so subscripts and charges use real glyphs. */
+h1,h2,.node strong,.formula,.detail .formula,.card .formula,.soil-formula,.cond-h{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+h2{font-weight:700;letter-spacing:-.3px}
+.node strong,.formula,.soil-formula{font-weight:700;letter-spacing:0}
+@media (max-width:768px){
+  .hero{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0 4px;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;border-top:0}
+  .tabs button{flex-direction:column;justify-content:center;gap:3px;min-height:58px;padding:6px 2px 4px;font-size:16px;border-radius:0}
+  .tabs button.active{border-radius:0}
+  .tab-ico{width:24px;height:24px}
+  .tab-long{display:none}
+  .tabs .tab-short{display:block;font-size:16px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #panel{padding-top:12px}
+  h2{font-size:22px;line-height:1.3;margin-bottom:4px}
+  .cond-h{font-size:21px}
+  .section-head{margin-bottom:10px}
+  .section-head p{font-size:17px;line-height:1.5}
+  /* Pathway: three equal columns, so the two entry boxes line up over NH4+ and NO3-. */
+  .map-top{flex-direction:column;align-items:flex-start;gap:0}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px 0;margin:10px 0}
+  .entry-nodes{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px}
+  .entry-nodes+.arrow{grid-column:1/-1;justify-self:center;transform:none!important;font-size:22px;line-height:1}
+  .entry-nodes+.arrow::before{content:"↓"}
+  .entry-nodes+.arrow{font-size:0}
+  .entry-nodes+.arrow::before{font-size:22px;color:#8a9c72}
+  .flow>.arrow{text-align:center;justify-self:center}
+  .entry-nodes .node,.flow>.node{width:100%;min-height:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 6px}
+  .node strong,.entry-nodes .node strong{font-size:20px;line-height:1.2}
+}

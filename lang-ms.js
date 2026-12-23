@@ -11,7 +11,7 @@ I18N.ms = {
     heroP: 'Dari udara di atas kita hingga ke akar di bawah.<br>Lihat bagaimana nitrogen bertukar bentuk—dan bagaimana setiap<br class="desktop"> perubahan mempengaruhi pertumbuhan tanaman.',
     explore: 'Terokai kitaran nitrogen', atomicNo: 'NOMBOR ATOM', atomicMass: 'JISIM ATOM', macro: 'NUTRIEN MAKRO PENTING',
     heroArt: 'Ilustrasi nitrogen membantu tanaman membesar', plantArt: 'Daun, batang dan akar bercabang', artCaption: 'ASAS SETIAP DAUN HIJAU',
-    nav: 'Terokai topik', tab1: 'Kitaran nitrogen', tab2: 'Bentuk baja', tab3: 'Kalendar N durian', tab4: 'Makmal tanah',
+    nav: 'Terokai topik', tab1s: 'Kitaran', tab2s: 'Baja', tab3s: 'Kalendar', tab4s: 'Tanah', tab1: 'Kitaran nitrogen', tab2: 'Bentuk baja', tab3: 'Kalendar N durian', tab4: 'Makmal tanah',
     noteTitle: 'Sumber betul. Kadar betul. Masa betul. Tempat betul.',
     noteText: 'Beri makan pucuk baru selepas tuaian, tahan baja nitrogen sebelum berbunga, dan utamakan kalium semasa buah membesar.',
     noteTag: 'PRINSIP 4R', footer: 'Sedikit kimia. Lebih faham tentang pertumbuhan.', sourcesBtn: 'Sumber & nota ladang →', close: 'Tutup',

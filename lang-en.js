@@ -11,7 +11,7 @@ I18N.en = {
     heroP: 'From the air above us to the roots below.<br>Discover how nitrogen changes form—and how every<br class="desktop"> change shapes the way plants grow.',
     explore: 'Explore the nitrogen cycle', atomicNo: 'ATOMIC NUMBER', atomicMass: 'ATOMIC MASS', macro: 'ESSENTIAL MACRONUTRIENT',
     heroArt: 'Illustration of nitrogen supporting a growing plant', plantArt: 'Leaves, stem, and branching roots', artCaption: 'THE FOUNDATION OF EVERY GREEN LEAF',
-    nav: 'Explore topics', tab1: 'Nitrogen cycle', tab2: 'Fertilizer forms', tab3: 'Durian N calendar', tab4: 'Soil lab',
+    nav: 'Explore topics', tab1s: 'Cycle', tab2s: 'Fertiliser', tab3s: 'Calendar', tab4s: 'Soil lab', tab1: 'Nitrogen cycle', tab2: 'Fertilizer forms', tab3: 'Durian N calendar', tab4: 'Soil lab',
     noteTitle: 'Right source. Right rate. Right time. Right place.',
     noteText: 'Feed the leaf flushes after harvest, hold straight nitrogen before flowering, and lean on potassium while fruit grows.',
     noteTag: 'THE 4R PRINCIPLE', footer: 'A little chemistry. A better understanding of growth.', sourcesBtn: 'Sources & field notes →', close: 'Close dialog',
