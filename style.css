@@ -415,3 +415,7 @@ dialog h3{font-size:19px;margin:20px 0 4px}
 /* Aa zooms dialogs too, so shrink their height limit by the same factor. */
 html[data-textsize="1"] dialog{max-height:calc((100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 1.15)}
 html[data-textsize="2"] dialog{max-height:calc((100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 1.3)}
+/* Hero tidy-up: no forced line break mid-sentence, no caption over the roots, less height on desktop. */
+.hero p br.desktop{display:none}
+.art-caption{display:none}
+@media (min-width:769px){.hero{padding:28px 45px 12px}.hero-art{min-height:280px;height:300px}.hero-foot{margin-top:20px}.hero h1{margin:14px 0}}
