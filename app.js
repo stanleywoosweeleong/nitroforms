@@ -225,7 +225,7 @@ function connectivity() {
 }
 window.addEventListener('online', connectivity); window.addEventListener('offline', connectivity);
 applyStatic();
-renderTab('cycle');
+renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) || 'cycle');
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 if ('serviceWorker' in navigator) {

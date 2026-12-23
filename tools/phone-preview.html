@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Nitroforms phone preview</title>
+<style>
+body{margin:0;padding:12px;background:#ddd;font:16px system-ui,sans-serif}
+.row{display:flex;gap:16px;align-items:flex-start;overflow-x:auto}
+figure{margin:0}figcaption{font-weight:700;margin-bottom:4px}
+iframe{border:1px solid #888;background:#fff;height:860px}
+</style></head><body>
+<!-- Developer aid: shows the app at common phone widths side by side. Add ?tab=forms|growth|lab to open a tab. -->
+<div class="row" id="row"></div>
+<script>
+var q=new URLSearchParams(location.search),tab=q.get('tab')||'',ws=(q.get('w')||'360,390,414').split(',');
+document.getElementById('row').innerHTML=ws.map(function(w){return '<figure><figcaption>'+w+' px</figcaption><iframe style="width:'+w+'px" src="../index.html'+(tab?'#tab='+tab:'')+'"></iframe></figure>'}).join('');
+</script></body></html>
