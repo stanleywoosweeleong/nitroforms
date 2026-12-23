@@ -44,8 +44,38 @@ function showDialog(html){$('#dialog-content').innerHTML=html;$('#info').showMod
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)});({cycle,forms:renderForms,growth,lab}[b.dataset.tab])();}if(b.dataset.form){document.querySelectorAll('[data-form]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-process]').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed',false)});$('#detail').innerHTML=detail(forms.find(x=>x.id===b.dataset.form));}if(b.dataset.process!==undefined){let p=processes[+b.dataset.process];document.querySelectorAll('[data-process]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-form]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed',false)});$('#detail').innerHTML=`<span class="label">TRANSFORMATION</span><h3>${p[0]}</h3><div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>IN THE FIELD</h4><p>${p[3]}</p></div>`;}if(b.dataset.filter){renderForms(b.dataset.filter);document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus();}if(b.dataset.stage!==undefined){growth(+b.dataset.stage);document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus();}});
 $('#panel').addEventListener('input',e=>{if(e.target.matches('input,select'))updateLab()});
 $('#close-dialog').onclick=()=>$('#info').close();$('#info').addEventListener('click',e=>{if(e.target===$('#info'))$('#info').close()});
-$('#sources').onclick=()=>showDialog(`<h2>Rooted in soil science.</h2><p>This guide summarizes established nitrogen-cycle and crop-nutrition principles. It is educational: fertilizer rates, timing and placement require crop-specific local recommendations, soil tests and field history.</p><a class="source-link" href="https://extension.umn.edu/nitrogen/understanding-nitrogen-soils" target="_blank" rel="noopener">University of Minnesota Extension · Understanding nitrogen in soils →</a><a class="source-link" href="https://extension.umn.edu/nitrogen/fertilizer-urea" target="_blank" rel="noopener">University of Minnesota Extension · Fertilizer urea →</a><a class="source-link" href="https://extension.umn.edu/nitrogen" target="_blank" rel="noopener">University of Minnesota Extension · Nitrogen management →</a><a class="source-link" href="https://nutrientstewardship.org/" target="_blank" rel="noopener">Nutrient Stewardship · The 4Rs →</a><h3>Read the field, not just the leaf.</h3><p>Yellowing is not a diagnosis on its own. Waterlogging, sulfur deficiency, root damage, pests and natural senescence can resemble N deficiency. Confirm before treating.</p><h3>About this app</h3><p>All learning modules work offline after the first successful load. External reference sites require a connection. No accounts, tracking or field data collection.</p>`);
-let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});$('#install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;}else showDialog('<h2>Take nitrogen to the field.</h2><p>Install Nitroforms for a standalone experience and offline access after the first load.</p><ul><li>On iPhone or iPad: open in Safari, tap Share, then Add to Home Screen.</li><li>On Android: use your browser’s Install app or Add to Home screen option.</li><li>On desktop: use the install icon in the address bar if supported.</li></ul><p>If already installed, open Nitroforms from your device’s apps.</p>');};
+$('#sources').onclick=()=>showDialog(`<h2>Rooted in soil science.</h2><p>This guide summarizes established nitrogen-cycle and crop-nutrition principles. It is educational: fertilizer rates, timing and placement require crop-specific local recommendations, soil tests and field history.</p><a class="source-link" href="https://extension.umn.edu/nitrogen/understanding-nitrogen-soils" target="_blank" rel="noopener">University of Minnesota Extension · Understanding nitrogen in soils →</a><a class="source-link" href="https://extension.umn.edu/nitrogen/fertilizer-urea" target="_blank" rel="noopener">University of Minnesota Extension · Fertilizer urea →</a><a class="source-link" href="https://extension.umn.edu/nitrogen" target="_blank" rel="noopener">University of Minnesota Extension · Nitrogen management →</a><a class="source-link" href="https://nutrientstewardship.org/" target="_blank" rel="noopener">Nutrient Stewardship · The 4Rs →</a><h3>Read the field, not just the leaf.</h3><p>Yellowing is not a diagnosis on its own. Waterlogging, sulfur deficiency, root damage, pests and natural senescence can resemble N deficiency. Confirm before treating.</p><h3>Install on your device</h3><p>When your browser offers installation, an Install app button appears. On iPhone or iPad, use Safari’s Share menu → Add to Home Screen. Open an installed copy from your device’s app list.</p><h3>About this app</h3><p>All learning modules work offline after the first successful load. External reference sites require a connection. No accounts, tracking or field data collection.</p>`);
+// Only offer installation when the browser confirms it is available.
+let installPrompt = null;
+const standaloneMode = window.matchMedia('(display-mode: standalone)');
+const fullscreenMode = window.matchMedia('(display-mode: fullscreen)');
+function isInstalledWindow() {
+  return standaloneMode.matches || fullscreenMode.matches || navigator.standalone === true;
+}
+function updateInstallButton() {
+  $('#install').hidden = !installPrompt || isInstalledWindow();
+}
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  updateInstallButton();
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  updateInstallButton();
+});
+standaloneMode.addEventListener('change', updateInstallButton);
+fullscreenMode.addEventListener('change', updateInstallButton);
+window.addEventListener('pageshow', updateInstallButton);
+$('#install').onclick = async () => {
+  if (!installPrompt || isInstalledWindow()) return;
+  const prompt = installPrompt;
+  installPrompt = null;
+  updateInstallButton();
+  try { await prompt.prompt(); } catch { /* The browser may withdraw eligibility. */ }
+};
+updateInstallButton();
+
 cycle();
 function connectivity(){ $('#connection').textContent=navigator.onLine?'● Online':'● Offline mode'; }window.addEventListener('online',connectivity);window.addEventListener('offline',connectivity);connectivity();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)$('#connection').textContent='● Offline ready';}).catch(()=>{$('#connection').textContent='Online · offline setup unavailable';});}
