@@ -385,3 +385,33 @@ dialog h3{font-size:19px;margin:22px 0 6px}
 .more>summary::-webkit-details-marker{display:none}
 .more>summary::after{content:"";width:9px;height:9px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);margin:0 6px 4px auto;transition:transform .2s}
 .more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+
+/* Dialogs: fit the visible screen, scroll inside, close button fixed in the corner, no focus ring on open. */
+dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:0;position:fixed}
+dialog:focus{outline:none}
+#dialog-content,.share-body{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding:22px 24px 24px;-webkit-overflow-scrolling:touch}
+.dialog-close{position:absolute;top:8px;right:8px;z-index:3;float:none;width:44px;height:44px;display:grid;place-content:center;border-radius:50%;border:1.5px solid var(--line);background:#fffef8;color:var(--ink);font-size:26px;line-height:1;padding:0}
+.dialog-close:focus{outline:none}
+.dialog-close:focus-visible{outline:3px solid #b67a37;outline-offset:2px}
+#dialog-content>h2:first-child{margin:2px 52px 10px 0;font-size:28px}
+#shareDlg h2{margin:2px 50px 10px}
+.source-link{display:flex;align-items:baseline;gap:12px;justify-content:space-between;text-decoration:none;color:var(--ink);font-size:17px;font-weight:500;line-height:1.45;padding:10px 0;margin:0;border-bottom:1px solid var(--line)}
+.source-link b{flex:none;color:#b67a37;font-size:18px}
+.source-link:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+dialog h3{font-size:19px;margin:20px 0 4px}
+@media (max-width:768px){
+  dialog{width:calc(100% - 20px)}
+  #dialog-content,.share-body{padding:18px 16px 18px}
+  #dialog-content>h2:first-child{font-size:26px}
+  .qr-box{width:min(170px,46vw);padding:8px}
+  #shareDlg .share-hint{margin:8px 0 4px;font-size:17px}
+  #shareDlg .wb-row{margin:2px 0 10px}
+  #shareDlg .share-url{display:none}
+  .share-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .share-actions .btn-wa,.share-actions .btn-sec{font-size:17px;min-height:50px;padding:6px 8px;text-align:center}
+  .share-actions #install,.share-actions #shareMore{grid-column:1/-1}
+}
+/* Aa zooms dialogs too, so shrink their height limit by the same factor. */
+html[data-textsize="1"] dialog{max-height:calc((100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 1.15)}
+html[data-textsize="2"] dialog{max-height:calc((100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 1.3)}

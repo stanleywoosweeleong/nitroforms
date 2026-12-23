@@ -97,7 +97,7 @@ I18N.ms = {
     note: 'Kategori gambaran sahaja, bukan kadar yang diukur atau peratus kehilangan. Tekstur tanah, cuaca, tanaman, bekalan karbon, kedudukan baja dan perencat juga penting. Tanah tepu air memberi kesan berbeza kepada setiap proses.'
   },
   sources: {
-    h: 'Berasaskan sains tanah.', intro: 'Panduan ini menggunakan sumber kerajaan Malaysia, Thailand dan Indonesia, kajian universiti tropika dan FAO. Kadar sepokok ialah contoh daripada Jabatan Pertanian Thailand untuk pokok durian berbuah; sentiasa semak label beg.',
+    h: 'Sumber rujukan', intro: 'Panduan ini menggunakan sumber kerajaan Malaysia, Thailand dan Indonesia, kajian universiti tropika dan FAO. Kadar sepokok ialah contoh daripada Jabatan Pertanian Thailand untuk pokok durian berbuah; sentiasa semak label beg.',
     nH: 'Nitrogen dan baja durian',
     links: [
       'FAO · Pemakanan tumbuhan untuk keselamatan makanan, bab 3: Sumber nutrien tumbuhan (kandungan N setiap baja)',

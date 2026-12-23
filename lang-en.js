@@ -99,7 +99,7 @@ I18N.en = {
     note: 'Illustrative categories, not measured rates or loss percentages. Soil texture, weather, crop, carbon supply, placement and inhibitors also matter. Saturation affects different processes differently.'
   },
   sources: {
-    h: 'Rooted in soil science.', intro: 'This guide uses Malaysian, Thai and Indonesian government sources, tropical university studies and FAO. Amounts per tree are examples from the Thai Department of Agriculture for bearing durian trees; always check the bag label.',
+    h: 'Sources', intro: 'This guide uses Malaysian, Thai and Indonesian government sources, tropical university studies and FAO. Amounts per tree are examples from the Thai Department of Agriculture for bearing durian trees; always check the bag label.',
     nH: 'Durian nitrogen and fertilisers',
     links: [
       'FAO · Plant nutrition for food security, ch. 3: Sources of plant nutrients (N content of each fertiliser)',

@@ -119,7 +119,9 @@ function toPanelTop() {
   const nav = $('#explore'); if (!nav) return;
   if (nav.getBoundingClientRect().top <= 1) window.scrollTo({ top: $('#panel').getBoundingClientRect().top + window.scrollY - nav.offsetHeight, behavior: 'auto' });
 }
-function showDialog(html) { $('#dialog-content').innerHTML = html; $('#info').showModal(); }
+// Open a dialog with focus on the box itself, so no focus ring sits on the close button.
+function openDlg(d) { d.showModal(); d.focus({ preventScroll: true }); const b = d.querySelector('#dialog-content, .share-body'); if (b) b.scrollTop = 0; }
+function showDialog(html) { $('#dialog-content').innerHTML = html; openDlg($('#info')); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = T();
@@ -164,10 +166,10 @@ const SOURCE_URLS = [
   'https://cgspace.cgiar.org/server/api/core/bitstreams/386717c0-b971-43e3-8fe5-6648eb86a75b/content',
   'https://extension.umn.edu/nitrogen/understanding-nitrogen-soils'
 ];
-const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener">${t} →</a>`;
+const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2>${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';
@@ -188,7 +190,7 @@ $('#shareBtn').onclick = () => {
   $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(u.shareMsg + ' ' + APP_URL);
   let native = false; try { native = !!navigator.share && window.top === window; } catch { }
   $('#shareMore').hidden = !native; shareSay('');
-  $('#shareDlg').showModal();
+  openDlg($('#shareDlg'));
 };
 $('#shareClose').onclick = () => $('#shareDlg').close();
 $('#shareDlg').addEventListener('click', e => { if (e.target === $('#shareDlg')) $('#shareDlg').close(); });
