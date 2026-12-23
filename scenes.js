@@ -222,15 +222,16 @@ function chainArt(label) {
   let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(o, C.no3)}${arrowDef(g2, C.nh4)}</defs>`;
   // Top row on a pale panel: build up.
   s += `<rect width="${W}" height="${G}" fill="#f4f6ec"/>`;
-  s += nAtom(26, 50);
+  const ring = (cx, cy, rx, ry) => `<ellipse class="ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  s += `<g data-part="0">${ring(26, 50, 22, 22)}${nAtom(26, 50)}</g>`;
   s += arr('M46 50 H64', C.ink, a, 2.6);
-  s += bead(84, 50, 0, 13);
+  s += `<g data-part="1">${ring(84, 50, 20, 20)}${bead(84, 50, 0, 13)}</g>`;
   s += arr('M102 50 H120', C.ink, a, 2.6);
-  s += chainOf([[134, 50], [150, 42], [166, 50], [182, 42], [198, 50]]);
+  s += `<g data-part="2">${ring(166, 46, 42, 18)}${chainOf([[134, 50], [150, 42], [166, 50], [182, 42], [198, 50]])}</g>`;
   s += arr('M212 50 H228', C.ink, a, 2.6);
   // Protein: a long folded chain.
   const coilPts = (cx, cy, rx, ry, n, turns) => { const c = []; for (let k = 0; k < n; k++) { const t = k / (n - 1) * Math.PI * turns, f = 1 - k / (n * 2.2); c.push([Math.round(cx + rx * Math.cos(t) * f), Math.round(cy + ry * Math.sin(t) * f)]); } return c; };
-  s += chainOf(coilPts(286, 50, 38, 26, 13, 2.6));
+  s += `<g data-part="3">${ring(286, 50, 50, 38)}${chainOf(coilPts(286, 50, 38, 26, 13, 2.6))}</g>`;
   // Small pictures of where protein is found: a leaf and a fish.
   s += `<ellipse cx="250" cy="98" rx="13" ry="6" fill="#5f8a45" transform="rotate(-20 250 98)"/><g transform="translate(300 98)"><ellipse rx="15" ry="7" fill="#8aa2b4"/><path d="M13 0 l10 -7 v14 Z" fill="#8aa2b4"/><circle cx="-8" cy="-2" r="1.8" fill="#183f33"/></g>`;
   // Bottom row in the soil: broken down again.
@@ -267,3 +268,68 @@ function faaArt() {
   s += `<text x="296" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#14261f">1 : 1000</text><text x="296" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6150">1 mL / 1 L</text>`;
   return svg('sc-art faa-art', `0 0 ${W} ${H}`, s);
 }
+
+// ---------- 7. One picture for each link of the chain (opens under the chain picture) ----------
+// Nitrogen: about 79% of air is N₂, which most plants cannot use but legumes can (UMN Extension);
+// roots take N as NH₄⁺ or NO₃⁻; the first number on a bag is % N (FAO).
+const n2 = (x, y) => `<g><circle cx="${x - 9}" cy="${y}" r="9" fill="#1f3f7a"/><circle cx="${x + 9}" cy="${y}" r="9" fill="#1f3f7a"/><text x="${x - 9}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text><text x="${x + 9}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">N</text></g>`;
+function nArt() {
+  const W = 340, H = 150, G = 92, a = uid('na'), b = uid('nb');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(b, '#6a8aa0')}</defs>` + ground(W, H, G);
+  s += [[40, 22], [92, 34], [146, 18], [204, 30]].map(([x, y]) => n2(x, y)).join('');
+  // Legume with root nodules takes N₂ from the air.
+  s += `<g fill="#5f8a45">${[[40, G - 10], [70, G - 13]].map(([x, y]) => `<g><ellipse cx="${x - 8}" cy="${y}" rx="8" ry="4.5" transform="rotate(-25 ${x - 8} ${y})"/><ellipse cx="${x + 8}" cy="${y}" rx="8" ry="4.5" transform="rotate(25 ${x + 8} ${y})"/><ellipse cx="${x}" cy="${y - 7}" rx="4.5" ry="8"/></g>`).join('')}</g><path d="M28 ${G - 2} Q55 ${G - 6} 84 ${G - 2}" stroke="#4f7a3c" stroke-width="3" fill="none"/>`;
+  s += `<g stroke="${C.root}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M56 ${G} Q52 ${G + 22} 44 ${G + 46}"/><path d="M56 ${G} Q66 ${G + 20} 78 ${G + 38}"/></g><g fill="#e7a3a0" stroke="#b9615c" stroke-width="1.4">${[[50, G + 20], [46, G + 36], [68, G + 22], [76, G + 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>`;
+  s += arr(`M86 40 Q70 60 62 ${G + 14}`, '#6a8aa0', b, 2.2, '5 4');
+  // Bag: the first number is the nitrogen.
+  s += `<g transform="translate(236 24)"><path d="M6 6 Q36 0 66 6 L68 66 Q36 72 4 66 Z" fill="#f4efe0" stroke="#8b8b80" stroke-width="2"/><rect x="12" y="20" width="22" height="20" rx="4" fill="#1f3f7a"/><text x="23" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">46</text><text x="50" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#14261f">-0-0</text></g>`;
+  s += arr(`M262 98 L232 ${G + 24}`, C.ink, a, 2.4) + ion(204, G + 34, 'NH₄⁺', C.nh4) + ion(290, G + 34, 'NO₃⁻', C.no3) + arr(`M282 98 L288 ${G + 18}`, C.ink, a, 2.4);
+  return svg('sc-art', `0 0 ${W} ${H}`, s);
+}
+// Amino acid: central carbon with NH₂, COOH, H and a side chain (LibreTexts); products are
+// sprayed on leaves, and too much on leaves can upset their amino acid balance (Colla et al. 2017).
+function aaArt() {
+  const W = 340, H = 150, cx = 112, cy = 76;
+  let s = `<rect width="${W}" height="${H}" fill="#f4f6ec"/>`;
+  const arm = (x, y) => `<path d="M${cx} ${cy} L${x} ${y}" stroke="#5a5040" stroke-width="4"/>`;
+  s += arm(cx, 26) + arm(cx + 70, cy) + arm(cx - 66, cy) + arm(cx, 126);
+  s += `<circle cx="${cx}" cy="${cy}" r="18" fill="#5a5040"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">C</text>`;
+  s += `<g><rect x="${cx - 30}" y="8" width="60" height="34" rx="17" fill="#1f3f7a"/><text x="${cx}" y="31" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">NH₂</text></g>`;
+  s += `<g><rect x="${cx + 52}" y="${cy - 17}" width="72" height="34" rx="17" fill="${C.paper}" stroke="#c9705a" stroke-width="2.5"/><text x="${cx + 88}" y="${cy + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#14261f">COOH</text></g>`;
+  s += `<g><circle cx="${cx - 72}" cy="${cy}" r="15" fill="${C.paper}" stroke="#8b8b80" stroke-width="2.5"/><text x="${cx - 72}" y="${cy + 6}" text-anchor="middle" font-size="16" font-weight="800" fill="#14261f">H</text></g>`;
+  s += `<g><circle cx="${cx}" cy="128" r="15" fill="${BEAD[0]}" stroke="#5a5040" stroke-width="2"/><text x="${cx}" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#14261f">R</text></g>`;
+  // A leaf being sprayed.
+  s += `<g transform="translate(276 84) rotate(-30)"><path d="M-40 0 C-20 -22 22 -22 44 0 C22 22 -20 22 -40 0 Z" fill="#4f7a3c"/><path d="M-36 0 H40" stroke="#2f5f34" stroke-width="2"/></g><g fill="#7fb1cf">${[[250, 30], [266, 22], [284, 30], [300, 24], [258, 44], [292, 42]].map(([x, y]) => `<path d="M${x} ${y - 5} q4 5 0 8 q-4 -3 0 -8 Z"/>`).join('')}</g>`;
+  return svg('sc-art', `0 0 ${W} ${H}`, s);
+}
+// Peptide: cutting protein with acid, heat or enzymes gives peptides and free amino acids
+// (Colla et al. 2017).
+function pepArt() {
+  const W = 340, H = 150, a = uid('pp');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect width="${W}" height="${H}" fill="#f4f6ec"/>`;
+  const coil = []; for (let k = 0; k < 12; k++) { const t = k / 11 * Math.PI * 2.6, f = 1 - k / 26; coil.push([Math.round(62 + 40 * Math.cos(t) * f), Math.round(76 + 30 * Math.sin(t) * f)]); }
+  s += chainOf(coil);
+  s += arr('M114 76 H136', C.ink, a, 2.6);
+  // Scissors.
+  s += `<g transform="translate(160 76)" stroke="#5a5040" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-8" cy="-12" r="7"/><circle cx="-8" cy="12" r="7"/><path d="M-2 -8 L18 8 M-2 8 L18 -8"/></g>`;
+  s += arr('M184 76 H204', C.ink, a, 2.6);
+  s += `<ellipse cx="262" cy="42" rx="46" ry="18" fill="#fbf1e6" stroke="${C.no3}" stroke-width="2.5"/>` + chainOf([[230, 42], [246, 34], [262, 42], [278, 34], [294, 42]]);
+  s += chainOf([[226, 92], [242, 84], [258, 92]]) + bead(290, 88, 3, 8) + bead(240, 124, 1, 8) + bead(278, 122, 4, 8) + bead(312, 108, 2, 8);
+  return svg('sc-art', `0 0 ${W} ${H}`, s);
+}
+// Protein: about 16% nitrogen (FAO); in leaves, prunings, fish and seeds; microbes release it
+// slowly as NH₄⁺ when these rot (mineralization).
+function protArt() {
+  const W = 340, H = 150, G = 70, a = uid('pr');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs>` + ground(W, H, G);
+  s += `<ellipse cx="40" cy="40" rx="22" ry="9" fill="#5f8a45" transform="rotate(-20 40 40)"/><g transform="translate(96 40)"><ellipse rx="20" ry="9" fill="#8aa2b4"/><path d="M18 0 l12 -9 v18 Z" fill="#8aa2b4"/><circle cx="-10" cy="-2" r="2" fill="#183f33"/></g>`;
+  s += `<g><rect x="132" y="22" width="76" height="30" rx="15" fill="#1f3f7a"/><text x="170" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">16% N</text></g>`;
+  s += leaf(40, G - 4, -12, '#b08a3e') + leaf(70, G - 5, 16, '#8c6a2e') + leaf(104, G - 3, -6, '#c9a24a');
+  const coil = []; for (let k = 0; k < 9; k++) { const t = k / 8 * Math.PI * 2.4, f = 1 - k / 20; coil.push([Math.round(70 + 24 * Math.cos(t) * f), Math.round(106 + 18 * Math.sin(t) * f)]); }
+  s += chainOf(coil) + microbes([[118, 96, 20], [124, 124, -20], [40, 132, 10]]);
+  // Slow release: a clock beside the arrow.
+  s += `<g transform="translate(176 106)"><circle r="13" fill="${C.paper}" stroke="#5a5040" stroke-width="2.4"/><path d="M0 0 V-8 M0 0 L6 4" stroke="#5a5040" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  s += arr('M140 106 H158', C.ink, a, 2.6) + arr('M194 106 H222', C.ink, a, 2.6, '5 4') + ion(258, 106, 'NH₄⁺', C.nh4);
+  return svg('sc-art', `0 0 ${W} ${H}`, s);
+}
+const CHAIN_ART = [nArt, aaArt, pepArt, protArt, faaArt];

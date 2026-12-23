@@ -66,9 +66,14 @@ function cycle() {
   pathLight(['ammonium', 'nitrate'], ['nitrify']);
 }
 // Nitrogen → amino acid → peptide → protein, how the soil runs it backwards, and where fish amino acid fits.
+function chainCard(i) {
+  const c = T().chain, [tag, name, what, farm, todo] = c.parts[i];
+  return `<span class="label">${tag}</span><h3>${name}</h3>${CHAIN_ART[i]()}<p>${what}</p><div class="benefit"><h4>${c.farmH}</h4><p>${farm}</p></div><p class="soil-do"><strong>${T().soil.do}</strong> ${todo}</p>`;
+}
 function chainSection() {
   const c = T().chain;
-  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><figure class="chain-fig">${chainArt(c.alt)}</figure><div><ul class="chain-list">${c.items.map(([t, x]) => `<li><b>${t}</b> ${x}</li>`).join('')}</ul><p class="chain-back">${c.back}</p></div></div><details class="chain-faa"${WIDE() ? ' open' : ''}><summary>${c.faaH}</summary><div class="chain-faa-body">${faaArt()}<p>${c.faa}</p></div></details><p class="soil-do chain-do"><strong>${T().soil.do}</strong> ${c.faaDo}</p></section>`;
+  const chips = `<h4 class="chain-tap">${c.tap}</h4><div class="processes chain-chips">${c.parts.map((p, i) => `<button type="button" data-chain="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${p[1]}</button>`).join('')}</div>`;
+  return `<section class="chain" aria-labelledby="chain-h"><h2 id="chain-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><div class="chain-layout"><div><figure class="chain-fig">${chainArt(c.alt).replace('data-part="0"', 'data-part="0" class="hl"')}</figure><p class="chain-back">${c.back}</p></div><div>${chips}<article class="detail chain-card" id="chain-card" aria-live="polite">${chainCard(0)}</article></div></div></section>`;
 }
 // Light up the boxes and arrows a choice involves, so the diagram itself shows what changed.
 const FORM_PATH = { organic: [['organic', 'ammonium'], ['down']], urea: [['urea', 'ammonium'], ['down']], ammonium: [['ammonium', 'nitrate'], ['nitrify']], nitrate: [['nitrate'], []] };
@@ -77,8 +82,8 @@ function pathLight(nodes, arrows) {
   document.querySelectorAll('.flow .node').forEach(n => n.classList.toggle('hl', nodes.includes(n.dataset.form)));
   document.querySelectorAll('.flow .arrow').forEach(a => a.classList.toggle('hl', arrows.includes(a.dataset.arrow)));
 }
-function showDetail(html) {
-  const d = $('#detail'); if (!d) return;
+function showDetail(html, d = $('#detail')) {
+  if (!d) return;
   d.innerHTML = html;
   d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
   const r = d.getBoundingClientRect(), nav = $('#explore'), top = nav ? nav.getBoundingClientRect().bottom : 0;
@@ -176,6 +181,12 @@ document.addEventListener('click', e => {
     const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
     showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3>${processArt(+b.dataset.process)}<div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
   }
+  if (b.dataset.chain !== undefined) {
+    const i = +b.dataset.chain;
+    document.querySelectorAll('[data-chain]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.chain-art [data-part]').forEach(g => g.classList.toggle('hl', +g.dataset.part === i));
+    showDetail(chainCard(i), $('#chain-card'));
+  }
   if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
   if (b.dataset.lab) {
     labPick[b.dataset.lab] = b.dataset.val;
@@ -212,7 +223,9 @@ const CHAIN_SOURCE_URLS = [
   'https://www.frontiersin.org/articles/10.3389/fpls.2017.02202/full',
   'https://www.mdpi.com/2813-0391/4/3/29',
   'https://pubmed.ncbi.nlm.nih.gov/19210725/',
-  'https://research.bangor.ac.uk/portal/files/7451008/PDB612-00.pdf'
+  'https://research.bangor.ac.uk/portal/files/7451008/PDB612-00.pdf',
+  'https://www.fao.org/4/y5022e/y5022e03.htm',
+  'https://www.legislation.gov.uk/eur/2019/1009/annex/I/part/II/division/37'
 ];
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {

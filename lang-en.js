@@ -101,16 +101,15 @@ I18N.en = {
   chain: {
     h: 'From nitrogen to protein, and back', sub: 'Nitrogen, amino acids, peptides and protein are one chain, from the smallest piece to the largest.',
     alt: 'Top: a nitrogen atom, one amino acid, a short peptide chain and a long folded protein. Bottom, in the soil: microbes break protein into peptides and amino acids, then into ammonium and nitrate, which the root takes up.',
-    items: [
-      ['Nitrogen (N):', 'the element, one atom. Every amino acid has at least one, in its amino group (NH₂).'],
-      ['Amino acid:', 'a small molecule built around that nitrogen, with carbon, hydrogen and oxygen.'],
-      ['Peptide:', 'a short chain of amino acids joined by peptide bonds.'],
-      ['Protein:', 'a long, folded chain of amino acids, as in leaves, fish and seeds.']
-    ],
     back: 'In the soil the chain runs backwards: microbes break protein into peptides and amino acids, then into NH₄⁺, and other microbes turn that into NO₃⁻ (mineralization and nitrification above). Roots can take in some amino acids directly, but in farm soil microbes take up most of them within hours and release NH₄⁺. Roots still get most of their nitrogen as NH₄⁺ and NO₃⁻.',
-    faaH: 'Where fish amino acid (FAA) fits',
-    faa: 'FAA is a farm brew, not one substance: fish and brown sugar, about 1 to 1 by weight, fermented for 2 to 6 months. The fish protein breaks down into peptides and free amino acids. Batches differ a lot. A Thai study found fermented fish fertiliser salty: a strong mix (1:100) raised sodium in lettuce and in the soil, while 1:500 or weaker did not raise sodium in the plants.',
-    faaDo: 'Use FAA as a small extra: about 1 mL in 1 L of water (1:1,000), sprayed in the cool of morning or evening, and not while the tree is flowering or carrying fruit. Keep giving the compound fertiliser from the calendar, because FAA does not replace it.'
+    tap: 'Tap one to see it up close:', farmH: 'ON THE FARM',
+    parts: [
+      ['THE ELEMENT', 'Nitrogen (N)', 'One atom: the N in urea, NH₄⁺, NO₃⁻ and every amino acid. About 79% of the air is nitrogen gas (N₂), but most plants cannot use it; legumes can, through their root nodules.', 'Roots take up nitrogen as ammonium (NH₄⁺) or nitrate (NO₃⁻). On a fertiliser bag, the first number is the nitrogen percentage.', 'Read the first number on the bag. Urea 46-0-0 holds 46 kg of nitrogen in every 100 kg; 15-15-15 holds 15 kg.'],
+      ['BUILDING BLOCK', 'Amino acid', 'A small molecule with a central carbon holding an amino group (NH₂, where the nitrogen sits), an acid group (COOH), a hydrogen and a side chain. About 20 kinds build all proteins.', 'Shops sell amino acid products made by breaking down plant or animal protein, fish included. Studies treat them as biostimulants: EU rules define a biostimulant as a product that helps the plant use nutrients or cope with stress, apart from the nutrients it carries. In the soil, microbes take up most free amino acids within hours.', 'Use them as a small extra at the label rate, not in place of the nitrogen fertiliser in the calendar. Spray in the cool of the day; too much on the leaves can upset the leaf’s own amino acid balance.'],
+      ['SHORT CHAIN', 'Peptide', 'Two or more amino acids joined by peptide bonds into a short chain. Cutting protein with acid, heat or enzymes gives a mix of peptides and free amino acids.', 'Products sold as peptide or protein hydrolysate fertilisers are this mix. Some small peptides act as signals in the plant: a review describes one that makes roots grow more root hairs. Only a few have been studied, and products vary with their source and how they are made.', 'Treat it like an amino acid product: a small extra at the label rate, not a replacement for the fertiliser in the calendar.'],
+      ['LONG CHAIN', 'Protein', 'Long chains of amino acids folded into shape. Protein is about 16% nitrogen, which is why labs multiply nitrogen by 6.25 to estimate protein.', 'Leaves, prunings, fish and seeds all hold protein. When they rot, soil microbes break the protein down and release ammonium slowly (mineralization).', 'Spread compost under the canopy after harvest, as in the calendar, so microbes feed the tree slowly.'],
+      ['FARM BREW', 'Fish amino acid (FAA)', 'A farm brew, not one substance: fish and brown sugar, about 1 to 1 by weight, fermented for 2 to 6 months. The fish protein breaks down into peptides and free amino acids.', 'Batches differ a lot. A Thai study found fermented fish fertiliser salty: a strong mix (1:100) raised sodium in lettuce and in the soil, while 1:500 or weaker did not raise sodium in the plants.', 'Use FAA as a small extra: about 1 mL in 1 L of water (1:1,000), sprayed in the cool of morning or evening, and not while the tree is flowering or carrying fruit. Keep giving the compound fertiliser from the calendar, because FAA does not replace it.']
+    ]
   },
   sources: {
     h: 'Sources', intro: 'This guide uses Malaysian, Thai and Indonesian government sources, tropical university studies and FAO. Amounts per tree are examples from the Thai Department of Agriculture for bearing durian trees; always check the bag label.',
@@ -134,13 +133,15 @@ I18N.en = {
     ],
     chainH: 'Amino acids, peptides and fish amino acid',
     chainLinks: [
-      'LibreTexts Microbiology · Amino acids (amino group, peptide bonds, proteins)',
+      'LibreTexts Microbiology · Amino acids (NH₂, COOH, side chain; about 20 kinds; peptide bonds)',
       'Weinert et al. 2014, University of Hawaiʻi CTAHR · Natural Farming: Fish Amino Acid (1:1 fish and brown sugar, 2–6 months, 1:1,000)',
       'Gauthankar et al. 2021, Scientific Reports · Amino acids in fish silage',
       'Colla et al. 2017, Frontiers in Plant Science · Protein hydrolysates (peptides and free amino acids, from fish by-products too)',
       'Sukitprapanon 2026, Waste · Fermented fish fertiliser on tropical sandy soil, Thailand (salt at strong mixes)',
       'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Uptake of organic nitrogen by plants',
-      'Jones et al. 2013, New Phytologist · Wheat roots and soil bacteria competing for amino acid nitrogen'
+      'Jones et al. 2013, New Phytologist · Wheat roots and soil bacteria competing for amino acid nitrogen',
+      'FAO 2003 · Food energy: methods of analysis, ch. 2 (protein is about 16% nitrogen; factor 6.25)',
+      'Regulation (EU) 2019/1009, Annex I, PFC 6 · Definition of a plant biostimulant'
     ],
     soilH: 'Under one tree, all at once',
     readH: 'Read the field, not just the leaf.', readP: 'Yellowing is not a diagnosis on its own. Waterlogging, root damage, pests and natural leaf ageing can look like nitrogen shortage. Check drainage and roots before adding more nitrogen.',

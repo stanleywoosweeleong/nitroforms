@@ -504,14 +504,14 @@ body,button,input,select,p,.node small,.tabs span{font-family:system-ui,-apple-s
 .chain{margin:28px 0 8px}
 .chain-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
 .chain-fig{margin:0}
-.chain-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.chain-list li{font-size:17px;line-height:1.45;color:var(--ink)}
 .chain-back{font-size:17px;line-height:1.5;color:var(--ink);margin:12px 0 0}
-.chain-faa{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fffef8;padding:12px 16px}
-.chain-faa summary{font-size:18px;font-weight:700;color:var(--ink);cursor:pointer}
-.chain-faa-body{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
-.chain-faa-body p{font-size:17px;line-height:1.5;color:var(--ink);margin:0}
-.chain-do{margin-top:12px}
 @media(max-width:768px){
-  .chain-layout,.chain-faa-body{grid-template-columns:1fr;gap:12px}
+  .chain-layout{grid-template-columns:1fr;gap:12px}
 }
+.chain-art .ring{fill:#fbf1e6;stroke:#c27642;stroke-width:3;opacity:0;transition:opacity .25s}
+.chain-art .hl .ring{opacity:1}
+.chain-tap{margin:0 0 8px}
+.chain-card{margin-top:14px;scroll-margin-top:84px}
+.chain-card .sc-art{max-width:480px;margin:10px 0 14px}
+.chain-card .soil-do{font-size:17px;line-height:1.5;color:var(--ink);margin:12px 0 0}
+@media(max-width:768px){.chain-card{border:2px solid var(--ink)}}

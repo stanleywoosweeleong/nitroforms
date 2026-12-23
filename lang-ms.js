@@ -99,16 +99,15 @@ I18N.ms = {
   chain: {
     h: 'Dari nitrogen ke protein, dan kembali', sub: 'Nitrogen, asid amino, peptida dan protein ialah satu rantai, dari kepingan terkecil hingga terbesar.',
     alt: 'Atas: satu atom nitrogen, satu asid amino, rantai peptida pendek dan protein yang panjang dan berlipat. Bawah, dalam tanah: mikrob memecahkan protein kepada peptida dan asid amino, kemudian kepada ammonium dan nitrat yang diserap akar.',
-    items: [
-      ['Nitrogen (N):', 'unsur, satu atom. Setiap asid amino ada sekurang-kurangnya satu, dalam kumpulan amino (NH₂).'],
-      ['Asid amino:', 'molekul kecil yang dibina di sekeliling nitrogen itu, bersama karbon, hidrogen dan oksigen.'],
-      ['Peptida:', 'rantai pendek asid amino yang disambung oleh ikatan peptida.'],
-      ['Protein:', 'rantai asid amino yang panjang dan berlipat, seperti dalam daun, ikan dan biji.']
-    ],
     back: 'Dalam tanah rantai ini berjalan ke belakang: mikrob memecahkan protein kepada peptida dan asid amino, kemudian kepada NH₄⁺, dan mikrob lain menukarnya kepada NO₃⁻ (mineralisasi dan nitrifikasi di atas). Akar boleh menyerap sebahagian asid amino terus, tetapi dalam tanah ladang mikrob mengambil kebanyakannya dalam beberapa jam dan melepaskan NH₄⁺. Akar masih mendapat kebanyakan nitrogen sebagai NH₄⁺ dan NO₃⁻.',
-    faaH: 'Di mana asid amino ikan (FAA)',
-    faa: 'FAA ialah cecair yang dibancuh di ladang, bukan satu bahan: ikan dan gula perang kira-kira 1 berbanding 1 mengikut berat, diperam 2 hingga 6 bulan. Protein ikan pecah menjadi peptida dan asid amino bebas. Setiap kelompok sangat berbeza. Satu kajian di Thailand mendapati baja ikan yang diperam itu masin: campuran pekat (1:100) menaikkan natrium dalam daun salad dan dalam tanah, manakala 1:500 atau lebih cair tidak menaikkan natrium dalam pokok.',
-    faaDo: 'Gunakan FAA sebagai tambahan kecil: kira-kira 1 mL dalam 1 L air (1:1,000), sembur pada pagi atau petang yang sejuk, dan jangan semasa pokok berbunga atau berbuah. Teruskan baja sebatian dalam kalendar, kerana FAA tidak menggantikannya.'
+    tap: 'Ketik satu untuk melihatnya dengan dekat:', farmH: 'DI LADANG',
+    parts: [
+      ['UNSUR', 'Nitrogen (N)', 'Satu atom: N dalam urea, NH₄⁺, NO₃⁻ dan setiap asid amino. Kira-kira 79% udara ialah gas nitrogen (N₂), tetapi kebanyakan tumbuhan tidak boleh menggunakannya; kekacang boleh, melalui bintil akar.', 'Akar menyerap nitrogen sebagai ammonium (NH₄⁺) atau nitrat (NO₃⁻). Pada beg baja, nombor pertama ialah peratus nitrogen.', 'Baca nombor pertama pada beg. Urea 46-0-0 mengandungi 46 kg nitrogen dalam setiap 100 kg; 15-15-15 mengandungi 15 kg.'],
+      ['BLOK BINAAN', 'Asid amino', 'Molekul kecil dengan karbon di tengah yang memegang kumpulan amino (NH₂, tempat nitrogen), kumpulan asid (COOH), satu hidrogen dan satu rantai sisi. Kira-kira 20 jenis membina semua protein.', 'Kedai menjual produk asid amino yang dibuat dengan memecahkan protein tumbuhan atau haiwan, termasuk ikan. Kajian menganggapnya biostimulan: peraturan EU mentakrifkan biostimulan sebagai produk yang membantu tumbuhan menggunakan nutrien atau menahan tekanan, bukan kerana nutrien yang dibawanya. Dalam tanah, mikrob mengambil kebanyakan asid amino bebas dalam beberapa jam.', 'Gunakan sebagai tambahan kecil mengikut kadar label, bukan pengganti baja nitrogen dalam kalendar. Sembur pada waktu sejuk; terlalu banyak pada daun boleh mengganggu keseimbangan asid amino daun.'],
+      ['RANTAI PENDEK', 'Peptida', 'Dua atau lebih asid amino yang disambung oleh ikatan peptida menjadi rantai pendek. Memotong protein dengan asid, haba atau enzim menghasilkan campuran peptida dan asid amino bebas.', 'Produk yang dijual sebagai baja peptida atau hidrolisat protein ialah campuran ini. Sesetengah peptida kecil bertindak sebagai isyarat dalam tumbuhan: satu ulasan menyebut satu peptida yang menambah bulu akar. Hanya sedikit yang telah dikaji, dan produk berbeza mengikut bahan asal dan cara dibuat.', 'Anggap seperti produk asid amino: tambahan kecil mengikut kadar label, bukan pengganti baja dalam kalendar.'],
+      ['RANTAI PANJANG', 'Protein', 'Rantai asid amino yang panjang dan berlipat. Protein mengandungi kira-kira 16% nitrogen, sebab itu makmal mendarab nitrogen dengan 6.25 untuk menganggar protein.', 'Daun, ranting cantasan, ikan dan biji semuanya mengandungi protein. Apabila reput, mikrob tanah memecahkan protein dan melepaskan ammonium perlahan-lahan (mineralisasi).', 'Tabur kompos di bawah kanopi selepas tuaian, seperti dalam kalendar, supaya mikrob memberi makan pokok perlahan-lahan.'],
+      ['BANCUHAN LADANG', 'Asid amino ikan (FAA)', 'Cecair yang dibancuh di ladang, bukan satu bahan: ikan dan gula perang kira-kira 1 berbanding 1 mengikut berat, diperam 2 hingga 6 bulan. Protein ikan pecah menjadi peptida dan asid amino bebas.', 'Setiap kelompok sangat berbeza. Satu kajian di Thailand mendapati baja ikan yang diperam itu masin: campuran pekat (1:100) menaikkan natrium dalam daun salad dan dalam tanah, manakala 1:500 atau lebih cair tidak menaikkan natrium dalam pokok.', 'Gunakan FAA sebagai tambahan kecil: kira-kira 1 mL dalam 1 L air (1:1,000), sembur pada pagi atau petang yang sejuk, dan jangan semasa pokok berbunga atau berbuah. Teruskan baja sebatian dalam kalendar, kerana FAA tidak menggantikannya.']
+    ]
   },
   sources: {
     h: 'Sumber rujukan', intro: 'Panduan ini menggunakan sumber kerajaan Malaysia, Thailand dan Indonesia, kajian universiti tropika dan FAO. Kadar sepokok ialah contoh daripada Jabatan Pertanian Thailand untuk pokok durian berbuah; sentiasa semak label beg.',
@@ -132,13 +131,15 @@ I18N.ms = {
     ],
     chainH: 'Asid amino, peptida dan asid amino ikan',
     chainLinks: [
-      'LibreTexts Microbiology · Asid amino (kumpulan amino, ikatan peptida, protein; Inggeris)',
+      'LibreTexts Microbiology · Asid amino (NH₂, COOH, rantai sisi; kira-kira 20 jenis; ikatan peptida; Inggeris)',
       'Weinert et al. 2014, University of Hawaiʻi CTAHR · Natural Farming: Fish Amino Acid (ikan dan gula perang 1:1, 2–6 bulan, 1:1,000; Inggeris)',
       'Gauthankar et al. 2021, Scientific Reports · Asid amino dalam silaj ikan (Inggeris)',
       'Colla et al. 2017, Frontiers in Plant Science · Hidrolisat protein (peptida dan asid amino bebas, juga daripada sisa ikan; Inggeris)',
       'Sukitprapanon 2026, Waste · Baja ikan diperam pada tanah berpasir tropika, Thailand (masin pada campuran pekat; Inggeris)',
       'Näsholm, Kielland & Ganeteg 2009, New Phytologist · Penyerapan nitrogen organik oleh tumbuhan (Inggeris)',
-      'Jones et al. 2013, New Phytologist · Akar gandum dan bakteria tanah berebut nitrogen asid amino (Inggeris)'
+      'Jones et al. 2013, New Phytologist · Akar gandum dan bakteria tanah berebut nitrogen asid amino (Inggeris)',
+      'FAO 2003 · Tenaga makanan: kaedah analisis, bab 2 (protein kira-kira 16% nitrogen; faktor 6.25; Inggeris)',
+      'Peraturan (EU) 2019/1009, Lampiran I, PFC 6 · Takrif biostimulan tumbuhan (Inggeris)'
     ],
     soilH: 'Di bawah satu pokok, serentak',
     readH: 'Lihat seluruh ladang, bukan daun sahaja.', readP: 'Daun kuning sahaja bukan diagnosis. Tanah bertakung air, akar rosak, perosak dan penuaan daun biasa boleh kelihatan seperti kekurangan nitrogen. Periksa saliran dan akar sebelum menambah nitrogen.',
