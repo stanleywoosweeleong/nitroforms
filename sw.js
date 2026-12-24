@@ -1,4 +1,4 @@
-const CACHE = 'nitroforms-v31';
+const CACHE = 'nitroforms-v32';
 const ASSETS = ['./', './index.html', './style.css', './lang-en.js', './lang-zh.js', './lang-ms.js', './soil.js', './art.js', './scenes.js', './scenes-more.js', './app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
@@ -11,13 +11,10 @@ self.addEventListener('activate', event => {
     const previous = keys.filter(key => key.startsWith('nitroforms-') && key !== CACHE);
     await Promise.all(previous.map(key => caches.delete(key)));
     await self.clients.claim();
-    // Refresh pages still displaying an older cached stylesheet after upgrading.
+    // Tell open pages a new version is in place; each page offers a Refresh button instead of reloading by itself.
     if (previous.length) {
       const windows = await self.clients.matchAll({ type: 'window' });
-      // Do not await navigation: its fetch must wait for activation to finish.
-      for (const client of windows.filter(client => client.url.startsWith(self.registration.scope))) {
-        void client.navigate(client.url).catch(() => {});
-      }
+      for (const client of windows) client.postMessage({ type: 'updated', version: CACHE });
     }
   })());
 });

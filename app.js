@@ -366,8 +366,20 @@ applyStatic();
 renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) || 'cycle');
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
+// Must match CACHE in sw.js (tests/browser.cjs checks this).
+const BUILD = 'nitroforms-v32';
+function updateNote(on) {
+  const n = $('#updateNote'); n.hidden = !on;
+  document.body.classList.toggle('has-update', on);
+  if (on) document.body.style.setProperty('--update-h', n.offsetHeight + 'px');
+}
+$('#updateGo').addEventListener('click', () => location.reload());
+$('#updateX').addEventListener('click', () => updateNote(false));
 if ('serviceWorker' in navigator) {
+  // A new version finished installing. Pages already showing it need nothing; older pages get a Refresh button.
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'updated' && e.data.version !== BUILD) updateNote(true); });
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready)
     .then(() => { $('#connection').dataset.state = 'ready'; connectivity(); })
+    .then(() => document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.onLine) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); }))
     .catch(() => { $('#connection').dataset.state = 'no'; connectivity(); });
 }
