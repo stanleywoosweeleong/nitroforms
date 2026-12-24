@@ -3364,3 +3364,14 @@ body.picking .update-note {
   margin: 10px 0;
   padding-left: 22px;
 }
+
+/* Button rows that open a card below them: fill the row evenly and leave a gap above the card. */
+.chain-chips button,
+.clash-chips button {
+  flex: 1 1 auto;
+  text-align: left;
+}
+.processes + .detail,
+.processes + article {
+  margin-top: 14px;
+}

@@ -30,8 +30,10 @@ function setLang(l) {
   if (!LANGS[l]) return false;
   LANG = l;
   store.set(LANG_KEY, l);            // saved even when it equals the default
+  const st = snapState();
   applyStatic();
   renderTab(currentTab);
+  restoreState(st);
   connectivity();
   if ($('#info').open) $('#info').close();
   if ($('#shareDlg').open) $('#shareDlg').close();
@@ -45,7 +47,7 @@ function showLangPick(on) {
 }
 $('#langpick').addEventListener('click', e => {
   const b = e.target.closest('[data-lang]');
-  if (b && setLang(b.dataset.lang)) { showLangPick(false); window.scrollTo(0, 0); }
+  if (b && setLang(b.dataset.lang)) showLangPick(false);
 });
 $('#lang').onclick = () => showLangPick(true);
 
@@ -111,22 +113,35 @@ function showDetail(html, d = $('#detail')) {
   if (r.top < top || r.top > window.innerHeight - 120) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 let lastNarrow = NARROW();
-// Crossing the phone/desktop width rebuilds the cycle and lab layouts; keep what the reader had chosen and opened.
-function keepCycleState(redraw) {
+// Redrawing a tab (language change, width change, a filter or stage tap, coming back to a tab) must not
+// lose what the reader chose: selected buttons, the open soil number, open fold cards, a paused animation,
+// and the page stays where it was (the language button sits at the top, so no jump is needed there).
+const KEEP_KEYS = ['chain', 'clash', 'quality', 'fruit'];
+const tabState = {};
+function foldKey(d, i) { const c = d.closest('.fert-card'); return c ? 'fert:' + (c.querySelector('.formula')?.textContent || i) : 'd' + i; }
+function snapState() {
+  const q = s => document.querySelector(s), st = { sel: {} };
+  st.form = q('[data-form].selected')?.dataset.form; st.proc = q('[data-process].active')?.dataset.process;
+  KEEP_KEYS.forEach(k => { const b = q(`[data-${k}].active`); if (b) st.sel[k] = b.dataset[k]; });
+  st.soil = typeof soilOpen !== 'undefined' ? soilOpen : null; st.paused = !!q('.nh4.paused');
+  st.open = {}; let n = 0; document.querySelectorAll('#panel details').forEach(d => { const k = foldKey(d, d.closest('.fert-card') ? 0 : n++); st.open[k] = d.open; });
+  return st;
+}
+function restoreState(st) {
+  if (!st) return;
   const q = s => document.querySelector(s);
-  const st = { form: q('[data-form].selected')?.dataset.form, proc: q('[data-process].active')?.dataset.process, chain: q('[data-chain].active')?.dataset.chain, soil: soilOpen, open: [...document.querySelectorAll('#panel details')].map(d => d.open), paused: !!q('.nh4.paused') };
-  redraw();
   RESTORING = true;
   try {
-    const tap = s => { const e = q(s); if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
-    if (st.proc !== undefined) tap(`[data-process="${st.proc}"]`); else if (st.form) tap(`[data-form="${st.form}"]`);
-    if (st.chain !== undefined) tap(`[data-chain="${st.chain}"]`);
-    if (st.soil) soilShow(st.soil);
-    const ds = document.querySelectorAll('#panel details'); if (ds.length === st.open.length) ds.forEach((d, i) => { d.open = st.open[i]; });
-    if (st.paused && !q('.nh4.paused')) tap('.anim-toggle');
+    const tap = s => { const e = q(s); if (e && !e.classList.contains('active')) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+    if (st.proc !== undefined) tap(`[data-process="${st.proc}"]`); else if (st.form && !q(`[data-form="${st.form}"].selected`)) q(`[data-form="${st.form}"]`)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    KEEP_KEYS.forEach(k => { if (st.sel[k] !== undefined) tap(`[data-${k}="${st.sel[k]}"]`); });
+    if (st.soil && typeof soilShow === 'function') soilShow(st.soil);
+    let n = 0; document.querySelectorAll('#panel details').forEach(d => { const k = foldKey(d, d.closest('.fert-card') ? 0 : n++); if (k in st.open) d.open = st.open[k]; });
+    if (st.paused && !q('.nh4.paused')) q('.anim-toggle')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   } finally { RESTORING = false; }
 }
-window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') keepCycleState(cycle); if (currentTab === 'lab') lab(); } });
+function keepState(redraw) { const st = snapState(); redraw(); restoreState(st); }
+window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') keepState(cycle); if (currentTab === 'lab') lab(); } });
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function clashCard(i) {
   const c = T().clash, [name, pill, soil, tank, fine] = c.forms[i];
@@ -140,12 +155,15 @@ function clashSection() {
   const c = T().clash;
   return `<section class="clash" aria-labelledby="clash-h"><h2 id="clash-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><figure class="clash-fig">${clashArt(c.alt)}</figure><h4 class="chain-tap">${c.tap}</h4><div class="processes clash-chips">${c.forms.map((f, i) => `<button type="button" data-clash="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${f[0]}</button>`).join('')}</div><article class="detail clash-card" id="clash-card" aria-live="polite">${clashCard(0)}</article><p class="clash-jar"><strong>${T().soil.do}</strong> ${c.jar}</p><p class="map-note">${c.durian}</p></section>`;
 }
-function renderForms(filter = 'All') {
+let lastFilter = 'All', lastStage = 0;
+function renderForms(filter = lastFilter) {
+  lastFilter = filter;
   const t = T(), f = t.formsTab;
   $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
-function growth(n = 0) {
+function growth(n = lastStage) {
+  lastStage = n;
   const t = T(), g = t.growthTab, s = t.stages[n];
   $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="growth-layout"><div class="growth-side"><figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
 <div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}"><b>${i + 1}</b><span>${x[1]}</span></button>`).join('')}</div></div>
@@ -243,7 +261,7 @@ function showDialog(html) { $('#dialog-content').innerHTML = html; openDlg($('#i
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = T();
-  if (b.dataset.tab) { renderTab(b.dataset.tab); toPanelTop(); }
+  if (b.dataset.tab) { if (b.dataset.tab !== currentTab) tabState[currentTab] = snapState(); renderTab(b.dataset.tab); restoreState(tabState[b.dataset.tab]); toPanelTop(); }
   if (b.dataset.form) {
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', false); });
@@ -278,15 +296,15 @@ document.addEventListener('click', e => {
     b.setAttribute('aria-pressed', paused);
     b.innerHTML = `<span aria-hidden="true">${paused ? '▶' : '❚❚'}</span> <span>${paused ? n.play : n.pause}</span>`;
   }
-  if (b.dataset.filter) { renderForms(b.dataset.filter); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
+  if (b.dataset.filter) { keepState(() => renderForms(b.dataset.filter)); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
   if (b.dataset.lab) {
     labPick[b.dataset.lab] = b.dataset.val;
     document.querySelectorAll(`[data-lab="${b.dataset.lab}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
     updateLab();
   }
-  if (b.dataset.stage !== undefined) { growth(+b.dataset.stage); document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus(); }
+  if (b.dataset.stage !== undefined) { keepState(() => growth(+b.dataset.stage)); document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus(); }
 });
-$('#panel').addEventListener('click', e => { const c = e.target.closest('.cal-col'); if (c) growth(+c.dataset.stage); });
+$('#panel').addEventListener('click', e => { const c = e.target.closest('.cal-col'); if (c) keepState(() => growth(+c.dataset.stage)); });
 $('#panel').addEventListener('input', e => { if (e.target.matches('input')) { if (e.target.id === 'temp') labPick.temp = +e.target.value; if (e.target.id === 'ph') labPick.ph = +e.target.value; updateLab(); } });
 $('#close-dialog').onclick = () => $('#info').close();
 $('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
@@ -481,7 +499,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v37';
+const BUILD = 'nitroforms-v38';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
