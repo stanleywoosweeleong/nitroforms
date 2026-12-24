@@ -3475,6 +3475,7 @@ footer .foot-brand p {
 .tree-verdict {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
   padding: 10px 12px;
   border-radius: 10px;
@@ -3486,6 +3487,9 @@ footer .foot-brand p {
   height: auto;
 }
 .tree-verdict h3 {
+  /* A long word goes under the picture instead of off the screen. */
+  flex: 1 1 0;
+  min-width: min-content;
   margin: 0;
   font-size: 24px;
 }

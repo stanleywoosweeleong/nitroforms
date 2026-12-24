@@ -302,7 +302,8 @@ function verdictArt(v) {
   const a = uid('va');
   let s = `<defs>${arrowDef(a, C.ink)}</defs><rect y="70" width="200" height="26" fill="${C.soil}"/>`;
   if (v === 'feed' || v === 'due') s += bagShape(52, 40, 'N P K') + arr('M86 46 Q112 40 128 64', C.ink, a, 3) + durianTree(160, 72, .62) + granules([[124, 76], [134, 79], [146, 76], [176, 78], [188, 76]]);
-  else if (v === 'wait' || v === 'none') s += cloud(70, 28) + raindrops([[52, 46], [66, 50], [80, 46], [94, 50]], 12) + `<g><circle cx="160" cy="40" r="22" fill="#fffef8" stroke="${C.ink}" stroke-width="3"/><rect x="151" y="29" width="6" height="22" fill="${C.ink}"/><rect x="163" y="29" width="6" height="22" fill="${C.ink}"/></g>`;
+  else if (v === 'none') s += durianTree(66, 72, .62) + `<g><circle cx="140" cy="40" r="22" fill="#fffef8" stroke="${C.ink}" stroke-width="3"/><rect x="131" y="29" width="6" height="22" fill="${C.ink}"/><rect x="143" y="29" width="6" height="22" fill="${C.ink}"/></g>`;
+  else if (v === 'wait') s += cloud(70, 28) + raindrops([[52, 46], [66, 50], [80, 46], [94, 50]], 12) + `<g><circle cx="160" cy="40" r="22" fill="#fffef8" stroke="${C.ink}" stroke-width="3"/><rect x="151" y="29" width="6" height="22" fill="${C.ink}"/><rect x="163" y="29" width="6" height="22" fill="${C.ink}"/></g>`;
   else if (v === 'stop') s += bagShape(52, 40, '46-0-0', C.nh4) + badge(80, 18, false) + bagShape(146, 40, '0-0-50', C.no3) + badge(174, 18, true);
   else s += bagShape(52, 40, 'N P K') + `<g><path d="M122 34 h38 v30 h-38 z" fill="#6fa0c4" stroke="#3f6f94" stroke-width="2"/><path d="M160 40 l24 -12" stroke="#3f6f94" stroke-width="4" stroke-linecap="round"/><path d="M128 34 q14 -18 26 0" stroke="#3f6f94" stroke-width="3" fill="none"/></g>` + raindrops([[184, 34], [190, 42]], 10);
   return svg('pair-art verdict-art', '0 0 200 96', s);

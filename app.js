@@ -184,7 +184,9 @@ const TREE_SOURCE_URLS = [
   'https://hortsense.cahnrs.wsu.edu/fact-sheet/common-cultural-fertilizer-burn/',
   'https://www.nue.okstate.edu/Ammonia_Loss/Management.pdf',
   'https://teagasc.ie/news--events/daily/lime-the-forgotten-fertiliser/',
-  'https://ask.ifas.ufl.edu/MG216'
+  'https://ask.ifas.ufl.edu/MG216',
+  'https://localcontent.library.uitm.edu.my/18175/',
+  'http://www.itfnet.org/gfruit/Templates%20English/durian.harv.post.htm'
 ];
 const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'];
 // From year 5 the Malaysian DOA package (2012, table 9) gives 12:12:17:2 by age, 4 times a year.
@@ -206,25 +208,27 @@ function decide(p) {
   let v = 'feed', what, much;
   const i = YOUNG_AGES.indexOf(p.age);
   if (i < 4 || p.stage === 'young') {
-    what = `${r.youngWhat} ${r.young[i][0]}.`; much = r.young[i][1]; why.push(r.youngWhy); src.add(0);
+    what = `${r.youngWhat.replace('{m}', i === 0 ? 2 : 3)} ${r.young[i][0]}.`; much = r.young[i][1]; why.push(r.youngWhy); src.add(0);
     if (i === 0) { notes.push(r.youngFirst); src.add(2); }
     if (i === 3) notes.push(r.youngNext);
     if (i >= 4) notes.push(r.notBearing);
   } else {
-    const dose = r.myMuch.replace('{d}', r.dose[i]);
+    // yearly kg in table 9 for year 5, 6, 7 and 8 on; 0-0-50 is the low end for the smaller trees.
+    const dose = r.myMuch.replace('{d}', r.dose[i]), late = r.late.replace('{k}', r.kDose[i]), between = r.between.replace('{y}', [4, 5, 6, 9][i - 4]);
     src.add(0);
-    if (p.stage === 'harvest') { what = r.myHarvest; much = dose; why.push(st[0][3]); }
-    if (p.stage === 'flush') { v = 'due'; what = r.myFlush; much = dose; why.push(st[1][3]); notes.push(r.between); }
-    if (p.stage === 'pre') { v = 'none'; what = r.myPre; why.push(st[2][3]); }
-    if (p.stage === 'flower') { v = 'none'; what = r.myFlower; why.push(st[3][3]); }
-    if (p.stage === 'early') { v = 'due'; what = r.myEarly; much = dose; why.push(st[4][3]); notes.push(r.between); }
-    if (p.stage === 'mid') { v = 'due'; what = r.myMid; much = dose; why.push(r.myMidWhy); notes.push(r.between); src.add(3); }
-    if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = r.late; why.push(r.lateWhy); notes.push(r.lowEnd); src.add(1); src.add(3); }
-    if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = r.late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule, r.lowEnd); src.add(2); src.add(1); }
-    if (p.stage === 'two' && p.keep === 'younger') { v = 'due'; what = r.youngerWhat; much = r.youngerMuch.replace('{d}', r.dose[i]); why.push(r.youngerWhy); notes.push(r.youngerCost, r.keepRule); src.add(2); }
+    if (p.stage === 'harvest') { what = r.myHarvest; much = dose; why.push(st[0][3]); notes.push(between); }
+    if (p.stage === 'flush') { v = 'due'; what = r.myFlush; much = dose; why.push(st[1][3]); notes.push(between); }
+    if (p.stage === 'pre') { v = 'none'; what = r.myPre; why.push(st[2][3]); notes.push(between); }
+    if (p.stage === 'flower') { v = 'none'; what = r.myFlower; why.push(st[3][3]); notes.push(between); }
+    if (p.stage === 'early') { v = 'due'; what = r.myEarly; much = dose; why.push(st[4][3]); notes.push(r.flushing, between); }
+    if (p.stage === 'mid') { v = 'due'; what = r.myMid; much = dose; why.push(r.myMidWhy); notes.push(r.flushing, between); src.add(3); src.add(16); src.add(17); }
+    if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = late; why.push(r.lateWhy); notes.push(r.lowEnd); src.add(1); src.add(3); }
+    if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule, r.lowEnd); src.add(2); src.add(1); }
+    if (p.stage === 'two' && p.keep === 'younger') { v = 'due'; what = r.youngerWhat; much = r.youngerMuch.replace('{d}', r.dose[i]); why.push(r.youngerWhy); notes.push(r.youngerCost, between, r.keepRule); src.add(2); }
     if (p.stage === 'pre' && p.weather === 'dry') { v = 'wait'; what = r.preDry; notes.push(r.preDryNext); src.add(1); }
     notes.push(r.prog);
   }
+  if (i === 7) notes.push(r.over20);
   if (v === 'feed' || v === 'due') {
     if (p.weather === 'heavy') { v = 'wait'; why.unshift(r.heavy); src.add(4); }
     else if (p.weather === 'soaked') { v = 'wait'; why.unshift(r.soaked); src.add(10); }
@@ -233,8 +237,14 @@ function decide(p) {
     if (p.weather === 'heavy') notes.push(r.stopRain);
     if (p.weather === 'soaked') notes.push(r.stopSoaked);
     if (p.weather === 'dry') notes.push(r.stopDry);
+  } else if (v === 'none') {
+    // Nothing to feed, but the water still matters.
+    if (p.weather === 'soaked') notes.unshift(r.noneSoaked);
+    if (p.weather === 'dry' && p.stage === 'flower') { notes.unshift(r.flowerDry); src.add(1); }
   }
-  if (r.groundNotes[p.ground]) notes.push(r.groundNotes[p.ground]);
+  // On sand the second half must not slip into the weeks when nitrogen is held back.
+  if (p.ground === 'sand' && ['flush', 'early', 'mid', 'late', 'two'].includes(p.stage)) notes.push(r.sandFruit);
+  else if (r.groundNotes[p.ground]) notes.push(r.groundNotes[p.ground]);
   if (p.ground === 'slope') { src.add(0); src.add(7); }
   if (p.ground === 'peat') src.add(8);
   if (p.ground === 'sand') src.add(9);
@@ -646,7 +656,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v47';
+const BUILD = 'nitroforms-v48';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
