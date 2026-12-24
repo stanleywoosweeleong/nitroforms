@@ -12,7 +12,7 @@ Live: https://stanleywoosweeleong.github.io/nitroforms/
 - Four major soil N pools, nine transformations, environmental losses and uptake.
 - A soil-and-root drawing with nine nitrogen processes happening at once, plus how roots and the tree respond to moist, dry, rainy, waterlogged, acid and heaped-fertiliser conditions.
 - Fertilisers sold in Malaysian shops (urea, ammonium sulphate, CAN, 15-15-15, flowering and fruiting compounds, 12-12-17-2+TE, slow-release, compost), each with a drawn granule icon, a speed meter and a "choose this when" line.
-- A durian nitrogen calendar: five stages (after harvest, leaf flushes, before flowering, flowering and fruit set, fruit growth) drawn as one timeline, each with what to do and the Thai Department of Agriculture example programme for bearing trees. Bar heights come from that programme's doses. Full-year amounts are left to Fertilizer Planner.
+- A durian nitrogen calendar: five stages (after harvest, leaf flushes, before flowering, flowering and fruit set, fruit growth) drawn as one timeline, each with what to do and the Thai Department of Agriculture example programme for bearing trees. Bar heights come from that programme's doses.
 - Drawn leaf signs for enough, too little and too much nitrogen.
 - A soil lab with tappable choices for source, moisture, temperature (20 to 40 °C) and pH, ending in a "do this now" line.
 - Linked sources: FAO, Thai DOA, Indonesian and Vietnamese durian studies, CTAHR, Kasetsart, DOA Sarawak, UC IPM, UF/IFAS, Bioversity and UMN.

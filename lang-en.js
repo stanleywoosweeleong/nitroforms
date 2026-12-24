@@ -165,7 +165,6 @@ I18N.en = {
     when: 'WHEN', tree: 'THE TREE', doL: 'DO THIS', example: 'THAI DEPT. OF AGRICULTURE PROGRAMME, PER BEARING TREE', little: 'TOO LITTLE NITROGEN', much: 'TOO MUCH NITROGEN',
     annualH: 'More nitrogen does not mean more fruit.',
     annualP: 'In a Surat Thani trial with Monthong trees 12–15 years old, about 1.15 kg N per tree per year gave the same yield as the farmers’ 1.48 kg, and the tree used more of it. The stage doses in this calendar add up to about 1.5–2 kg N a year, so start at the low end of each range and give smaller trees less. In the Philippines, one study found that N up to 3.9 kg per tree did not change yield; another expected more yield from 25% more of the whole fertiliser programme.',
-    plannerP: 'For a full year’s product plan, see your', plannerLink: 'Fertilizer Planner',
     leafH: 'Read the leaves', leafSub: 'Leaves give a first clue, not proof: waterlogging, damaged roots and other nutrient shortages can look the same. Look at older leaves and new shoots, rule out those causes, and compare with healthy trees nearby before you change the fertiliser.',
     leaves: [
       ['Looks like enough nitrogen', 'Mature leaves dark green and slightly glossy, ready for flowering.'],
@@ -230,7 +229,7 @@ I18N.en = {
       clay: 'On clay that stays wet, dig drains and feed only when no water stands.'
     },
     srcNames: ['Malaysian DOA durian package (2012)', 'Thai DOA durian manual (OARD8)', 'Vietnam VietGAP durian handbook', 'Trần Văn Hâu, Can Tho University (2024)', 'AAR, oil palm (Goh et al. 2003)', 'MPOB TT-348 (2007)', 'Khanif (1992), Malaysian soils', 'Bah et al. (2014), oil palm', 'RSPO peat manual, oil palm', 'MARDI (2022)', 'Dubey & Fox (1974)', 'Eguchi et al. (2025)', 'WSU Extension', 'Kissel, NCR-326 · Managing ammonia loss from urea', 'Teagasc · Lime, the forgotten fertiliser', 'University of Florida MG216 · Mango mulch distance'],
-    plannerP: 'For product names and a full year plan, see your', plannerLink: 'Fertilizer Planner', srcH: 'My tree today, young trees, ground and seasons',
+    srcH: 'My tree today, young trees, ground and seasons',
     fixH: 'When something goes wrong', fixSub: 'Tap what happened.',
     fixes: [
       ['New leaves while fruit grows', ['Stop all nitrogen and heavy watering now: no urea and no high-nitrogen compound.', 'When the new leaves look like a fish tail, spray potassium nitrate (13-0-45): 150–300 g in 20 L of water (7.5–15 g per litre). Spray again after 1–2 weeks if the shoots keep growing.', 'Another choice from Can Tho University, for trees carrying fruit: spray monopotassium phosphate (0-52-34) at 2–2.5%, which is 20–25 g per litre. It holds the shoots back for about 2 weeks. The source gives no fruit age for it and says nothing about leaf or fruit burn.'], 'New leaves compete with the fruit. In weeks 1–4 after fruit set they make young fruit drop, in weeks 5–8 the fruit stays small, and later the flesh turns hard.', [1, 3]],

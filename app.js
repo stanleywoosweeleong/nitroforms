@@ -161,7 +161,6 @@ function renderForms(filter = lastFilter) {
   const t = T(), f = t.formsTab;
   $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card" data-fert="${t.fertilizers.indexOf(x)}"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
 }
-const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 
 // ---- My tree today: tap the tree's age, stage, ground and weather; get one answer ----
 // Rules (each sourced line sits in lang-*.js tree): young-tree doses = Malaysian DOA durian package 2012,
@@ -252,7 +251,6 @@ function fixCard(i) {
 function treeTab() {
   const r = T().tree;
   $('#panel').innerHTML = heading(r.h, r.sub, r.tag) + `<div class="tree-layout"><div class="tree-inputs" id="tree-inputs">${treeInputs()}</div><article class="detail tree-card" id="tree-answer" aria-live="polite">${treeAnswer()}</article></div>
-<p class="map-note">${r.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${r.plannerLink} →</a></p>
 <section class="fix" aria-labelledby="fix-h"><h2 id="fix-h" class="cond-h">${r.fixH}</h2><h4 class="chain-tap">${r.fixSub}</h4><div class="processes clash-chips">${r.fixes.map((f, i) => `<button type="button" data-fix="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${f[0]}</button>`).join('')}</div><article class="detail fix-card" id="fix-card" aria-live="polite">${fixCard(0)}</article></section>`;
 }
 // Young trees and two crops: two fold cards on the calendar tab.
@@ -279,7 +277,7 @@ function growth(n = lastStage) {
 <div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p>${bagArt(n)}<div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
 <article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
-<div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
+<div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p></div>
 <div class="growth-folds">${youngFold()}${seasonsFold()}</div>
 <h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>${fruitSection()}`;
 }
@@ -627,7 +625,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v44';
+const BUILD = 'nitroforms-v45';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

@@ -1643,15 +1643,14 @@ html[data-textsize="2"] dialog {
 .annual h3 {
   margin-top: 0;
 }
+.annual p:last-child {
+  margin-bottom: 0;
+}
 .annual p {
   color: #2c3a30;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.65;
-}
-.annual a {
-  font-weight: 800;
-  color: var(--ink);
 }
 .leaf-grid {
   display: grid;

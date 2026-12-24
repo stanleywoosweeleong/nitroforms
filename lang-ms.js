@@ -164,7 +164,6 @@ I18N.ms = {
     when: 'BILA', tree: 'KEADAAN POKOK', doL: 'BUAT INI', example: 'PROGRAM JABATAN PERTANIAN THAILAND, SEPOKOK BERBUAH', little: 'NITROGEN TERLALU SEDIKIT', much: 'NITROGEN TERLALU BANYAK',
     annualH: 'Lebih banyak nitrogen tidak bermakna lebih banyak buah.',
     annualP: 'Dalam ujian Monthong berumur 12–15 tahun di Surat Thani, kira-kira 1.15 kg N sepokok setahun memberi hasil sama dengan 1.48 kg yang digunakan petani, dan pokok menggunakan lebih banyak daripadanya. Dos semua peringkat dalam kalendar ini berjumlah kira-kira 1.5–2 kg N setahun, jadi mulakan dengan kadar terendah dan beri kurang kepada pokok yang lebih kecil. Di Filipina, satu kajian mendapati N sehingga 3.9 kg sepokok tidak mengubah hasil; satu lagi menjangka hasil bertambah jika seluruh program baja ditambah 25%.',
-    plannerP: 'Untuk rancangan produk setahun penuh, lihat', plannerLink: 'Fertilizer Planner anda',
     leafH: 'Baca daun', leafSub: 'Daun hanya petunjuk awal, bukan bukti: air bertakung, akar rosak atau kekurangan nutrien lain boleh nampak sama. Lihat daun tua dan pucuk baru, tolak sebab-sebab itu, dan bandingkan dengan pokok sihat berdekatan sebelum menukar baja.',
     leaves: [
       ['Nampak cukup nitrogen', 'Daun matang hijau tua dan agak berkilat, sedia untuk berbunga.'],
@@ -228,7 +227,7 @@ I18N.ms = {
       clay: 'Di tanah liat yang selalu basah, gali parit dan baja hanya apabila tiada air bertakung.'
     },
     srcNames: ['Pakej Teknologi Durian, Jabatan Pertanian (2012)', 'Manual durian Jabatan Pertanian Thailand (OARD8)', 'Buku panduan VietGAP durian, Vietnam', 'Trần Văn Hâu, Universiti Can Tho (2024)', 'AAR, sawit (Goh et al. 2003)', 'MPOB TT-348 (2007)', 'Khanif (1992), tanah Malaysia', 'Bah et al. (2014), sawit', 'Manual gambut RSPO, sawit', 'MARDI (2022)', 'Dubey & Fox (1974)', 'Eguchi et al. (2025)', 'WSU Extension', 'Kissel, NCR-326 · Mengurangkan kehilangan ammonia daripada urea', 'Teagasc · Kapur, baja yang dilupakan', 'University of Florida MG216 · Jarak sungkupan mangga dari batang'],
-    plannerP: 'Untuk nama produk dan pelan setahun penuh, lihat', plannerLink: 'Fertilizer Planner anda', srcH: 'Pokok saya hari ini, pokok muda, tanah dan musim',
+    srcH: 'Pokok saya hari ini, pokok muda, tanah dan musim',
     fixH: 'Apabila sesuatu tidak kena', fixSub: 'Tekan apa yang berlaku.',
     fixes: [
       ['Pucuk baru semasa buah membesar', ['Hentikan semua nitrogen dan siraman banyak sekarang: tiada urea dan tiada baja sebatian tinggi nitrogen.', 'Apabila pucuk baru seperti ekor ikan, sembur kalium nitrat (13-0-45): 150–300 g dalam 20 L air (7.5–15 g seliter). Sembur lagi selepas 1–2 minggu jika pucuk masih tumbuh.', 'Pilihan lain dari Universiti Can Tho, untuk pokok yang sedang berbuah: sembur monokalium fosfat (0-52-34) pada 2–2.5%, iaitu 20–25 g seliter. Ia menahan pucuk kira-kira 2 minggu. Sumber itu tidak menyebut umur buah dan tidak menyebut sama ada daun atau buah boleh terbakar.'], 'Pucuk baru berebut makanan dengan buah. Pada minggu 1–4 selepas buah menjadi, buah muda gugur; minggu 5–8, buah kekal kecil; kemudian isinya menjadi keras.', [1, 3]],
