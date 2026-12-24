@@ -186,39 +186,46 @@ const TREE_SOURCE_URLS = [
   'https://teagasc.ie/news--events/daily/lime-the-forgotten-fertiliser/',
   'https://ask.ifas.ufl.edu/MG216'
 ];
-const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4', 'y5'];
+const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'];
+// From year 5 the Malaysian DOA package (2012, table 9) gives 12:12:17:2 by age, 4 times a year.
+const MY_AGES = ['y5', 'y6', 'y7', 'y8'];
 // Which rows still need an answer, in order.
 function treeMissing(p) {
   const need = ['age'];
-  if (p.age === 'bear') { need.push('stage'); if (p.stage === 'two') need.push('keep'); }
+  if (MY_AGES.includes(p.age)) { need.push('stage'); if (p.stage === 'two') need.push('keep'); }
   need.push('ground', 'weather');
   return need.filter(k => !p[k]);
 }
 // The rule table. Returns null until every needed row is answered.
+// Bearing trees follow the Malaysian amounts by age at its four times (2 months before flowering,
+// 1 month after bloom, 40–45 days before harvest, after harvest), with no nitrogen from week 10,
+// plus one potassium-only step from the Thai guide (0-0-50 in weeks 10–11).
 function decide(p) {
   if (treeMissing(p).length) return null;
   const r = T().tree, st = T().stages, why = [], notes = [], src = new Set();
   let v = 'feed', what, much;
-  if (p.age !== 'bear') {
-    const i = YOUNG_AGES.indexOf(p.age);
+  const i = YOUNG_AGES.indexOf(p.age);
+  if (i < 4 || p.stage === 'young') {
     what = `${r.youngWhat} ${r.young[i][0]}.`; much = r.young[i][1]; why.push(r.youngWhy); src.add(0);
     if (i === 0) { notes.push(r.youngFirst); src.add(2); }
     if (i === 3) notes.push(r.youngNext);
-    if (i === 4) notes.push(r.youngBear);
+    if (i >= 4) notes.push(r.notBearing);
   } else {
-    const stage = { harvest: 0, flush: 1, pre: 2, flower: 3 }[p.stage];
-    if (stage !== undefined) { what = st[stage][4]; much = st[stage][5]; why.push(st[stage][3]); src.add(1); }
-    if (p.stage === 'early') { what = st[4][4]; much = r.early; why.push(st[4][3]); src.add(1); }
-    if (p.stage === 'mid') { what = r.midWhat; much = r.mid; why.push(r.midWhy); src.add(1); src.add(3); }
-    if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = r.late; why.push(r.lateWhy); src.add(1); src.add(3); }
-    if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = r.late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule); src.add(2); src.add(1); }
-    if (p.stage === 'two' && p.keep === 'younger') { what = r.youngerWhat; much = r.youngerMuch; why.push(r.youngerWhy); notes.push(r.youngerCost, r.keepRule); src.add(1); src.add(2); }
+    const dose = r.myMuch.replace('{d}', r.dose[i]);
+    src.add(0);
+    if (p.stage === 'harvest') { what = r.myHarvest; much = dose; why.push(st[0][3]); }
+    if (p.stage === 'flush') { v = 'due'; what = r.myFlush; much = dose; why.push(st[1][3]); notes.push(r.between); }
+    if (p.stage === 'pre') { v = 'none'; what = r.myPre; why.push(st[2][3]); }
+    if (p.stage === 'flower') { v = 'none'; what = r.myFlower; why.push(st[3][3]); }
+    if (p.stage === 'early') { v = 'due'; what = r.myEarly; much = dose; why.push(st[4][3]); notes.push(r.between); }
+    if (p.stage === 'mid') { v = 'due'; what = r.myMid; much = dose; why.push(r.myMidWhy); notes.push(r.between); src.add(3); }
+    if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = r.late; why.push(r.lateWhy); notes.push(r.lowEnd); src.add(1); src.add(3); }
+    if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = r.late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule, r.lowEnd); src.add(2); src.add(1); }
+    if (p.stage === 'two' && p.keep === 'younger') { v = 'due'; what = r.youngerWhat; much = r.youngerMuch.replace('{d}', r.dose[i]); why.push(r.youngerWhy); notes.push(r.youngerCost, r.keepRule); src.add(2); }
     if (p.stage === 'pre' && p.weather === 'dry') { v = 'wait'; what = r.preDry; notes.push(r.preDryNext); src.add(1); }
+    notes.push(r.prog);
   }
-  if (v === 'feed' && p.age === 'bear') notes.push(r.lowEnd);
-  // The fruit and flower doses fall on named weeks, not every week of the stage.
-  if (v === 'feed' && p.age === 'bear' && ['flower', 'early', 'mid', 'two'].includes(p.stage)) notes.push(r.between);
-  if (v === 'feed') {
+  if (v === 'feed' || v === 'due') {
     if (p.weather === 'heavy') { v = 'wait'; why.unshift(r.heavy); src.add(4); }
     else if (p.weather === 'soaked') { v = 'wait'; why.unshift(r.soaked); src.add(10); }
     else if (p.weather === 'dry') { v = 'water'; why.unshift(r.dry); src.add(6); src.add(13); }
@@ -239,14 +246,14 @@ function decide(p) {
 function treeInputs() {
   const r = T().tree, p = treePick;
   const row = (key, q, opts, hint = '') => `<div class="pick-group tree-row" role="group" aria-label="${q}"><span class="pick-label">${q}</span>${hint ? `<p class="tree-hint">${hint}</p>` : ''}<div class="pick-row">${Object.entries(opts).map(([k, lab]) => `<button type="button" class="pick" data-tp="${key}" data-val="${k}" aria-pressed="${p[key] === k}">${lab}</button>`).join('')}</div></div>`;
-  return row('age', r.qAge, r.ages) + (p.age === 'bear' ? row('stage', r.qStage, r.stages) : '') + (p.age === 'bear' && p.stage === 'two' ? row('keep', r.qKeep, r.keeps, r.keepHint) : '') + row('ground', r.qGround, r.grounds) + row('weather', r.qWeather, r.weathers);
+  return row('age', r.qAge, r.ages) + (MY_AGES.includes(p.age) ? row('stage', r.qStage, r.stages) : '') + (MY_AGES.includes(p.age) && p.stage === 'two' ? row('keep', r.qKeep, r.keeps, r.keepHint) : '') + row('ground', r.qGround, r.grounds) + row('weather', r.qWeather, r.weathers);
 }
 function treeAnswer() {
   const r = T().tree, d = decide(treePick);
   if (!d) return `<p class="tree-need">${r.need}</p>`;
   const li = a => a.map(x => `<li>${x}</li>`).join('');
   return `<div class="tree-verdict v-${d.v}">${verdictArt(d.v)}<h3>${r.verdicts[d.v]}</h3></div>
-<dl class="tree-dl"><dt>${d.v === 'wait' && !(treePick.stage === 'pre' && treePick.weather === 'dry') ? r.thenL : r.whatL}</dt><dd>${d.what}</dd>${d.v === 'wait' && treePick.stage === 'pre' && treePick.weather === 'dry' ? '' : `<dt>${r.muchL}</dt><dd>${d.much}</dd><dt>${r.whereL}</dt><dd>${d.where}</dd>`}<dt>${r.whyL}</dt><dd><ul>${li(d.why)}</ul></dd>${d.notes.length ? `<dt>${r.notesL}</dt><dd><ul>${li(d.notes)}</ul></dd>` : ''}</dl>
+<dl class="tree-dl"><dt>${d.v === 'wait' && !(treePick.stage === 'pre' && treePick.weather === 'dry') ? r.thenL : r.whatL}</dt><dd>${d.what}</dd>${d.much ? `<dt>${r.muchL}</dt><dd>${d.much}</dd><dt>${r.whereL}</dt><dd>${d.where}</dd>` : ''}<dt>${r.whyL}</dt><dd><ul>${li(d.why)}</ul></dd>${d.notes.length ? `<dt>${r.notesL}</dt><dd><ul>${li(d.notes)}</ul></dd>` : ''}</dl>
 <p class="tree-src"><strong>${r.srcL}:</strong> ${d.src.map(i => r.srcNames[i]).join('; ')}.</p>`;
 }
 function fixCard(i) {
@@ -277,7 +284,7 @@ function groundSection() {
 function growth(n = lastStage) {
   lastStage = n;
   const t = T(), g = t.growthTab, s = t.stages[n];
-  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<div class="growth-layout"><div class="growth-side"><figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
+  $('#panel').innerHTML = heading(g.h, g.sub, g.tag) + `<p class="map-note one-prog">${g.oneProg}</p><div class="growth-layout"><div class="growth-side"><figure class="cal-figure">${calendarArt(n)}<figcaption class="cal-legend"><span class="key"><span class="key-n"></span>${g.legendN}</span><span class="key"><span class="key-k"></span>${g.legendK}</span></figcaption></figure>
 <div class="stage-buttons">${t.stages.map((x, i) => `<button data-stage="${i}" class="${i === n ? 'active' : ''}" aria-pressed="${i === n}"><b>${i + 1}</b><span>${x[1]}</span></button>`).join('')}</div></div>
 <div class="stage-content" aria-live="polite"><div class="stage-intro"><h3>${n + 1}. ${s[0]}</h3><p><strong>${g.when}:</strong> ${s[2]}</p><p><strong>${g.tree}:</strong> ${s[3]}</p></div>
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p>${bagArt(n)}<div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
@@ -423,7 +430,7 @@ document.addEventListener('click', e => {
   if (b.dataset.tp) {
     const k = b.dataset.tp, was = !decide(treePick);
     treePick[k] = b.dataset.val;
-    if (k === 'age' && treePick.age !== 'bear') { delete treePick.stage; delete treePick.keep; }
+    if (k === 'age' && !MY_AGES.includes(treePick.age)) { delete treePick.stage; delete treePick.keep; }
     if (k === 'stage' && treePick.stage !== 'two') delete treePick.keep;
     $('#tree-inputs').innerHTML = treeInputs();
     const ans = $('#tree-answer'); ans.innerHTML = treeAnswer();
@@ -639,7 +646,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v46';
+const BUILD = 'nitroforms-v47';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

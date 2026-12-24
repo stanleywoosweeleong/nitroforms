@@ -1643,6 +1643,9 @@ html[data-textsize="2"] dialog {
 .annual h3 {
   margin-top: 0;
 }
+.one-prog {
+  margin: 0 0 16px;
+}
 .annual p:last-child {
   margin-bottom: 0;
 }
@@ -3486,7 +3489,9 @@ footer .foot-brand p {
   margin: 0;
   font-size: 24px;
 }
-.tree-verdict.v-feed { background: #e3efd6; }
+.tree-verdict.v-feed,
+.tree-verdict.v-due { background: #e3efd6; }
+.tree-verdict.v-none,
 .tree-verdict.v-wait,
 .tree-verdict.v-water { background: #f4ead0; }
 .tree-verdict.v-stop { background: #f6dfd6; }

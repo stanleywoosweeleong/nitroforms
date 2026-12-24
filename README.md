@@ -18,7 +18,7 @@ Live: https://stanleywoosweeleong.github.io/nitroforms/
 - A soil lab with tappable choices for source, moisture, temperature (20 to 40 °C) and pH, ending in a "do this now" line.
 - Linked sources: FAO, Thai DOA, Indonesian and Vietnamese durian studies, CTAHR, Kasetsart, DOA Sarawak, UC IPM, UF/IFAS, Bioversity and UMN.
 
-Amounts appear only where a source gives them. Not found online, so left out: a Malaysian fertiliser package for bearing durian trees (the young-tree doses are from the Malaysian DOA durian package, 2012), durian-specific signs of excess nitrogen (general fruit-tree signs are used), and how many days a durian flush takes to harden. Manure amounts are left out on purpose.
+Amounts appear only where a source gives them. My tree today gives 12:12:17:2 by tree age from the Malaysian DOA durian package (2012, table 9: years 1–20) at its four times for mature trees, with no nitrogen from week 10 after bloom and one potassium-only step (0-0-50) from the Thai DOA guide; the calendar tab shows the Thai programme as a separate choice. Not found online, so left out: durian-specific signs of excess nitrogen (general fruit-tree signs are used), and how many days a durian flush takes to harden. Manure amounts are left out on purpose.
 
 ## Run
 No build step or production dependencies. From the parent directory run `python -m http.server 3000 --bind 0.0.0.0`, then open `/nitroforms/`. HTTPS or localhost is required for service workers.
