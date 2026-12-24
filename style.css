@@ -3214,3 +3214,94 @@ body.picking .update-note {
     display: none;
   }
 }
+
+/* What nitrogen clashes with (fertiliser tab): picture, form buttons, one card with soil, tank and fine-together lists. */
+.clash {
+  margin-top: 40px;
+}
+.clash-fig {
+  margin: 12px 0 8px;
+}
+.clash-art {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.clash-card h4 {
+  margin: 18px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.clash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.clash-item {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fffef8;
+}
+.clash-item.fine {
+  border-color: #9cc28a;
+}
+.clash-item p {
+  margin: 6px 0 0;
+}
+.pair-art {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  display: block;
+}
+.clash-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fffef8;
+  background: #4b5d52;
+}
+.clash-tag.sev-safety {
+  background: #a33a25;
+}
+.clash-tag.sev-ruin {
+  background: #9a5a22;
+}
+.clash-tag.sev-mild {
+  background: #6b5a1e;
+}
+.clash-tag.ev-est {
+  background: #2f6a35;
+}
+.clash-tag.ev-crops {
+  background: #35607a;
+}
+.clash-none {
+  margin: 0;
+  font-weight: 500;
+}
+.clash-jar {
+  margin: 16px 0 6px;
+  font-weight: 500;
+}
+@media (max-width: 520px) {
+  .clash-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .pair-art {
+    max-width: 240px;
+  }
+}

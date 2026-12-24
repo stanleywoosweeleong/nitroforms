@@ -180,3 +180,47 @@ function caArt(label) {
   s += ion(296, 182, 'Ca²⁺', CA, 16) + badge(76, 150, true);
   return svg('sc-art fold-art', `0 0 ${W} ${H}`, s, label);
 }
+
+// 5. What nitrogen clashes with. Overview: at a root, ammonium crowds out K⁺, Ca²⁺ and Mg²⁺; in a
+//    spray tank, Ca²⁺ meets SO₄²⁻ and settles as a white sludge that blocks the nozzle.
+function clashArt(label) {
+  const W = 360, H = 196, a = uid('xa'), g = uid('xg'), r = uid('xr');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(g, C.nh4)}${arrowDef(r, C.bad)}</defs>`;
+  s += `<rect x="0" y="0" width="172" height="${H}" fill="${C.soil}"/>` + [[20, 40], [58, 150], [140, 30], [150, 170], [30, 120], [96, 182]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${C.dot}"/>`).join('');
+  s += `<path d="M86 0 C84 60 90 120 86 ${H}" stroke="${C.root}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M86 0 C84 60 90 120 86 ${H}" stroke="#a98058" stroke-width="10" fill="none" opacity=".55"/>`;
+  s += ion(36, 34, 'NH₄⁺', C.nh4, 16) + ion(138, 70, 'NH₄⁺', C.nh4, 16) + ion(36, 104, 'NH₄⁺', C.nh4, 16);
+  s += arr('M58 38 L74 44', C.nh4, g, 3) + arr('M114 72 L100 74', C.nh4, g, 3) + arr('M58 104 L74 104', C.nh4, g, 3);
+  s += ion(134, 128, 'K⁺', C.wave, 16) + ion(36, 150, 'Ca²⁺', CA, 16) + ion(132, 172, 'Mg²⁺', '#5c7a8a', 16);
+  s += badge(112, 116, false) + badge(66, 168, false) + badge(156, 152, false);
+  s += `<rect x="172" y="0" width="16" height="${H}" fill="#fffef8"/>`;
+  const tx = 206, ty = 28, tw = 116, th = 132;
+  s += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="10" fill="#eef3e4" stroke="${C.ink}" stroke-width="3"/><rect x="${tx + 3}" y="${ty + 30}" width="${tw - 6}" height="${th - 33}" rx="7" fill="${C.water}" opacity=".7"/>`;
+  s += `<path d="M${tx + 4} ${ty + th - 22} q14 -8 27 0 t27 0 t27 0 t27 0 v18 h-108 z" fill="#fffef8" stroke="#c9c4b4" stroke-width="1.5"/>` + [12, 30, 50, 70, 90].map(x => `<circle cx="${tx + x}" cy="${ty + th - 12}" r="2.2" fill="#d9d3c1"/>`).join('');
+  s += ion(tx + 32, ty + 52, 'Ca²⁺', CA, 16) + ion(tx + 84, ty + 52, 'SO₄²⁻', '#b08a2e', 16);
+  s += arr(`M${tx + 36} ${ty + 68} L${tx + 50} ${ty + th - 30}`, C.ink, a, 2.5) + arr(`M${tx + 80} ${ty + 68} L${tx + 66} ${ty + th - 30}`, C.ink, a, 2.5);
+  s += `<path d="M${tx + tw} ${ty + th - 14} h22 v14" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M${tx + tw + 14} ${ty + th} h16 l-4 8 h-8 z" fill="${C.ink}"/>`;
+  s += badge(tx + tw + 22, ty + th + 22, false);
+  return svg('sc-art clash-art', `0 0 ${W} ${H}`, s, label);
+}
+// One clash or match as a small picture: two products or ions, what happens, and ✗ or ✓.
+function pairArt(kind, x, y) {
+  const W = 204, H = 84, a = uid('pa'), ok = kind === 'help' || kind === 'ok';
+  let s = `<defs>${arrowDef(a, C.ink)}</defs>`;
+  const wx = ionW(x, 15), wy = ionW(y, 15);
+  s += ion(92 - wx / 2, 18, x, C.ink, 15) + ion(112 + wy / 2, 18, y, C.no3, 15) + `<text x="102" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}">+</text>`;
+  const cx = 102, cy = 58;
+  const g = {
+    tank: `<rect x="${cx - 20}" y="${cy - 20}" width="40" height="40" rx="6" fill="${C.water}" stroke="${C.ink}" stroke-width="2.5"/><path d="M${cx - 18} ${cy + 8} q9 -5 18 0 t18 0 v10 h-36 z" fill="#fffef8" stroke="#c9c4b4"/><path d="M${cx + 20} ${cy + 12} h10 v8" stroke="${C.ink}" stroke-width="3.5" fill="none"/>`,
+    bag: `<path d="M${cx - 16} ${cy - 18} h32 l4 36 h-40 z" fill="#efe6cf" stroke="${C.ink}" stroke-width="2.5"/><path d="M${cx - 12} ${cy + 18} q4 6 8 0 q4 6 8 0 q4 6 8 0" stroke="${C.wave}" stroke-width="2.5" fill="none"/><path d="M${cx + 22} ${cy + 4} q3 6 0 9 q-3 -3 0 -9" fill="${C.wave}"/>`,
+    gas: `<rect x="${cx - 26}" y="${cy + 8}" width="52" height="12" rx="3" fill="${C.soil}"/>` + [-12, 0, 12].map(d => arr(`M${cx + d} ${cy + 6} q-5 -8 0 -14 q5 -6 0 -12`, C.gas, a, 2.5)).join(''),
+    acid: `<text x="${cx - 6}" y="${cy + 8}" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}">pH</text>` + arr(`M${cx + 18} ${cy - 10} L${cx + 18} ${cy + 12}`, C.bad, a, 3.5),
+    root: `<path d="M${cx} ${cy - 22} C${cx - 2} ${cy - 4} ${cx + 2} ${cy + 6} ${cx} ${cy + 22}" stroke="${C.root}" stroke-width="12" stroke-linecap="round" fill="none"/>` + arr(`M${cx - 30} ${cy} L${cx - 10} ${cy}`, C.nh4, a, 3) + `<path d="M${cx + 30} ${cy} L${cx + 12} ${cy}" stroke="${C.wave}" stroke-width="3" stroke-dasharray="4 4"/>`,
+    help: `<path d="M${cx} ${cy - 22} C${cx - 2} ${cy - 4} ${cx + 2} ${cy + 6} ${cx} ${cy + 22}" stroke="${C.root}" stroke-width="12" stroke-linecap="round" fill="none"/>` + arr(`M${cx - 30} ${cy - 6} L${cx - 10} ${cy - 2}`, C.no3, a, 3) + arr(`M${cx + 30} ${cy + 6} L${cx + 10} ${cy + 2}`, C.wave, a, 3),
+    warn: `<path d="M${cx} ${cy - 22} L${cx + 22} ${cy + 18} H${cx - 22} Z" fill="#f1b44c" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${cx} ${cy - 8} V${cy + 6}" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy + 12}" r="2.2" fill="${C.ink}"/>`,
+    crack: `<circle cx="${cx}" cy="${cy}" r="18" fill="#fffef8" stroke="#8b8b80" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="12" fill="#e9eee0"/><path d="M${cx - 4} ${cy - 20} l6 10 l-6 8 l7 9" stroke="${C.bad}" stroke-width="2.5" fill="none"/>`,
+    tie: `<rect x="${cx - 26}" y="${cy + 6}" width="52" height="14" rx="3" fill="${C.soil}"/>` + [-18, -6, 6].map(d => `<rect x="${cx + d}" y="${cy - 2}" width="14" height="6" rx="2" fill="#b5824a"/>`).join('') + `<circle cx="${cx + 22}" cy="${cy - 14}" r="5" fill="${C.microbe}"/>`,
+    ok: `<circle cx="${cx}" cy="${cy}" r="16" fill="#e9eee0" stroke="${C.good}" stroke-width="2.5"/>`,
+  }[kind] || '';
+  s += g + badge(166, 62, ok);
+  return svg('pair-art', `0 0 ${W} ${H}`, s);
+}

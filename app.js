@@ -111,9 +111,21 @@ function showDetail(html, d = $('#detail')) {
 let lastNarrow = NARROW();
 window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') cycle(); if (currentTab === 'lab') lab(); } });
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
+function clashCard(i) {
+  const c = T().clash, [name, pill, soil, tank, fine] = c.forms[i];
+  const item = (x, tag, cls) => `<li class="clash-item ${cls}">${pairArt(x[0], x[1], x[2])}<div><span class="clash-tag ${cls}">${tag}</span><p>${x[4]}</p><p class="soil-do"><strong>${T().soil.do}</strong> ${x[5]}</p></div></li>`;
+  const soilL = soil.length ? `<ul class="clash-list">${soil.map(x => item(x, c.ev[x[3]], 'ev-' + x[3])).join('')}</ul>` : `<p class="clash-none">${c.noSoil}</p>`;
+  const tankL = tank.length ? `<ul class="clash-list">${tank.map(x => item(x, c.sev[x[3]], 'sev-' + x[3])).join('')}</ul>` : `<p class="clash-none">${c.noTank}</p>`;
+  const fineL = fine.length ? `<h4>${c.fineH}</h4><ul class="clash-list">${fine.map(x => `<li class="clash-item fine">${pairArt('ok', x[0], x[1])}<div><p>${x[2]}</p></div></li>`).join('')}</ul>` : '';
+  return `<span class="label">${pill}</span><h3>${name}</h3><h4>${c.soilH}</h4>${soilL}<h4>${c.tankH}</h4>${tankL}${fineL}`;
+}
+function clashSection() {
+  const c = T().clash;
+  return `<section class="clash" aria-labelledby="clash-h"><h2 id="clash-h" class="cond-h">${c.h}</h2><p class="map-note">${c.sub}</p><figure class="clash-fig">${clashArt(c.alt)}</figure><h4 class="chain-tap">${c.tap}</h4><div class="processes clash-chips">${c.forms.map((f, i) => `<button type="button" data-clash="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${f[0]}</button>`).join('')}</div><article class="detail clash-card" id="clash-card" aria-live="polite">${clashCard(0)}</article><p class="clash-jar"><strong>${T().soil.do}</strong> ${c.jar}</p><p class="map-note">${c.durian}</p></section>`;
+}
 function renderForms(filter = 'All') {
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 function growth(n = 0) {
@@ -215,6 +227,10 @@ document.addEventListener('click', e => {
     const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
     showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3>${processArt(+b.dataset.process)}<div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
   }
+  if (b.dataset.clash !== undefined) {
+    document.querySelectorAll('[data-clash]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    showDetail(clashCard(+b.dataset.clash), $('#clash-card'));
+  }
   if (b.dataset.chain !== undefined) {
     const i = +b.dataset.chain;
     document.querySelectorAll('[data-chain]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
@@ -278,6 +294,29 @@ const MULCH_SOURCE_URLS = [
   'https://cropsandsoils.extension.wisc.edu/articles/ammonia-loss-from-urea-containing-fertilizers',
   'https://ipm.ucanr.edu/home-and-landscape/nitrogen-deficiency/'
 ];
+const CLASH_SOURCE_URLS = [
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC2877888',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC4597124',
+  'https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1133054/1/Ammonium-Excess-Leads-to-Ca-Restrictions-2021.pdf',
+  'https://ccd.uky.edu/sites/default/files/2024-12/ccd-fs-11_blossom_end_rot.pdf',
+  'https://www.ontario.ca/page/bitter-pit-control-apples',
+  'https://www3.ctahr.hawaii.edu/huen/hue_soilacidity.htm',
+  'https://www.dpi.nsw.gov.au/agriculture/soils/guides/soil-acidity/n-acidify',
+  'https://cropsandsoils.extension.wisc.edu/articles/ammonia-loss-from-urea-containing-fertilizers',
+  'https://groundcover.grdc.com.au/agronomy/soil-and-nutrition/liming-a-risky-partner-for-sulfate-of-ammonia',
+  'https://extension.psu.edu/sulfur-fertility-management-for-grain-and-forage-crops',
+  'https://www.pda.org.uk/wp/wp-content/uploads/2021/12/potassium-and-nitrogen-interactions-pda-news-dec-21.pdf',
+  'https://www.ucanr.edu/site/maintenance-microirrigation-systems/interactions-which-can-cause-precipitation',
+  'https://vegcropshotline.org/article/fertilizer-compatibility/',
+  'https://greenhousehort.mgcafe.uky.edu/sites/greenhousehort.ca.uky.edu/files/2022-03/Jar%20Test%20-%20Determining%20Fertilizer%20Solubility%20and%20Compatibility.pdf',
+  'https://extension.psu.edu/hydroponics-systems-using-the-two-basic-equations-to-calculate-a-nutrient-solution-recipe',
+  'https://api.hub.ifdc.org/server/api/core/bitstreams/904964fd-1b24-4238-81e5-624935734f75/content',
+  'https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Guidance_for_compatibility2.pdf',
+  'https://www.rs.uky.edu/regulatory/fertilizer/handbook/EPA%20Chemical%20Advisory%20for%20AN%206-5-15.pdf',
+  'https://cfaes.osu.edu/fact-sheet/physical-properties-granular-fertilizers-and-impact-spreading',
+  'https://blog-crop-news.extension.umn.edu/2020/10/should-corn-growers-consider-polymer.html',
+  'https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/1/7446/files/2022/08/Copper-Fungicides-Minimizing-Injury_McGrath-2022.pdf'
+];
 const LABEL_SOURCE_URLS = [
   'https://doi.org/10.3934/agrfood.2017.3.221',
   'https://sites.udel.edu/weeklycropupdate/?p=20474',
@@ -289,7 +328,7 @@ const LABEL_SOURCE_URLS = [
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.clashH}</h3>${CLASH_SOURCE_URLS.map((u, i) => link(u, s.clashLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';
@@ -367,7 +406,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v32';
+const BUILD = 'nitroforms-v33';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
