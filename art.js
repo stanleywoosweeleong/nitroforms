@@ -3,7 +3,7 @@
 
 // Bar heights = kg of N (green) and K2O (orange) in one dose of the Thai DOA programme
 // (mid-point of each range, 110 px per kg): after harvest 15-15-15 x 1.5 kg; flush 16-16-16 x 2.5 kg;
-// before flowering 8-24-24 x 2.5 kg; flowering 16-16-16 x 1.5 kg; fruit growth average of its four doses.
+// before flowering 8-24-24 x 1.5 kg; flowering 16-16-16 x 1.5 kg; fruit growth average of its four doses.
 const STAGE_BARS = [[25, 25], [44, 44], [13, 40], [26, 26], [19, 56]];
 
 function stageIcon(i, x) {

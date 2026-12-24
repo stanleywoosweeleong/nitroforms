@@ -25,7 +25,7 @@ const mark = (n, x, y) => `<g class="soil-mark" data-mark="${n}" tabindex="0" ro
 
 function soilArt() {
   const fine = (pts) => pts.map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}"/>`).join('');
-  return `<svg class="soil-art" viewBox="0 0 600 760" role="img" aria-labelledby="soil-art-title">
+  return `<svg class="soil-art" viewBox="0 0 600 760" role="group" aria-labelledby="soil-art-title">
 <title id="soil-art-title">${S().svgTitle}</title>
 <defs>
 <pattern id="sand" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ead9b0"/><circle cx="4" cy="5" r="1.6" fill="#c7ad7a"/><circle cx="13" cy="12" r="1.3" fill="#c7ad7a"/></pattern>

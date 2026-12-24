@@ -1,4 +1,4 @@
-const CACHE = 'nitroforms-v45';
+const CACHE = 'nitroforms-v46';
 const ASSETS = ['./', './index.html', './style.css', './lang-en.js', './lang-zh.js', './lang-ms.js', './soil.js', './art.js', './scenes.js', './scenes-more.js', './app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
@@ -20,19 +20,17 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin || !event.request.url.startsWith(self.registration.scope)) return;
+  // The saved files of this version are used first, and always together. Mixing files from two versions
+  // (one arrives, one does not, on a weak signal) can leave the app blank. A new version comes through
+  // this file: all of its files are fetched at install, then open pages offer a Refresh button.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const saved = await cache.match(event.request, { ignoreSearch: true });
+    if (saved) return saved;
     try {
-      const response = await fetch(event.request, { cache: 'no-cache', signal: controller.signal });
-      if (!response.ok) throw new Error('Network response unavailable');
-      await cache.put(event.request, response.clone());
-      return response;
+      return await fetch(event.request);
     } catch {
-      return await cache.match(event.request) || (event.request.mode === 'navigate' ? await cache.match('./index.html') : null) || Response.error();
-    } finally {
-      clearTimeout(timeout);
+      return (event.request.mode === 'navigate' ? await cache.match('./index.html') : null) || Response.error();
     }
   })());
 });

@@ -186,7 +186,7 @@ const TREE_SOURCE_URLS = [
   'https://teagasc.ie/news--events/daily/lime-the-forgotten-fertiliser/',
   'https://ask.ifas.ufl.edu/MG216'
 ];
-const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4'];
+const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4', 'y5'];
 // Which rows still need an answer, in order.
 function treeMissing(p) {
   const need = ['age'];
@@ -204,6 +204,7 @@ function decide(p) {
     what = `${r.youngWhat} ${r.young[i][0]}.`; much = r.young[i][1]; why.push(r.youngWhy); src.add(0);
     if (i === 0) { notes.push(r.youngFirst); src.add(2); }
     if (i === 3) notes.push(r.youngNext);
+    if (i === 4) notes.push(r.youngBear);
   } else {
     const stage = { harvest: 0, flush: 1, pre: 2, flower: 3 }[p.stage];
     if (stage !== undefined) { what = st[stage][4]; much = st[stage][5]; why.push(st[stage][3]); src.add(1); }
@@ -215,6 +216,8 @@ function decide(p) {
     if (p.stage === 'pre' && p.weather === 'dry') { v = 'wait'; what = r.preDry; notes.push(r.preDryNext); src.add(1); }
   }
   if (v === 'feed' && p.age === 'bear') notes.push(r.lowEnd);
+  // The fruit and flower doses fall on named weeks, not every week of the stage.
+  if (v === 'feed' && p.age === 'bear' && ['flower', 'early', 'mid', 'two'].includes(p.stage)) notes.push(r.between);
   if (v === 'feed') {
     if (p.weather === 'heavy') { v = 'wait'; why.unshift(r.heavy); src.add(4); }
     else if (p.weather === 'soaked') { v = 'wait'; why.unshift(r.soaked); src.add(10); }
@@ -222,6 +225,7 @@ function decide(p) {
   } else if (v === 'stop') {
     if (p.weather === 'heavy') notes.push(r.stopRain);
     if (p.weather === 'soaked') notes.push(r.stopSoaked);
+    if (p.weather === 'dry') notes.push(r.stopDry);
   }
   if (r.groundNotes[p.ground]) notes.push(r.groundNotes[p.ground]);
   if (p.ground === 'slope') { src.add(0); src.add(7); }
@@ -229,7 +233,8 @@ function decide(p) {
   if (p.ground === 'sand') src.add(9);
   if (p.ground === 'clay') src.add(10);
   const where = p.ground === 'slope' ? r.whereSlope : r.where; src.add(p.ground === 'slope' ? 0 : 2);
-  return { v, what, much, where, why, notes, src: [...src].sort((x, y) => x - y) };
+  // filter(Boolean): a line missing from an older language file is left out, not shown as 'undefined'.
+  return { v, what, much, where, why: why.filter(Boolean), notes: notes.filter(Boolean), src: [...src].sort((x, y) => x - y) };
 }
 function treeInputs() {
   const r = T().tree, p = treePick;
@@ -241,7 +246,7 @@ function treeAnswer() {
   if (!d) return `<p class="tree-need">${r.need}</p>`;
   const li = a => a.map(x => `<li>${x}</li>`).join('');
   return `<div class="tree-verdict v-${d.v}">${verdictArt(d.v)}<h3>${r.verdicts[d.v]}</h3></div>
-<dl class="tree-dl"><dt>${d.v === 'wait' && treePick.stage !== 'pre' ? r.thenL : r.whatL}</dt><dd>${d.what}</dd>${d.v === 'wait' && treePick.stage === 'pre' && treePick.weather === 'dry' ? '' : `<dt>${r.muchL}</dt><dd>${d.much}</dd><dt>${r.whereL}</dt><dd>${d.where}</dd>`}<dt>${r.whyL}</dt><dd><ul>${li(d.why)}</ul></dd>${d.notes.length ? `<dt>${r.notesL}</dt><dd><ul>${li(d.notes)}</ul></dd>` : ''}</dl>
+<dl class="tree-dl"><dt>${d.v === 'wait' && !(treePick.stage === 'pre' && treePick.weather === 'dry') ? r.thenL : r.whatL}</dt><dd>${d.what}</dd>${d.v === 'wait' && treePick.stage === 'pre' && treePick.weather === 'dry' ? '' : `<dt>${r.muchL}</dt><dd>${d.much}</dd><dt>${r.whereL}</dt><dd>${d.where}</dd>`}<dt>${r.whyL}</dt><dd><ul>${li(d.why)}</ul></dd>${d.notes.length ? `<dt>${r.notesL}</dt><dd><ul>${li(d.notes)}</ul></dd>` : ''}</dl>
 <p class="tree-src"><strong>${r.srcL}:</strong> ${d.src.map(i => r.srcNames[i]).join('; ')}.</p>`;
 }
 function fixCard(i) {
@@ -340,6 +345,15 @@ function renderTab(tab) {
   }
   tabsEdge();
 }
+// Tapping the tab that is already open only scrolls: redrawing it would drop the reader's choices.
+function openTab(tab) {
+  if (tab === currentTab) return;
+  tabState[currentTab] = snapState();
+  renderTab(tab);
+  restoreState(tabState[tab]);
+}
+// The big button at the top says "Explore the nitrogen cycle", so it opens that tab.
+$('.hero a.primary').addEventListener('click', () => openTab('cycle'));
 // The tab row fades at the right edge while more tabs are hidden there.
 function tabsEdge() { const nav = $('#explore'); if (nav) nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4); }
 if ($('#explore')) $('#explore').addEventListener('scroll', tabsEdge, { passive: true });
@@ -370,7 +384,7 @@ function showDialog(html) { $('#dialog-content').innerHTML = html; openDlg($('#i
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = T();
-  if (b.dataset.tab) { if (b.dataset.tab !== currentTab) tabState[currentTab] = snapState(); renderTab(b.dataset.tab); restoreState(tabState[b.dataset.tab]); toPanelTop(); }
+  if (b.dataset.tab) { openTab(b.dataset.tab); toPanelTop(); }
   if (b.dataset.form) {
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-process]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', false); });
@@ -625,7 +639,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v45';
+const BUILD = 'nitroforms-v46';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

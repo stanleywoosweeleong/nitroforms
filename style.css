@@ -3577,6 +3577,29 @@ footer .foot-brand p {
 .young-table td {
   white-space: nowrap;
 }
+/* Phones: words may wrap so the last column (times a year) stays on the screen; the grade stays whole. */
+@media (max-width: 480px) {
+  .young-table td:nth-child(3) {
+    white-space: normal;
+  }
+  .young-table th,
+  .young-table td {
+    padding: 8px 4px;
+  }
+  /* Aa enlarges the whole page, so these stay at 17 px or more on the screen. */
+  html[data-textsize="1"] .young-table,
+  html[data-textsize="1"] .node small {
+    font-size: 15px;
+  }
+  html[data-textsize="2"] .young-table,
+  html[data-textsize="2"] .node small {
+    font-size: 13.5px;
+  }
+}
+.pick {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 .young-table td:first-child,
 .young-table th:first-child {
   width: 1%;
