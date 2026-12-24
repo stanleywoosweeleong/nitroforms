@@ -490,8 +490,10 @@ updateInstallButton();
 
 function connectivity() {
   const u = T().ui, el = $('#connection');
-  if (!navigator.onLine) el.textContent = u.offline;
-  else el.textContent = el.dataset.state === 'ready' ? u.offlineReady : el.dataset.state === 'no' ? u.offlineNo : u.online;
+  const text = !navigator.onLine ? u.offline : el.dataset.state === 'ready' ? u.offlineReady : el.dataset.state === 'no' ? u.offlineNo : u.online;
+  // The ● in the words is drawn as a round mark of fixed size, so it sits on the same line as the text in every font.
+  el.textContent = text.replace(/^●\s*/, '');
+  if (/^●/.test(text)) { const d = document.createElement('span'); d.className = 'dot'; d.setAttribute('aria-hidden', 'true'); el.prepend(d); }
 }
 window.addEventListener('online', connectivity); window.addEventListener('offline', connectivity);
 applyStatic();
@@ -499,7 +501,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v39';
+const BUILD = 'nitroforms-v40';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
