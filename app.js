@@ -118,7 +118,7 @@ let lastNarrow = NARROW();
 // and the page stays where it was (the language button sits at the top, so no jump is needed there).
 const KEEP_KEYS = ['chain', 'clash', 'quality', 'fruit', 'fix', 'ground'];
 const tabState = {};
-function foldKey(d, i) { const c = d.closest('.fert-card'); return c ? 'fert:' + (c.querySelector('.formula')?.textContent || i) : 'd' + i; }
+function foldKey(d, i) { const c = d.closest('.fert-card'); return c ? 'fert:' + c.dataset.fert : 'd' + i; }
 function snapState() {
   const q = s => document.querySelector(s), st = { sel: {} };
   st.form = q('[data-form].selected')?.dataset.form; st.proc = q('[data-process].active')?.dataset.process;
@@ -159,7 +159,7 @@ let lastFilter = 'All', lastStage = 0;
 function renderForms(filter = lastFilter) {
   lastFilter = filter;
   const t = T(), f = t.formsTab;
-  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
+  $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card" data-fert="${t.fertilizers.indexOf(x)}"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
 
@@ -182,7 +182,10 @@ const TREE_SOURCE_URLS = [
   'https://ap.fftc.org.tw/node/3178',
   'https://agris.fao.org/search/en/records/65df0d9a63b8185d9caa7c42',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC11785592',
-  'https://hortsense.cahnrs.wsu.edu/fact-sheet/common-cultural-fertilizer-burn/'
+  'https://hortsense.cahnrs.wsu.edu/fact-sheet/common-cultural-fertilizer-burn/',
+  'https://www.nue.okstate.edu/Ammonia_Loss/Management.pdf',
+  'https://teagasc.ie/news--events/daily/lime-the-forgotten-fertiliser/',
+  'https://ask.ifas.ufl.edu/MG216'
 ];
 const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4'];
 // Which rows still need an answer, in order.
@@ -206,15 +209,17 @@ function decide(p) {
     const stage = { harvest: 0, flush: 1, pre: 2, flower: 3 }[p.stage];
     if (stage !== undefined) { what = st[stage][4]; much = st[stage][5]; why.push(st[stage][3]); src.add(1); }
     if (p.stage === 'early') { what = st[4][4]; much = r.early; why.push(st[4][3]); src.add(1); }
+    if (p.stage === 'mid') { what = r.midWhat; much = r.mid; why.push(r.midWhy); src.add(1); src.add(3); }
     if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = r.late; why.push(r.lateWhy); src.add(1); src.add(3); }
     if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = r.late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule); src.add(2); src.add(1); }
     if (p.stage === 'two' && p.keep === 'younger') { what = r.youngerWhat; much = r.youngerMuch; why.push(r.youngerWhy); notes.push(r.youngerCost, r.keepRule); src.add(1); src.add(2); }
     if (p.stage === 'pre' && p.weather === 'dry') { v = 'wait'; what = r.preDry; notes.push(r.preDryNext); src.add(1); }
   }
+  if (v === 'feed' && p.age === 'bear') notes.push(r.lowEnd);
   if (v === 'feed') {
     if (p.weather === 'heavy') { v = 'wait'; why.unshift(r.heavy); src.add(4); }
     else if (p.weather === 'soaked') { v = 'wait'; why.unshift(r.soaked); src.add(10); }
-    else if (p.weather === 'dry') { v = 'water'; why.unshift(r.dry); src.add(6); src.add(5); }
+    else if (p.weather === 'dry') { v = 'water'; why.unshift(r.dry); src.add(6); src.add(13); }
   } else if (v === 'stop') {
     if (p.weather === 'heavy') notes.push(r.stopRain);
     if (p.weather === 'soaked') notes.push(r.stopSoaked);
@@ -311,7 +316,7 @@ function updateLab() {
   $('#temp-out').value = t; $('#ph-out').value = p.toFixed(1);
   const speed = m === 'dry' ? 'Slow' : m === 'saturated' ? 'Oxygen-limited' : t >= 25 ? 'Active' : 'Moderate';
   const risk = [], notes = [];
-  if (source === 'urea') { notes.push(L.ureaHydro); risk.push(p >= 7.5 && t >= 20 ? L.ureaRiskHigh : L.ureaRisk); if (m === 'dry') notes.push(L.ureaDry); }
+  if (source === 'urea') { notes.push(L.ureaHydro); risk.push(p >= 7 ? L.ureaRiskHigh : L.ureaRisk); if (m === 'dry') notes.push(L.ureaDry); }
   if (source === 'ammonium') notes.push(m === 'saturated' ? L.ammSat : L.amm);
   if (source === 'nitrate') notes.push(L.nitrate);
   if (source === 'organic') notes.push(L.organic);
@@ -321,7 +326,7 @@ function updateLab() {
   if (p < 5.5) risk.push(L.acid);
   if (!risk.length) risk.push(L.none);
   const doNow = m === 'saturated' ? L.doSat : m === 'draining' ? L.doDrain : m === 'dry' ? L.doDry : p < 5.5 ? L.doAcid
-    : source === 'urea' ? (p >= 7.5 ? L.doUreaHigh : L.doUrea) : source === 'ammonium' ? L.doAmm : source === 'nitrate' ? L.doNitrate : L.doOrganic;
+    : source === 'urea' ? (p >= 7 ? L.doUreaHigh : L.doUrea) : source === 'ammonium' ? (p >= 7 ? L.doAmmHigh : L.doAmm) : source === 'nitrate' ? L.doNitrate : L.doOrganic;
   const sc = $('#lab-scene'); if (sc) sc.innerHTML = labScene(source, m, t, p);
   $('#lab-result').innerHTML = `<span class="tag">${L.scenario}</span><h3>${L.activity} ${L.speeds[speed]}</h3><div class="meter" aria-hidden="true"><div style="width:${speed === 'Active' ? 85 : speed === 'Moderate' ? 55 : 25}%"></div></div>${notes.map(n => `<p>${n}</p>`).join('')}<div class="risk"><h4>${L.watchH}</h4>${risk.map(n => `<p>${n}</p>`).join('')}</div><div class="do-now"><h4>${L.doH}</h4><p>${doNow}</p></div><p class="map-note">${L.note}</p>`;
 }
@@ -484,9 +489,11 @@ const CLASH_SOURCE_URLS = [
   'https://api.hub.ifdc.org/server/api/core/bitstreams/904964fd-1b24-4238-81e5-624935734f75/content',
   'https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Guidance_for_compatibility2.pdf',
   'https://www.rs.uky.edu/regulatory/fertilizer/handbook/EPA%20Chemical%20Advisory%20for%20AN%206-5-15.pdf',
-  'https://cfaes.osu.edu/fact-sheet/physical-properties-granular-fertilizers-and-impact-spreading',
+  'https://ohioline.osu.edu/factsheet/fabe-5501',
   'https://blog-crop-news.extension.umn.edu/2020/10/should-corn-growers-consider-polymer.html',
-  'https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/1/7446/files/2022/08/Copper-Fungicides-Minimizing-Injury_McGrath-2022.pdf'
+  'https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/1/7446/files/2022/08/Copper-Fungicides-Minimizing-Injury_McGrath-2022.pdf',
+  'https://www.fertilizerseurope.com/wp-content/uploads/2007/08/Final-version-Storage-handling-and-transport-of-solid-fertilizers-18112015.pdf',
+  'https://haifa-group.com/sites/default/files/partners_zone/Potassium-Nitrate-Technical-Grade-MSDS.pdf'
 ];
 const FRUIT_SOURCE_URLS = [
   'https://agris.fao.org/search/en/records/647237ef53aa8c8963029cd3',
@@ -525,15 +532,17 @@ const FRUIT_SOURCE_URLS = [
   'https://extension.umd.edu/resource/balancing-act-bitter-pit-management-apples',
   'https://binhdien.vn/dong-hanh-cung-nha-nong/chuong-trinh-canh-tac-thong-minh/hien-tuong-suongquot-com-trai-sau-rieng-nguyen-nhan-va-bien-phap-khac-phuc.html',
   'https://archive.lib.cmu.ac.th/full/T/2555/acc40955nh_ch2.pdf',
-  'https://pmc.ncbi.nlm.nih.gov/articles/PMC13424451/'
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC13424451/',
+  'https://iasvn.org/storage/uploads/files/anh-huong-cua-ty-le-phan-npk-bon-vao-thoi-ky-phat-trien-trai-den-hien-tuong-roi-loan-sinh-ly-tr-92-file.pdf',
+  'https://khuyennong.lamdong.gov.vn/UpLoaded/files/2025/STHDKT%20canh%20tac%20sau%20rieng.pdf',
+  'https://doa.go.th/oard8/wp-content/uploads/2020/09/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%87n.pdf'
 ];
 const LABEL_SOURCE_URLS = [
   'https://doi.org/10.3934/agrfood.2017.3.221',
   'https://sites.udel.edu/weeklycropupdate/?p=20474',
   'https://www.umass.edu/agriculture-food-environment/fruit/fact-sheets/f-119r-foliar-calcium-sprays-for-apples',
   'https://doi.org/10.17660/ActaHortic.2021.1327.25',
-  'https://bnrc.springeropen.com/articles/10.1186/s42269-020-00452-3',
-  'https://link.springer.com/article/10.1007/s42729-025-02843-9'
+  'https://bnrc.springeropen.com/articles/10.1186/s42269-020-00452-3'
 ];
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
@@ -618,7 +627,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v42';
+const BUILD = 'nitroforms-v43';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

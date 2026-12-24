@@ -143,7 +143,7 @@ function labScene(source, m, t, p) {
   const nM = { active: 5, mod: 3, slow: 1, ox: 2 }[speed];
   s += microbes([[226, G + 30, 15], [262, G + 44, -20], [296, G + 30, 30], [244, G + 66, -10], [306, G + 70, 20]].slice(0, nM), speed === 'ox' ? '#55705a' : C.microbe);
   // Where the nitrogen goes.
-  if (source === 'urea' && !sat) s += p >= 7.5 ? wisps([212, 228, 244], G - 34, 8) + ion(290, 20, 'NH₃ ↑', C.gas) : wisps([228], G - 34, 22).replace('stroke-width="2.6"', 'stroke-width="2" opacity=".55"');
+  if (source === 'urea' && !sat) s += p >= 7 ? wisps([212, 228, 244], G - 34, 8) + ion(290, 20, 'NH₃ ↑', C.gas) : wisps([228], G - 34, 22).replace('stroke-width="2.6"', 'stroke-width="2" opacity=".55"');
   if (dry && source === 'urea') s += '';
   if (drain) s += ion(290, G + 30, 'NO₃⁻', C.no3) + arr(`M290 ${G + 44} V${H - 10}`, C.no3, o, 3, '6 4');
   if (sat) s += `<g fill="${C.paper}" stroke="${C.wave}" stroke-width="1.8">${[[280, G + 40, 6], [288, G + 20, 5], [282, G + 2, 5], [292, G - 12, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>${ion(282, 22, 'N₂O, N₂ ↑', C.n2o)}`;
