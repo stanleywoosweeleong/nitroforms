@@ -3453,3 +3453,132 @@ footer .foot-brand p {
     overflow-wrap: anywhere;
   }
 }
+
+/* My tree today: rows of buttons at the top, one answer card under them (beside them on wide screens). */
+.tree-layout {
+  display: grid;
+  gap: 18px;
+}
+.tree-row {
+  margin-bottom: 14px;
+}
+.tree-hint {
+  margin: 2px 0 8px;
+  color: #2c3a30;
+}
+.tree-need {
+  margin: 0;
+  font-weight: 600;
+}
+.tree-verdict {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.tree-verdict .verdict-art {
+  flex: none;
+  width: 120px;
+  height: auto;
+}
+.tree-verdict h3 {
+  margin: 0;
+  font-size: 24px;
+}
+.tree-verdict.v-feed { background: #e3efd6; }
+.tree-verdict.v-wait,
+.tree-verdict.v-water { background: #f4ead0; }
+.tree-verdict.v-stop { background: #f6dfd6; }
+.tree-dl {
+  margin: 0;
+}
+.tree-dl dt {
+  font-weight: 700;
+  margin-top: 12px;
+  color: var(--ink);
+}
+.tree-dl dd {
+  margin: 4px 0 0;
+}
+.tree-dl ul,
+.fix-steps {
+  margin: 0;
+  padding-left: 22px;
+}
+.tree-dl li,
+.fix-steps li {
+  margin-bottom: 6px;
+}
+.tree-src {
+  margin-top: 14px;
+  color: #2c3a30;
+}
+.young-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+}
+.young-table th,
+.young-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: left;
+}
+.young-art,
+.season-art {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+}
+.growth-folds {
+  margin-top: 18px;
+}
+.fix,
+.ground {
+  margin-top: 28px;
+}
+@media (min-width: 900px) {
+  .tree-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .tree-card {
+    position: sticky;
+    top: 96px;
+  }
+}
+#tree-answer {
+  scroll-margin-top: 96px;
+}
+/* Phones: five tabs in one row that scrolls sideways; each label shows whole, and a fade on the right
+   edge shows there is more until the row is scrolled to its end. */
+@media (max-width: 768px) {
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs button {
+    flex: 1 0 auto;
+    min-width: 66px;
+    padding: 6px 10px 4px;
+  }
+  .tabs .tab-short {
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .tabs:not(.at-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent) !important;
+    mask-image: linear-gradient(to right, #000 86%, transparent) !important;
+  }
+}
+.young-table td {
+  white-space: nowrap;
+}
+.young-table td:first-child,
+.young-table th:first-child {
+  width: 1%;
+}

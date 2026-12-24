@@ -11,7 +11,7 @@ let LANG = store.get(LANG_KEY);
 const FIRST_LAUNCH = !LANGS[LANG];
 if (FIRST_LAUNCH) LANG = 'zh';
 const T = () => I18N[LANG];
-let currentTab = 'cycle';
+let currentTab = 'tree';
 
 function applyStatic() {
   const t = T(), u = t.ui;
@@ -116,7 +116,7 @@ let lastNarrow = NARROW();
 // Redrawing a tab (language change, width change, a filter or stage tap, coming back to a tab) must not
 // lose what the reader chose: selected buttons, the open soil number, open fold cards, a paused animation,
 // and the page stays where it was (the language button sits at the top, so no jump is needed there).
-const KEEP_KEYS = ['chain', 'clash', 'quality', 'fruit'];
+const KEEP_KEYS = ['chain', 'clash', 'quality', 'fruit', 'fix', 'ground'];
 const tabState = {};
 function foldKey(d, i) { const c = d.closest('.fert-card'); return c ? 'fert:' + (c.querySelector('.formula')?.textContent || i) : 'd' + i; }
 function snapState() {
@@ -162,6 +162,110 @@ function renderForms(filter = lastFilter) {
   $('#panel').innerHTML = heading(f.h, f.sub, f.tag) + `<figure class="place-fig"><figcaption class="place-h">${f.placeH}</figcaption><div class="place-grid">${['ring', 'heap', 'dry', 'flood'].map((k, i) => `<div class="place-item">${placeArt(k)}<p>${f.place[i]}</p></div>`).join('')}</div></figure>${foldCard(T().mulch.h, mulchArt(T().mulch.alt), T().mulch.text, T().mulch.todo, T().mulch.note)}<div class="chips" aria-label="${f.filter}">${TYPE_KEYS.map(k => `<button data-filter="${k}" aria-pressed="${k === filter}" class="${k === filter ? 'active' : ''}">${t.types[k]}</button>`).join('')}</div><div class="cards">${t.fertilizers.filter(x => filter === 'All' || x[2] === filter).map(x => `<article class="card fert-card"><div class="card-top">${fertIcon(x[8])}<div><span class="formula">${x[1]}</span><span class="tag">${t.types[x[2]]}</span></div></div><h3>${x[0]}</h3><span class="label">${x[3]}</span><div class="speed-row">${speedMeter(x[7])}<span>${f.speedL}: <b>${f.speeds[x[7]]}</b></span></div><div class="benefit"><h4>${f.choose}</h4><p>${x[5]}</p></div><details class="more"${WIDE() ? ' open' : ''}><summary>${f.more}</summary><p>${x[4]}</p><div class="risk"><h4>${t.ui.watch}</h4><p>${x[6]}</p></div></details></article>`).join('')}</div><p class="map-note">${f.note}</p>${clashSection()}`;
 }
 const PLANNER_URL = 'https://stanleywoosweeleong.github.io/fertilizer-planner/';
+
+// ---- My tree today: tap the tree's age, stage, ground and weather; get one answer ----
+// Rules (each sourced line sits in lang-*.js tree): young-tree doses = Malaysian DOA durian package 2012,
+// table 9, split into equal doses; bearing-tree doses = the calendar stages (Thai DOA OARD8 programme);
+// no nitrogen from week 10 (corrected durian card); weather and ground only change when and how.
+// Nothing is chosen at first, so no answer shows until every row is answered.
+const treePick = {};
+const TREE_SOURCE_URLS = [
+  'https://www.doa.gov.my/doa/resources/aktiviti_sumber/sumber_awam/penerbitan/pakej_teknologi/buah/pt_durian_2012.pdf',
+  'https://doa.go.th/oard8/wp-content/uploads/2020/09/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%87n.pdf',
+  'https://khuyennong.lamdong.gov.vn/UpLoaded/files/2025/STHDKT%20canh%20tac%20sau%20rieng.pdf',
+  'https://coa.ctu.edu.vn/images/upload/Cacbomon/BVTV/hoithao/Ton-vn-ti-liu-Hi-tho-SU-RING-30-4-2024.pdf',
+  'https://aarsb.com.my/fertilizer-management-nutrient-losses',
+  'https://tot.mpob.gov.my/files/2020/02/TT-348.pdf',
+  'https://libmast.utm.my/Record/upm.eprints-2907/Description',
+  'https://doaj.org/article/f4e1eb80c3924802a92fbb9c216843a8',
+  'https://rspo.org/wp-content/uploads/3-fertiliser-and-nutrient-management-for-peat.pdf',
+  'https://ap.fftc.org.tw/node/3178',
+  'https://agris.fao.org/search/en/records/65df0d9a63b8185d9caa7c42',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC11785592',
+  'https://hortsense.cahnrs.wsu.edu/fact-sheet/common-cultural-fertilizer-burn/'
+];
+const YOUNG_AGES = ['y1', 'y2', 'y3', 'y4'];
+// Which rows still need an answer, in order.
+function treeMissing(p) {
+  const need = ['age'];
+  if (p.age === 'bear') { need.push('stage'); if (p.stage === 'two') need.push('keep'); }
+  need.push('ground', 'weather');
+  return need.filter(k => !p[k]);
+}
+// The rule table. Returns null until every needed row is answered.
+function decide(p) {
+  if (treeMissing(p).length) return null;
+  const r = T().tree, st = T().stages, why = [], notes = [], src = new Set();
+  let v = 'feed', what, much;
+  if (p.age !== 'bear') {
+    const i = YOUNG_AGES.indexOf(p.age);
+    what = `${r.youngWhat} ${r.young[i][0]}.`; much = r.young[i][1]; why.push(r.youngWhy); src.add(0);
+    if (i === 0) { notes.push(r.youngFirst); src.add(2); }
+    if (i === 3) notes.push(r.youngNext);
+  } else {
+    const stage = { harvest: 0, flush: 1, pre: 2, flower: 3 }[p.stage];
+    if (stage !== undefined) { what = st[stage][4]; much = st[stage][5]; why.push(st[stage][3]); src.add(1); }
+    if (p.stage === 'early') { what = st[4][4]; much = r.early; why.push(st[4][3]); src.add(1); }
+    if (p.stage === 'late') { v = 'stop'; what = r.lateWhat; much = r.late; why.push(r.lateWhy); src.add(1); src.add(3); }
+    if (p.stage === 'two' && p.keep === 'older') { v = 'stop'; what = r.olderWhat; much = r.late; why.push(r.olderWhy, r.lateWhy); notes.push(r.keepRule); src.add(2); src.add(1); }
+    if (p.stage === 'two' && p.keep === 'younger') { what = r.youngerWhat; much = r.youngerMuch; why.push(r.youngerWhy); notes.push(r.youngerCost, r.keepRule); src.add(1); src.add(2); }
+    if (p.stage === 'pre' && p.weather === 'dry') { v = 'wait'; what = r.preDry; notes.push(r.preDryNext); src.add(1); }
+  }
+  if (v === 'feed') {
+    if (p.weather === 'heavy') { v = 'wait'; why.unshift(r.heavy); src.add(4); }
+    else if (p.weather === 'soaked') { v = 'wait'; why.unshift(r.soaked); src.add(10); }
+    else if (p.weather === 'dry') { v = 'water'; why.unshift(r.dry); src.add(6); src.add(5); }
+  } else if (v === 'stop') {
+    if (p.weather === 'heavy') notes.push(r.stopRain);
+    if (p.weather === 'soaked') notes.push(r.stopSoaked);
+  }
+  if (r.groundNotes[p.ground]) notes.push(r.groundNotes[p.ground]);
+  if (p.ground === 'slope') { src.add(0); src.add(7); }
+  if (p.ground === 'peat') src.add(8);
+  if (p.ground === 'sand') src.add(9);
+  if (p.ground === 'clay') src.add(10);
+  const where = p.ground === 'slope' ? r.whereSlope : r.where; src.add(p.ground === 'slope' ? 0 : 2);
+  return { v, what, much, where, why, notes, src: [...src].sort((x, y) => x - y) };
+}
+function treeInputs() {
+  const r = T().tree, p = treePick;
+  const row = (key, q, opts, hint = '') => `<div class="pick-group tree-row" role="group" aria-label="${q}"><span class="pick-label">${q}</span>${hint ? `<p class="tree-hint">${hint}</p>` : ''}<div class="pick-row">${Object.entries(opts).map(([k, lab]) => `<button type="button" class="pick" data-tp="${key}" data-val="${k}" aria-pressed="${p[key] === k}">${lab}</button>`).join('')}</div></div>`;
+  return row('age', r.qAge, r.ages) + (p.age === 'bear' ? row('stage', r.qStage, r.stages) : '') + (p.age === 'bear' && p.stage === 'two' ? row('keep', r.qKeep, r.keeps, r.keepHint) : '') + row('ground', r.qGround, r.grounds) + row('weather', r.qWeather, r.weathers);
+}
+function treeAnswer() {
+  const r = T().tree, d = decide(treePick);
+  if (!d) return `<p class="tree-need">${r.need}</p>`;
+  const li = a => a.map(x => `<li>${x}</li>`).join('');
+  return `<div class="tree-verdict v-${d.v}">${verdictArt(d.v)}<h3>${r.verdicts[d.v]}</h3></div>
+<dl class="tree-dl"><dt>${d.v === 'wait' && treePick.stage !== 'pre' ? r.thenL : r.whatL}</dt><dd>${d.what}</dd>${d.v === 'wait' && treePick.stage === 'pre' && treePick.weather === 'dry' ? '' : `<dt>${r.muchL}</dt><dd>${d.much}</dd><dt>${r.whereL}</dt><dd>${d.where}</dd>`}<dt>${r.whyL}</dt><dd><ul>${li(d.why)}</ul></dd>${d.notes.length ? `<dt>${r.notesL}</dt><dd><ul>${li(d.notes)}</ul></dd>` : ''}</dl>
+<p class="tree-src"><strong>${r.srcL}:</strong> ${d.src.map(i => r.srcNames[i]).join('; ')}.</p>`;
+}
+function fixCard(i) {
+  const r = T().tree, f = r.fixes[i];
+  return `<h3>${f[0]}</h3>${fixArt(i)}<ol class="fix-steps">${f[1].map(x => `<li>${x}</li>`).join('')}</ol><div class="benefit"><h4>${r.whyL}</h4><p>${f[2]}</p></div><p class="tree-src"><strong>${r.srcL}:</strong> ${f[3].map(k => r.srcNames[k]).join('; ')}.</p>`;
+}
+function treeTab() {
+  const r = T().tree;
+  $('#panel').innerHTML = heading(r.h, r.sub, r.tag) + `<div class="tree-layout"><div class="tree-inputs" id="tree-inputs">${treeInputs()}</div><article class="detail tree-card" id="tree-answer" aria-live="polite">${treeAnswer()}</article></div>
+<p class="map-note">${r.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${r.plannerLink} →</a></p>
+<section class="fix" aria-labelledby="fix-h"><h2 id="fix-h" class="cond-h">${r.fixH}</h2><h4 class="chain-tap">${r.fixSub}</h4><div class="processes clash-chips">${r.fixes.map((f, i) => `<button type="button" data-fix="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${f[0]}</button>`).join('')}</div><article class="detail fix-card" id="fix-card" aria-live="polite">${fixCard(0)}</article></section>`;
+}
+// Young trees and two crops: two fold cards on the calendar tab.
+function youngFold() {
+  const y = T().young;
+  const table = `<table class="young-table"><thead><tr>${y.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${y.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return foldCard(y.h, youngArt(y.alt) + table, y.text, y.todo, y.note, 'young-fold');
+}
+function seasonsFold() { const s = T().seasons; return foldCard(s.h, seasonArt(s.alt), s.text, s.todo, s.note); }
+// Malaysian ground and rain: buttons and one card, on the soil lab tab.
+function groundCard(i) {
+  const g = T().ground, it = g.items[i];
+  return `<h3>${it[0]}</h3>${groundArt(i)}<p><strong>${g.whatL}:</strong> ${it[1]}</p><div class="risk"><h4>${g.factL}</h4><p>${it[2]}</p></div><div class="benefit"><h4>${g.doL}</h4><p>${it[3]}</p></div><p class="tree-src"><strong>${g.srcL}:</strong> ${it[4]}</p>`;
+}
+function groundSection() {
+  const g = T().ground;
+  return `<section class="ground" aria-labelledby="ground-h"><h2 id="ground-h" class="cond-h">${g.h}</h2><p class="map-note">${g.sub}</p><h4 class="chain-tap">${g.tap}</h4><div class="processes clash-chips">${g.items.map((x, i) => `<button type="button" data-ground="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${x[0]}</button>`).join('')}</div><article class="detail ground-card" id="ground-card" aria-live="polite">${groundCard(0)}</article></section>`;
+}
 function growth(n = lastStage) {
   lastStage = n;
   const t = T(), g = t.growthTab, s = t.stages[n];
@@ -171,6 +275,7 @@ function growth(n = lastStage) {
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p>${bagArt(n)}<div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
 <article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
 <div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
+<div class="growth-folds">${youngFold()}${seasonsFold()}</div>
 <h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>${fruitSection()}`;
 }
 // Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
@@ -198,6 +303,7 @@ function lab() {
     const result = `<article class="lab-result" id="lab-result" aria-live="polite"></article>`;
     return NARROW() ? `<div class="lab"><div class="lab-top">${fig}${controls}</div>${result}</div>` : `<div class="lab">${controls}<div class="lab-right">${fig}${result}</div></div>`;
   })();
+  $('#panel').insertAdjacentHTML('beforeend', groundSection());
   updateLab();
 }
 function updateLab() {
@@ -222,7 +328,7 @@ function updateLab() {
 function renderTab(tab) {
   currentTab = tab;
   document.querySelectorAll('[data-tab]').forEach(x => { const on = x.dataset.tab === tab; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
-  ({ cycle, forms: renderForms, growth, lab })[tab]();
+  ({ cycle, forms: renderForms, growth, lab, tree: treeTab })[tab]();
   const nav = $('#explore'), btn = nav && nav.querySelector('.active');
   if (btn && nav.scrollWidth > nav.clientWidth) {
     const l = btn.offsetLeft - nav.offsetLeft, r = l + btn.offsetWidth;
@@ -275,7 +381,7 @@ document.addEventListener('click', e => {
     const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
     showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3>${processArt(+b.dataset.process)}<div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
   }
-  for (const [key, card, el] of [['quality', qualityCard, '#quality-card'], ['fruit', fruitCard, '#fruit-card']]) {
+  for (const [key, card, el] of [['quality', qualityCard, '#quality-card'], ['fruit', fruitCard, '#fruit-card'], ['fix', fixCard, '#fix-card'], ['ground', groundCard, '#ground-card']]) {
     if (b.dataset[key] !== undefined) {
       document.querySelectorAll(`[data-${key}]`).forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
       showDetail(card(+b.dataset[key]), $(el));
@@ -297,6 +403,17 @@ document.addEventListener('click', e => {
     b.innerHTML = `<span aria-hidden="true">${paused ? '▶' : '❚❚'}</span> <span>${paused ? n.play : n.pause}</span>`;
   }
   if (b.dataset.filter) { keepState(() => renderForms(b.dataset.filter)); document.querySelector(`[data-filter="${b.dataset.filter}"]`).focus(); }
+  if (b.dataset.tp) {
+    const k = b.dataset.tp, was = !decide(treePick);
+    treePick[k] = b.dataset.val;
+    if (k === 'age' && treePick.age !== 'bear') { delete treePick.stage; delete treePick.keep; }
+    if (k === 'stage' && treePick.stage !== 'two') delete treePick.keep;
+    $('#tree-inputs').innerHTML = treeInputs();
+    const ans = $('#tree-answer'); ans.innerHTML = treeAnswer();
+    const btn = document.querySelector(`[data-tp="${k}"][data-val="${b.dataset.val}"]`); if (btn) btn.focus({ preventScroll: true });
+    // When the last row is answered, bring the answer into view and flash it once.
+    if (was && decide(treePick) && !RESTORING) showDetail(ans.innerHTML, ans);
+  }
   if (b.dataset.lab) {
     labPick[b.dataset.lab] = b.dataset.val;
     document.querySelectorAll(`[data-lab="${b.dataset.lab}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -421,7 +538,7 @@ const LABEL_SOURCE_URLS = [
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.clashH}</h3>${CLASH_SOURCE_URLS.map((u, i) => link(u, s.clashLinks[i])).join('')}<h3>${s.fruitH}</h3>${FRUIT_SOURCE_URLS.map((u, i) => link(u, s.fruitLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.clashH}</h3>${CLASH_SOURCE_URLS.map((u, i) => link(u, s.clashLinks[i])).join('')}<h3>${s.fruitH}</h3>${FRUIT_SOURCE_URLS.map((u, i) => link(u, s.fruitLinks[i])).join('')}<h3>${T().tree.srcH}</h3>${TREE_SOURCE_URLS.map((u, i) => link(u, T().tree.srcNames[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';
@@ -497,11 +614,11 @@ function connectivity() {
 }
 window.addEventListener('online', connectivity); window.addEventListener('offline', connectivity);
 applyStatic();
-renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) || 'cycle');
+renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab|tree)$/) || [])[1]) || 'tree');
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v41';
+const BUILD = 'nitroforms-v42';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

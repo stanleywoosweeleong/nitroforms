@@ -281,3 +281,74 @@ function fruitIcon(i) {
   ][i] || '';
   return `<svg class="fruit-ico" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`;
 }
+
+// ---- My tree today, young trees, two crops, ground and fixes ----
+// Pictures for the answer tool and its sections. Only shapes, grades and ✓/✗, no words.
+const durianFruit = (x, y, r = 12) => `<g><ellipse cx="${x}" cy="${y}" rx="${r * .85}" ry="${r}" fill="#9bb24a" stroke="#5f7a2c" stroke-width="2"/>${[-.45, 0, .45].map(dx => `<path d="M${(x + dx * r).toFixed(1)} ${(y - r * .55).toFixed(1)} v${(r * 1.1).toFixed(1)}" stroke="#5f7a2c" stroke-width="1.4" stroke-dasharray="2 3"/>`).join('')}<path d="M${x} ${y - r} v-6" stroke="#6b4a2a" stroke-width="2.2"/></g>`;
+const flowerDot = (x, y) => `<g><circle cx="${x}" cy="${y}" r="5" fill="#f5efd6" stroke="#b9a66a" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="1.8" fill="#c9a43a"/></g>`;
+// A durian tree: trunk and a round canopy. s scales it; cx, gy = base of trunk.
+function durianTree(cx, gy, s = 1, canopy = '#4f8a3c') {
+  const h = 70 * s, r = 42 * s;
+  return `<path d="M${cx - 5 * s} ${gy} L${cx - 4 * s} ${gy - h + r * .4} L${cx + 4 * s} ${gy - h + r * .4} L${cx + 5 * s} ${gy} Z" fill="${C.root}"/><ellipse cx="${cx}" cy="${gy - h}" rx="${r}" ry="${r * .78}" fill="${canopy}" stroke="#2f5f2a" stroke-width="2"/>`;
+}
+const granules = (pts) => pts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${C.prill}" stroke="${C.prillLine}" stroke-width="1.2"/>`).join('');
+const bagShape = (x, y, t, col = C.nh4) => `<g><path d="M${x - 24} ${y - 26} h48 l5 52 h-58 z" fill="#f3ecd8" stroke="#8a7a5a" stroke-width="2"/>${ion(x, y, t, col, 13)}</g>`;
+const cloud = (x, y, s = 1) => `<path d="M${x - 30 * s} ${y + 10 * s} a14 14 0 0 1 4 -27 a19 19 0 0 1 36 -6 a14 14 0 0 1 20 33 z" fill="#c9d3d8" stroke="#7f8a84" stroke-width="2"/>`;
+const sprayer = (x, y) => `<g><rect x="${x - 9}" y="${y - 4}" width="18" height="30" rx="4" fill="#6fa0c4" stroke="#3f6f94" stroke-width="2"/><path d="M${x - 4} ${y - 4} v-8 h14" stroke="#3f6f94" stroke-width="3" fill="none"/>${[[18, -16], [24, -10], [22, -22]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="2" fill="#6fa0c4"/>`).join('')}</g>`;
+
+// The verdict on the answer card: feed (bag to soil), wait (rain cloud and a pause), stop (no N, only K),
+// water (bag plus watering can).
+function verdictArt(v) {
+  const a = uid('va');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect y="70" width="200" height="26" fill="${C.soil}"/>`;
+  if (v === 'feed') s += bagShape(52, 40, 'N P K') + arr('M86 46 Q112 40 128 64', C.ink, a, 3) + durianTree(160, 72, .62) + granules([[124, 76], [134, 79], [146, 76], [176, 78], [188, 76]]);
+  else if (v === 'wait') s += cloud(70, 28) + raindrops([[52, 46], [66, 50], [80, 46], [94, 50]], 12) + `<g><circle cx="160" cy="40" r="22" fill="#fffef8" stroke="${C.ink}" stroke-width="3"/><rect x="151" y="29" width="6" height="22" fill="${C.ink}"/><rect x="163" y="29" width="6" height="22" fill="${C.ink}"/></g>`;
+  else if (v === 'stop') s += bagShape(52, 40, '46-0-0', C.nh4) + badge(80, 18, false) + bagShape(146, 40, '0-0-50', C.no3) + badge(174, 18, true);
+  else s += bagShape(52, 40, 'N P K') + `<g><path d="M122 34 h38 v30 h-38 z" fill="#6fa0c4" stroke="#3f6f94" stroke-width="2"/><path d="M160 40 l24 -12" stroke="#3f6f94" stroke-width="4" stroke-linecap="round"/><path d="M128 34 q14 -18 26 0" stroke="#3f6f94" stroke-width="3" fill="none"/></g>` + raindrops([[184, 34], [190, 42]], 10);
+  return svg('pair-art verdict-art', '0 0 200 96', s);
+}
+
+// Young trees: fertiliser in a ring under the canopy edge on flat ground (left); on a slope, four covered
+// holes at the canopy edge (right). Malaysian DOA durian package (2012), p. 25.
+function youngArt(label) {
+  const a = uid('ya');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect width="360" height="170" fill="${C.sky}"/>`;
+  s += `<rect y="128" width="170" height="42" fill="${C.soil}"/>` + durianTree(85, 130, .78);
+  const ring = []; for (let i = 0; i < 9; i++) ring.push([40 + i * 3.6, 134 + (i % 2) * 4], [118 + i * 3.6, 134 + ((i + 1) % 2) * 4]);
+  s += granules(ring) + arr('M52 150 H118', C.ink, a, 2.5) + arr('M118 150 H52', C.ink, a, 2.5) + `<path d="M85 120 v40" stroke="${C.bad}" stroke-width="2.5" stroke-dasharray="4 3"/>` + badge(85, 156, false);
+  s += `<path d="M190 170 L190 150 L360 92 L360 170 Z" fill="${C.soil}"/>` + durianTree(275, 121, .7);
+  [[244, 132], [258, 127], [294, 115], [308, 110]].forEach(([x, y]) => { s += `<path d="M${x - 6} ${y} q6 10 12 0" fill="#8c6a45" stroke="#6b4a2a" stroke-width="1.5"/>` + granules([[x - 2, y + 3], [x + 3, y + 3]]); });
+  s += raindrops([[212, 20], [226, 26], [240, 20]], 12) + arr('M206 150 L196 160', '#4f86a8', a, 3);
+  return svg('young-art', '0 0 360 170', s, label);
+}
+
+// Two crops on one tree: large fruit kept, new flowers removed.
+function seasonArt(label) {
+  let s = `<rect width="300" height="160" fill="${C.sky}"/><rect y="138" width="300" height="22" fill="${C.soil}"/>` + durianTree(150, 140, 1.1);
+  s += durianFruit(118, 98, 14) + durianFruit(178, 96, 14) + badge(150, 104, true);
+  s += [[112, 44], [124, 38], [178, 42], [190, 50]].map(([x, y]) => flowerDot(x, y)).join('') + badge(206, 34, false);
+  return svg('season-art', '0 0 300 160', s, label);
+}
+
+// One picture per kind of ground, in the order of ground.items: slope, peat, sand, clay, heavy rain.
+function groundArt(k) {
+  const a = uid('ga'), b = uid('gb');
+  let s = `<defs>${arrowDef(a, '#4f86a8')}${arrowDef(b, C.ink)}</defs><rect width="200" height="96" fill="${C.sky}"/>`;
+  if (k === 0) s += `<path d="M0 96 V70 L200 20 V96 Z" fill="${C.soil}"/>` + raindrops([[30, 8], [50, 14], [70, 8]], 12) + granules([[120, 44], [130, 42], [140, 39]]) + arr('M110 52 Q70 66 26 78', '#4f86a8', a, 3) + granules([[40, 74], [52, 71]]);
+  else if (k === 1) s += `<rect y="40" width="200" height="56" fill="#4e3a2a"/><rect y="52" width="200" height="44" fill="${C.water}" fill-opacity=".55"/><path d="M0 52 h200" stroke="${C.wave}" stroke-width="2.5" stroke-dasharray="8 5"/>` + `<path d="M100 40 v-22" stroke="${C.root}" stroke-width="5"/><ellipse cx="100" cy="16" rx="26" ry="14" fill="#b6c76a" stroke="#7a8a3a" stroke-width="2"/>`;
+  else if (k === 2) s += `<rect y="36" width="200" height="60" fill="${C.sand}"/>` + Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 37) % 200}" cy="${42 + (i * 13) % 50}" r="1.6" fill="${C.sandDot}"/>`).join('') + raindrops([[60, 6], [80, 12], [100, 6]], 12) + granules([[70, 40], [84, 40], [98, 40]]) + arr('M84 48 V88', '#4f86a8', a, 3) + ion(150, 78, 'NO₃⁻', C.no3, 13);
+  else if (k === 3) s += `<rect y="40" width="200" height="56" fill="#b9a58a"/><path d="M30 44 q40 -10 80 0 q30 8 60 0 v8 h-140 z" fill="${C.water}" stroke="${C.wave}" stroke-width="2"/>` + wisps([70, 110, 150], 36, 6) + ion(110, 76, 'NO₃⁻', C.no3, 13);
+  else s += cloud(60, 26) + raindrops([[40, 44], [54, 50], [68, 44], [82, 50]], 12) + `<rect y="70" width="200" height="26" fill="${C.soil}"/>` + granules([[120, 72], [132, 72], [144, 72]]) + arr('M150 80 H194', '#4f86a8', a, 3) + sun(170, 26, 10) + wisps([126, 138], 64, 44);
+  return svg('pair-art ground-art', '0 0 200 96', s);
+}
+
+// Fixes: flush while fruit grows (new leaves + spray), fertiliser against the trunk (rake it out),
+// heavy rain right after feeding (washed away).
+function fixArt(k) {
+  const a = uid('fa');
+  let s = `<defs>${arrowDef(a, C.ink)}</defs><rect width="200" height="96" fill="${C.sky}"/><rect y="78" width="200" height="18" fill="${C.soil}"/>`;
+  if (k === 0) s += `<path d="M60 78 V30" stroke="${C.root}" stroke-width="6"/>` + durianFruit(60, 58, 13) + [[44, 30, -30], [52, 22, -60], [70, 22, 60], [78, 30, 30]].map(([x, y, r]) => leaf(x, y, r, '#c98a5a', 1.1)).join('') + sprayer(140, 44) + arr('M128 34 L92 28', C.ink, a, 2.5);
+  else if (k === 1) s += `<path d="M70 78 V24" stroke="${C.root}" stroke-width="9"/>` + granules([[60, 76], [64, 72], [76, 74], [80, 76], [70, 70]]) + badge(92, 54, false) + arr('M96 82 H160', C.ink, a, 3) + granules([[150, 80], [164, 80], [178, 80]]) + badge(170, 54, true);
+  else s += cloud(70, 26) + raindrops([[50, 44], [64, 50], [78, 44], [92, 50]], 12) + bagShape(150, 34, 'N P K') + granules([[120, 80], [134, 80]]) + arr('M140 86 H196', '#4f86a8', a, 3);
+  return svg('pair-art fix-art', '0 0 200 96', s);
+}
