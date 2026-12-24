@@ -14,7 +14,7 @@ I18N.ms = {
     nav: 'Terokai topik', tab1s: 'Kitaran', tab2s: 'Baja', tab3s: 'Kalendar', tab4s: 'Tanah', tab1: 'Kitaran nitrogen', tab2: 'Bentuk baja', tab3: 'Kalendar N durian', tab4: 'Makmal tanah',
     noteTitle: 'Sumber betul. Kadar betul. Masa betul. Tempat betul.',
     noteText: 'Beri makan pucuk baru selepas tuaian, tahan baja nitrogen sebelum berbunga, dan utamakan kalium semasa buah membesar.',
-    noteTag: 'PRINSIP 4R', footer: 'Sedikit kimia. Lebih faham tentang pertumbuhan.', sourcesBtn: 'Sumber & nota ladang →', close: 'Tutup',
+    noteTag: 'PRINSIP 4R', footer: 'Sedikit kimia. Lebih faham tentang pertumbuhan.', sourcesBtn: 'Sumber & nota ladang →', close: 'Tutup', toTop: 'Kembali ke atas',
     size: 'Saiz teks', share: 'Kongsi', shareTitle: 'Kongsi aplikasi ini', shareHint: 'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.', moreApps: 'Aplikasi lain:', wa: 'Kongsi di WhatsApp', copy: 'Salin pautan',more: 'Lagi…', copied: 'Pautan disalin.', copyFail: 'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalinnya.', shareMsg: 'Nitroforms: lihat bagaimana baja nitrogen berubah dalam tanah dan apa yang akar lakukan. Percuma, boleh digunakan di luar talian:',
     ready: 'Sedia untuk diterokai', online: '● Dalam talian', offline: '● Mod luar talian', offlineReady: '● Sedia di luar talian', offlineNo: 'Dalam talian · tetapan luar talian tidak tersedia',
     upside: 'KEBAIKAN', watch: 'BERHATI-HATI', transformation: 'PERUBAHAN', inField: 'DI LADANG', inTheField: 'Di ladang:'

@@ -14,7 +14,7 @@ I18N.en = {
     nav: 'Explore topics', tab1s: 'Cycle', tab2s: 'Fertiliser', tab3s: 'Calendar', tab4s: 'Soil lab', tab1: 'Nitrogen cycle', tab2: 'Fertilizer forms', tab3: 'Durian N calendar', tab4: 'Soil lab',
     noteTitle: 'Right source. Right rate. Right time. Right place.',
     noteText: 'Feed the leaf flushes after harvest, hold straight nitrogen before flowering, and lean on potassium while fruit grows.',
-    noteTag: 'THE 4R PRINCIPLE', footer: 'A little chemistry. A better understanding of growth.', sourcesBtn: 'Sources & field notes →', close: 'Close dialog',
+    noteTag: 'THE 4R PRINCIPLE', footer: 'A little chemistry. A better understanding of growth.', sourcesBtn: 'Sources & field notes →', close: 'Close dialog', toTop: 'Back to top',
     size: 'Text size', share: 'Share', shareTitle: 'Share this app', shareHint: 'Scan this code with a phone camera to open the app.', moreApps: 'More apps:', wa: 'Share on WhatsApp', copy: 'Copy link',more: 'More…', copied: 'Link copied.', copyFail: 'Could not copy. Press and hold the link above to copy it.', shareMsg: 'Nitroforms: see how nitrogen fertiliser changes in the soil and what roots do about it. Free, works offline:',
     ready: 'Ready to explore', online: '● Online', offline: '● Offline mode', offlineReady: '● Offline ready', offlineNo: 'Online · offline setup unavailable',
     upside: 'THE UPSIDE', watch: 'WATCH FOR', transformation: 'TRANSFORMATION', inField: 'IN THE FIELD', inTheField: 'In the field:'

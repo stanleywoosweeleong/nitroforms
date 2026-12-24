@@ -180,8 +180,23 @@ function toPanelTop() {
   const nav = $('#explore'); if (!nav) return;
   if (nav.getBoundingClientRect().top <= 1) window.scrollTo({ top: $('#panel').getBoundingClientRect().top + window.scrollY - nav.offsetHeight, behavior: 'auto' });
 }
+// Back to top: a round ↑ button that shows once the reader is more than about a screen down the page.
+// Inside the Sources box, a second one shows once its own list has scrolled.
+const REDUCE = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function topBtn() { const b = $('#toTop'); if (b) b.hidden = window.scrollY < window.innerHeight * 1.2; }
+let topTick = false;
+window.addEventListener('scroll', () => { if (!topTick) { topTick = true; requestAnimationFrame(() => { topTick = false; topBtn(); }); } }, { passive: true });
+window.addEventListener('resize', topBtn);
+window.addEventListener('pageshow', topBtn);
+$('#toTop').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: REDUCE() ? 'auto' : 'smooth' });
+  $('#main').setAttribute('tabindex', '-1'); $('#main').focus({ preventScroll: true });   // keyboard users start again at the top too
+});
+const dlgBody = $('#dialog-content'), dlgTop = $('#info .dlg-top');
+dlgBody.addEventListener('scroll', () => { dlgTop.hidden = dlgBody.scrollTop < dlgBody.clientHeight * .8; }, { passive: true });
+dlgTop.addEventListener('click', () => { dlgBody.scrollTo({ top: 0, behavior: REDUCE() ? 'auto' : 'smooth' }); $('#info').focus({ preventScroll: true }); });
 // Open a dialog with focus on the box itself, so no focus ring sits on the close button.
-function openDlg(d) { d.showModal(); d.focus({ preventScroll: true }); const b = d.querySelector('#dialog-content, .share-body'); if (b) b.scrollTop = 0; }
+function openDlg(d) { d.showModal(); d.focus({ preventScroll: true }); const b = d.querySelector('#dialog-content, .share-body'); if (b) b.scrollTop = 0; if (dlgTop) dlgTop.hidden = true; }
 function showDialog(html) { $('#dialog-content').innerHTML = html; openDlg($('#info')); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
