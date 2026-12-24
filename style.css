@@ -3305,3 +3305,62 @@ body.picking .update-note {
     max-width: 240px;
   }
 }
+
+/* Nitrogen and fruit quality (calendar tab): picture, three rules, quality buttons and card, fruit buttons and card. */
+.fruitq {
+  margin-top: 40px;
+}
+.fq-art {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+}
+.fq-rules {
+  margin: 12px 0 4px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--ink);
+  background: #eef3e4;
+  border-radius: 0 8px 8px 0;
+}
+.fq-rules h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.fq-rules ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.fq-rules li,
+.fruit-points li {
+  margin: 6px 0;
+  font-weight: 500;
+}
+.fq-card .q-art {
+  max-width: 220px;
+  margin: 4px 0 8px;
+}
+.fq-card .clash-tag.ev-few {
+  background: #35607a;
+}
+.fq-card .clash-tag.ev-debated {
+  background: #6b5a1e;
+}
+.fruit-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fruit-head h3 {
+  margin: 0;
+}
+.fruit-ico {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+.fruit-points {
+  margin: 10px 0;
+  padding-left: 22px;
+}

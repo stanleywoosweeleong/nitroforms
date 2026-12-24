@@ -153,10 +153,23 @@ function growth(n = 0) {
 <article class="card stage-do"><span class="label">${g.doL}</span><p class="do-big">${s[4]}</p>${bagArt(n)}<div class="benefit"><h4>${g.example}</h4><p>${s[5]}</p></div></article>
 <article class="card"><span class="label">${g.little}</span><p>${s[6]}</p></article><article class="card"><span class="label">${g.much}</span><p>${s[7]}</p></article></div></div>
 <div class="annual"><h3>${g.annualH}</h3><p>${g.annualP}</p><p>${g.plannerP} <a href="${PLANNER_URL}" target="_blank" rel="noopener">${g.plannerLink} →</a></p></div>
-<h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
+<h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>${fruitSection()}`;
 }
 // Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
 const labPick = { source: 'urea', moisture: 'balanced', temp: 28, ph: 6.5 };
+function qualityCard(i) {
+  const f = T().fruitQ, [name, ev, what, todo] = f.quality[i];
+  return `<h3>${name}</h3>${qualityArt(i)}<span class="clash-tag ev-${ev}">${f.ev[ev]}</span><p>${what}</p><p class="soil-do"><strong>${T().soil.do}</strong> ${todo}</p>`;
+}
+function fruitCard(i) {
+  const f = T().fruitQ, [name, points, todo] = f.fruits[i];
+  return `<div class="fruit-head">${fruitIcon(i)}<h3>${name}</h3></div><ul class="fruit-points">${points.map(p => `<li>${p}</li>`).join('')}</ul><p class="soil-do"><strong>${T().soil.do}</strong> ${todo}</p>`;
+}
+function fruitSection() {
+  const f = T().fruitQ;
+  const chips = (key, list) => `<div class="processes clash-chips">${list.map((x, i) => `<button type="button" data-${key}="${i}" aria-pressed="${i === 0}" class="${i === 0 ? 'active' : ''}">${x[0]}</button>`).join('')}</div>`;
+  return `<section class="fruitq" aria-labelledby="fruitq-h"><h2 id="fruitq-h" class="cond-h">${f.h}</h2><p class="map-note">${f.sub}</p><figure class="clash-fig">${fqArt(f.alt)}</figure><div class="fq-rules"><h4>${f.rulesH}</h4><ol>${f.rules.map(r => `<li>${r}</li>`).join('')}</ol></div><h4 class="chain-tap">${f.qTap}</h4>${chips('quality', f.quality)}<article class="detail fq-card" id="quality-card" aria-live="polite">${qualityCard(0)}</article><h4 class="chain-tap">${f.fTap}</h4>${chips('fruit', f.fruits)}<article class="detail fq-card" id="fruit-card" aria-live="polite">${fruitCard(0)}</article><p class="map-note">${f.noSource}</p><p class="map-note">${f.note}</p></section>`;
+}
 function lab() {
   const L = T().lab;
   const group = (key, label, o) => `<div class="pick-group" role="group" aria-label="${label}"><span class="pick-label">${label}</span><div class="pick-row">${Object.entries(o).map(([k, v]) => `<button type="button" class="pick" data-lab="${key}" data-val="${k}" aria-pressed="${labPick[key] === k}">${v}</button>`).join('')}</div></div>`;
@@ -243,6 +256,12 @@ document.addEventListener('click', e => {
     document.querySelectorAll('[data-form]').forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', false); });
     const pp = PROCESS_PATH[+b.dataset.process] || [[], []]; pathLight(pp[0], pp[1]);
     showDetail(`<span class="label">${t.ui.transformation}</span><h3>${p[0]}</h3>${processArt(+b.dataset.process)}<div class="formula" style="font-size:24px">${p[1]}</div><p>${p[2]}</p><div class="benefit"><h4>${t.ui.inField}</h4><p>${p[3]}</p></div>`);
+  }
+  for (const [key, card, el] of [['quality', qualityCard, '#quality-card'], ['fruit', fruitCard, '#fruit-card']]) {
+    if (b.dataset[key] !== undefined) {
+      document.querySelectorAll(`[data-${key}]`).forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+      showDetail(card(+b.dataset[key]), $(el));
+    }
   }
   if (b.dataset.clash !== undefined) {
     document.querySelectorAll('[data-clash]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
@@ -334,6 +353,42 @@ const CLASH_SOURCE_URLS = [
   'https://blog-crop-news.extension.umn.edu/2020/10/should-corn-growers-consider-polymer.html',
   'https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/1/7446/files/2022/08/Copper-Fungicides-Minimizing-Injury_McGrath-2022.pdf'
 ];
+const FRUIT_SOURCE_URLS = [
+  'https://agris.fao.org/search/en/records/647237ef53aa8c8963029cd3',
+  'https://www.degruyterbrill.com/document/doi/10.1515/opag-2025-0422/html',
+  'https://agris.fao.org/search/en/records/64723e4553aa8c8963031c08',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC12030457/',
+  'https://mdpi.com/2073-4395/15/3/631',
+  'https://agris.fao.org/search/en/records/6970dafbbd789e57df2d535b',
+  'https://ishs.org/ishs-article/975_40/',
+  'https://postharvest.ucdavis.edu/node/5256',
+  'https://www.doa.go.th/share/attachment.php?aid=2968',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC11434751',
+  'https://ishs.org/ishs-article/645_49/',
+  'https://ask.ifas.ufl.edu/publication/MG216/pdf',
+  'https://industry.mangoes.net.au/cmsb/uploads/amia-factsheet-template-nitrogen-v2.pdf',
+  'https://daf.nt.gov.au/__data/assets/pdf_file/0009/692172/MPFN-Mango-Grower-Update-052019.pdf',
+  'https://daf.nt.gov.au/__data/assets/pdf_file/0020/232913/715.pdf',
+  'https://agris.fao.org/search/zh/records/64747390425ec3c088f34410',
+  'https://agris.fao.org/search/en/records/64738d4ace9437aa76feda9a',
+  'https://ishs.org/ishs-article/868_48/',
+  'https://scielo.br/j/rbf/a/wWNLfjypzRVqMKCnBfVY9hg/?lang=en',
+  'https://mail.growables.org/information/TropicalFruit/documents/PineappleCultivationHawaii.pdf',
+  'https://scielo.br/j/rbcs/a/t7KFB3JKP96Hs4rTYcnMVSt/?lang=en',
+  'https://revistas.usp.br/sa/en/article/view/21613',
+  'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-34.pdf',
+  'https://ask.ifas.ufl.edu/publication/SS426',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC6786551',
+  'https://agris.fao.org/search/en/records/651198713326b8d82f6e78d7',
+  'https://agris.fao.org/search/en/records/675abb270ce2cede71cf3172',
+  'https://ishs.org/ishs-article/984_31/',
+  'https://publish.csiro.au/AN/EA9940803',
+  'https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/542531/1/nitrogen.pdf',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC7937644',
+  'https://crisosto.ucdavis.edu/sites/g/files/dgvnsk6166/files/inline-files/177-95-Excess-N-raises-nectarine-susceptibility.pdf',
+  'https://content.ces.ncsu.edu/gray-mold-or-botrytis-rot-of-strawberry',
+  'https://extension.umd.edu/resource/balancing-act-bitter-pit-management-apples'
+];
 const LABEL_SOURCE_URLS = [
   'https://doi.org/10.3934/agrfood.2017.3.221',
   'https://sites.udel.edu/weeklycropupdate/?p=20474',
@@ -345,7 +400,7 @@ const LABEL_SOURCE_URLS = [
 const link = (u, t) => `<a class="source-link" href="${u}" target="_blank" rel="noopener"><span>${t}</span><b aria-hidden="true">↗</b></a>`;
 $('#sources').onclick = () => {
   const s = T().sources;
-  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.clashH}</h3>${CLASH_SOURCE_URLS.map((u, i) => link(u, s.clashLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
+  showDialog(`<h2 id="dlgTitle">${s.h}</h2><p>${s.intro}</p><h3>${s.nH}</h3>${SOURCE_URLS.map((u, i) => link(u, s.links[i])).join('')}<h3>${s.chainH}</h3>${CHAIN_SOURCE_URLS.map((u, i) => link(u, s.chainLinks[i])).join('')}<h3>${s.clashH}</h3>${CLASH_SOURCE_URLS.map((u, i) => link(u, s.clashLinks[i])).join('')}<h3>${s.fruitH}</h3>${FRUIT_SOURCE_URLS.map((u, i) => link(u, s.fruitLinks[i])).join('')}<h3>${s.labelH}</h3>${LABEL_SOURCE_URLS.map((u, i) => link(u, s.labelLinks[i])).join('')}<h3>${s.nh4H}</h3>${NH4_SOURCE_URLS.map((u, i) => link(u, s.nh4Links[i])).join('')}<h3>${s.mulchH}</h3>${MULCH_SOURCE_URLS.map((u, i) => link(u, s.mulchLinks[i])).join('')}<h3>${s.soilH}</h3>${SOIL_SOURCE_URLS.map((u, i) => link(u, T().soil.src[i])).join('')}<h3>${s.readH}</h3><p>${s.readP}</p><h3>${s.installH}</h3><p>${s.installP}</p><h3>${s.aboutH}</h3><p>${s.aboutP}</p>`);
 };
 // ---- Aa: three text sizes, remembered ----
 const SIZE_KEY = 'nitroforms-textsize';
@@ -423,7 +478,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v35';
+const BUILD = 'nitroforms-v36';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

@@ -224,3 +224,60 @@ function pairArt(kind, x, y) {
   s += g + badge(166, 62, ok);
   return svg('pair-art', `0 0 ${W} ${H}`, s);
 }
+
+// 6. Nitrogen and fruit quality. Overview: after harvest, nitrogen feeds new leaves (✓); the fruit
+//    then grows slowly, swells fast and fills (days after flowering from the Monthong study);
+//    a new leaf flush during the swell pulls Ca²⁺ away from the fruit (✗); nitrogen near harvest (✗).
+function fqArt(label) {
+  const W = 400, H = 210, a = uid('fa'), r = uid('fr');
+  let s = `<defs>${arrowDef(a, C.ink)}${arrowDef(r, C.bad)}</defs><rect x="0" y="0" width="${W}" height="${H}" fill="${C.sky}"/>`;
+  // after harvest: new leaves + nitrogen ✓
+  s += `<path d="M34 150 V96" stroke="${C.root}" stroke-width="5"/>` + leaf(26, 100, -35, '#5f9a3a', 1.6) + leaf(42, 110, 35, '#5f9a3a', 1.5) + leaf(34, 92, 80, '#7fb04a', 1.3);
+  s += ion(36, 178, '46-0-0', C.nh4, 14) + badge(68, 150, true);
+  s += `<rect x="86" y="0" width="5" height="${H}" fill="#fffef8"/>`;
+  // growth curve
+  const X = d => 104 + d * 2.05, Y = v => 168 - v * 120; // d days 0..125, v 0..1
+  s += `<path d="M${X(0)} 168 H${X(128)}" stroke="${C.ink}" stroke-width="2.5"/>` + [0, 57, 90, 125].map(d => `<path d="M${X(d)} 168 v6" stroke="${C.ink}" stroke-width="2"/><text x="${X(d)}" y="${192}" text-anchor="middle" font-size="15" font-weight="700" fill="#14261f">${d}</text>`).join('');
+  s += `<rect x="${X(57)}" y="40" width="${X(90) - X(57)}" height="128" fill="#d9eea3" opacity=".55"/>`;
+  s += `<path d="M${X(0)} ${Y(.03)} C${X(40)} ${Y(.08)} ${X(52)} ${Y(.15)} ${X(62)} ${Y(.3)} S${X(85)} ${Y(.85)} ${X(98)} ${Y(.93)} S${X(118)} ${Y(1)} ${X(125)} ${Y(1)}" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`;
+  const fruit = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="12" ry="14" fill="#9bb24a" stroke="#5f7a2c" stroke-width="2"/>${[-8, 0, 8].map(dx => `<path d="M${dx - 3} -4 l3 -5 l3 5 M${dx - 3} 6 l3 -5 l3 5" stroke="#5f7a2c" stroke-width="1.4" fill="none"/>`).join('')}</g>`;
+  s += fruit(X(20), Y(.06) - 16, .55) + fruit(X(74), Y(.62) - 10, .85) + fruit(X(118), Y(1) - 22, 1.2);
+  // leaf flush pulling calcium during the swell
+  s += `<path d="M${X(66)} 28 v-14" stroke="${C.root}" stroke-width="3"/>` + leaf(X(66) - 9, 16, -40, '#7fb04a', 1.3) + leaf(X(66) + 9, 14, 40, '#7fb04a', 1.3);
+  s += ion(X(66) + 46, 22, 'Ca²⁺', CA, 14) + arr(`M${X(74) + 6} ${Y(.62) - 26} Q${X(80)} 60 ${X(66) + 10} 34`, C.bad, r, 2.5) + badge(X(66) - 26, 30, false);
+  // nitrogen close to harvest ✗
+  s += ion(X(108), 124, '46-0-0', C.nh4, 14) + badge(X(108) + 44, 124, false);
+  return svg('sc-art fq-art', `0 0 ${W} ${H}`, s, label);
+}
+// One small picture for each fruit quality: swelling, sweetness, sourness, firmness, keeping, colour.
+function qualityArt(k) {
+  const W = 200, H = 96, a = uid('qa');
+  const f = (x, y, rx, ry, fill = '#e0a53a', st = '#9a6a1e') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${st}" stroke-width="2.5"/>`;
+  let s = `<defs>${arrowDef(a, C.ink)}</defs>`;
+  s += [
+    f(40, 58, 14, 16) + arr('M66 58 H112', C.ink, a, 3) + f(150, 52, 30, 34),
+    f(60, 52, 30, 34) + `<text x="140" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="${C.ink}">°Bx</text><path d="M118 62 h44" stroke="${C.ink}" stroke-width="2"/><text x="140" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}">?</text>`,
+    `<circle cx="60" cy="50" r="32" fill="#f4e27a" stroke="#b39a1e" stroke-width="2.5"/>` + [0, 60, 120, 180, 240, 300].map(d => `<path d="M60 50 l${(26 * Math.cos(d * Math.PI / 180)).toFixed(1)} ${(26 * Math.sin(d * Math.PI / 180)).toFixed(1)}" stroke="#b39a1e" stroke-width="2"/>`).join('') + `<text x="140" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="${C.ink}">pH ?</text>`,
+    f(60, 56, 30, 32) + `<path d="M34 46 q-6 14 0 22" stroke="#9a6a1e" stroke-width="3" fill="none"/>` + `<path d="M150 56 c-16 0 -24 -10 -30 -18 c10 2 18 6 30 8 z" fill="#e8c9a8" stroke="${C.ink}" stroke-width="2"/>` + arr('M118 48 L94 52', C.ink, a, 3),
+    `<rect x="24" y="44" width="110" height="44" rx="4" fill="#d8b98a" stroke="#8a6a3a" stroke-width="2.5"/>` + f(56, 40, 20, 18) + f(102, 40, 20, 18) + `<circle cx="110" cy="34" r="6" fill="#6b4a2a"/><circle cx="96" cy="44" r="4" fill="#6b4a2a"/>` + badge(166, 50, false),
+    `<path d="M60 18 a32 34 0 0 0 0 68 z" fill="#5f9a3a" stroke="#3e6a24" stroke-width="2.5"/><path d="M60 18 a32 34 0 0 1 0 68 z" fill="#e3893a" stroke="#a5561e" stroke-width="2.5"/>` + ion(150, 52, '46-0-0', C.nh4, 14),
+  ][k] || '';
+  return svg('pair-art q-art', `0 0 ${W} ${H}`, s);
+}
+// Small fruit drawings for the fruit buttons' cards (same order as fruitQ.fruits).
+function fruitIcon(i) {
+  const g = [
+    `<ellipse cx="32" cy="34" rx="22" ry="24" fill="#9bb24a" stroke="#5f7a2c" stroke-width="2.5"/>${[14, 24, 34, 44].map(y => [18, 28, 38, 48].map(x => `<path d="M${x - 3} ${y + 3} l3 -6 l3 6" stroke="#5f7a2c" stroke-width="1.6" fill="none"/>`).join('')).join('')}<path d="M32 10 v-6" stroke="#6b4a2a" stroke-width="3"/>`,
+    `<path d="M14 36 C10 16 36 6 50 20 C60 32 46 58 30 56 C20 55 16 46 14 36 Z" fill="#f2b33a" stroke="#b37a1e" stroke-width="2.5"/><path d="M40 12 l6 -6" stroke="#3e6a24" stroke-width="3"/>`,
+    `<circle cx="32" cy="34" r="18" fill="#c8302e" stroke="#8a1e1c" stroke-width="2.5"/>${Array.from({ length: 16 }, (_, k) => { const t = k * Math.PI / 8; return `<path d="M${(32 + 18 * Math.cos(t)).toFixed(1)} ${(34 + 18 * Math.sin(t)).toFixed(1)} q${(6 * Math.cos(t + .6)).toFixed(1)} ${(6 * Math.sin(t + .6)).toFixed(1)} ${(8 * Math.cos(t)).toFixed(1)} ${(8 * Math.sin(t)).toFixed(1)}" stroke="#5f9a3a" stroke-width="2" fill="none"/>`; }).join('')}`,
+    `<circle cx="32" cy="36" r="20" fill="#5b2a4e" stroke="#3a1530" stroke-width="2.5"/><path d="M20 20 q12 -10 24 0 q-6 6 -12 2 q-6 4 -12 -2 z" fill="#5f9a3a" stroke="#3e6a24" stroke-width="2"/>`,
+    `<ellipse cx="32" cy="40" rx="15" ry="18" fill="#e0a53a" stroke="#9a6a1e" stroke-width="2.5"/>${[30, 38, 46].map(y => `<path d="M20 ${y} l24 -6 M20 ${y - 6} l24 6" stroke="#9a6a1e" stroke-width="1.3"/>`).join('')}<path d="M32 22 l-8 -14 M32 22 l0 -18 M32 22 l8 -14" stroke="#3e6a24" stroke-width="3.5" stroke-linecap="round"/>`,
+    `<path d="M14 18 C14 44 30 56 52 50 C34 46 24 34 22 16 Z" fill="#f2d23a" stroke="#a5901e" stroke-width="2.5"/><path d="M14 18 l-2 -6" stroke="#6b4a2a" stroke-width="3"/>`,
+    `<path d="M20 14 C10 26 12 50 32 56 C52 50 54 26 44 14 C40 8 24 8 20 14 Z" fill="#f2a03a" stroke="#a5661e" stroke-width="2.5"/><path d="M32 12 v-6" stroke="#3e6a24" stroke-width="3"/>`,
+    `<circle cx="32" cy="34" r="21" fill="#f28c1e" stroke="#b3601e" stroke-width="2.5"/><circle cx="27" cy="28" r="2" fill="#fff2" /><path d="M32 13 l6 -6" stroke="#3e6a24" stroke-width="3"/>`,
+    `<circle cx="32" cy="34" r="20" fill="#a8c95a" stroke="#6a8a2e" stroke-width="2.5"/><circle cx="32" cy="14" r="2.5" fill="#6b4a2a"/>`,
+    `<ellipse cx="32" cy="36" rx="17" ry="21" fill="#d83a7a" stroke="#9a1e52" stroke-width="2.5"/>${[[16, 26, -40], [48, 26, 40], [18, 46, -30], [46, 46, 30], [32, 16, 0]].map(([x, y, rot]) => `<path d="M${x} ${y} l${rot < 0 ? -8 : rot > 0 ? 8 : 0} -6" stroke="#5f9a3a" stroke-width="3.5" stroke-linecap="round"/>`).join('')}`,
+    `${[[24, 30], [40, 28], [32, 44], [20, 46], [44, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#c9a46a" stroke="#8a6a3a" stroke-width="2"/>`).join('')}<path d="M32 18 v-10" stroke="#6b4a2a" stroke-width="2.5"/>`,
+  ][i] || '';
+  return `<svg class="fruit-ico" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`;
+}
