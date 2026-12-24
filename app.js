@@ -499,7 +499,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v38';
+const BUILD = 'nitroforms-v39';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
