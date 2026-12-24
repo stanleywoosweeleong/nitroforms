@@ -176,7 +176,7 @@ function placeArt(k) {
 // ---------- 4. The bag to buy at each calendar stage ----------
 // Grades come from the Thai DOA programme shown in the same stage card; a crossed bag marks
 // "no urea" where the stage says so.
-const STAGE_BAGS = [[['15-15-15']], [['16-16-16']], [['8-24-24'], ['46-0-0', 1]], [['16-16-16'], ['46-0-0', 1]], [['12-12-24'], ['12-3-36']]];
+const STAGE_BAGS = [[['15-15-15']], [['16-16-16']], [['8-24-24'], ['46-0-0', 1]], [['16-16-16'], ['46-0-0', 1]], [['12-3-36'], ['0-0-50']]];
 function bagArt(n) {
   const bags = STAGE_BAGS[n] || [];
   const one = ([grade, no], i) => {

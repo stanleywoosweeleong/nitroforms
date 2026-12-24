@@ -387,7 +387,10 @@ const FRUIT_SOURCE_URLS = [
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC7937644',
   'https://crisosto.ucdavis.edu/sites/g/files/dgvnsk6166/files/inline-files/177-95-Excess-N-raises-nectarine-susceptibility.pdf',
   'https://content.ces.ncsu.edu/gray-mold-or-botrytis-rot-of-strawberry',
-  'https://extension.umd.edu/resource/balancing-act-bitter-pit-management-apples'
+  'https://extension.umd.edu/resource/balancing-act-bitter-pit-management-apples',
+  'https://binhdien.vn/dong-hanh-cung-nha-nong/chuong-trinh-canh-tac-thong-minh/hien-tuong-suongquot-com-trai-sau-rieng-nguyen-nhan-va-bien-phap-khac-phuc.html',
+  'https://archive.lib.cmu.ac.th/full/T/2555/acc40955nh_ch2.pdf',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC13424451/'
 ];
 const LABEL_SOURCE_URLS = [
   'https://doi.org/10.3934/agrfood.2017.3.221',
@@ -478,7 +481,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v36';
+const BUILD = 'nitroforms-v37';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);
