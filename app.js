@@ -101,15 +101,32 @@ function pathLight(nodes, arrows) {
   document.querySelectorAll('.flow .node').forEach(n => n.classList.toggle('hl', nodes.includes(n.dataset.form)));
   document.querySelectorAll('.flow .arrow').forEach(a => a.classList.toggle('hl', arrows.includes(a.dataset.arrow)));
 }
+let RESTORING = false;
 function showDetail(html, d = $('#detail')) {
   if (!d) return;
   d.innerHTML = html;
+  if (RESTORING) return;
   d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
   const r = d.getBoundingClientRect(), nav = $('#explore'), top = nav ? nav.getBoundingClientRect().bottom : 0;
   if (r.top < top || r.top > window.innerHeight - 120) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 let lastNarrow = NARROW();
-window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') cycle(); if (currentTab === 'lab') lab(); } });
+// Crossing the phone/desktop width rebuilds the cycle and lab layouts; keep what the reader had chosen and opened.
+function keepCycleState(redraw) {
+  const q = s => document.querySelector(s);
+  const st = { form: q('[data-form].selected')?.dataset.form, proc: q('[data-process].active')?.dataset.process, chain: q('[data-chain].active')?.dataset.chain, soil: soilOpen, open: [...document.querySelectorAll('#panel details')].map(d => d.open), paused: !!q('.nh4.paused') };
+  redraw();
+  RESTORING = true;
+  try {
+    const tap = s => { const e = q(s); if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+    if (st.proc !== undefined) tap(`[data-process="${st.proc}"]`); else if (st.form) tap(`[data-form="${st.form}"]`);
+    if (st.chain !== undefined) tap(`[data-chain="${st.chain}"]`);
+    if (st.soil) soilShow(st.soil);
+    const ds = document.querySelectorAll('#panel details'); if (ds.length === st.open.length) ds.forEach((d, i) => { d.open = st.open[i]; });
+    if (st.paused && !q('.nh4.paused')) tap('.anim-toggle');
+  } finally { RESTORING = false; }
+}
+window.addEventListener('resize', () => { const n = NARROW(); if (n !== lastNarrow) { lastNarrow = n; if (currentTab === 'cycle') keepCycleState(cycle); if (currentTab === 'lab') lab(); } });
 const TYPE_KEYS = ['All', 'Straight', 'Compound', 'Slow', 'Organic'];
 function clashCard(i) {
   const c = T().clash, [name, pill, soil, tank, fine] = c.forms[i];
@@ -139,14 +156,14 @@ function growth(n = 0) {
 <h2 class="cond-h">${g.leafH.replace(/[。.]$/, '')}</h2><p class="map-note">${g.leafSub}</p><div class="leaf-grid">${['ok', 'low', 'high'].map((k, i) => `<article class="leaf-card leaf-${k}">${leafArt(k)}<div><h3>${g.leaves[i][0]}</h3><p>${g.leaves[i][1]}</p></div></article>`).join('')}</div>`;
 }
 // Soil lab choices are tappable button groups (no dropdowns); the current picks live here.
-const labPick = { source: 'urea', moisture: 'balanced' };
+const labPick = { source: 'urea', moisture: 'balanced', temp: 28, ph: 6.5 };
 function lab() {
   const L = T().lab;
   const group = (key, label, o) => `<div class="pick-group" role="group" aria-label="${label}"><span class="pick-label">${label}</span><div class="pick-row">${Object.entries(o).map(([k, v]) => `<button type="button" class="pick" data-lab="${key}" data-val="${k}" aria-pressed="${labPick[key] === k}">${v}</button>`).join('')}</div></div>`;
   $('#panel').innerHTML = heading(L.h, L.sub, L.tag) + (() => {
     // The picture changes with every choice, so it sits where the eye is: above the buttons on phones (and stays in view while they are used), above the result on wide screens.
     const fig = `<figure class="lab-scene" id="lab-scene" aria-hidden="true"></figure>`;
-    const controls = `<div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">28</output> °C<input id="temp" type="range" min="20" max="40" value="28"></label><label>${L.ph} <output id="ph-out">6.5</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="6.5"></label></div>`;
+    const controls = `<div class="controls">${group('source', L.source, L.sources)}${group('moisture', L.moisture, L.moistures)}<label>${L.temp} <output id="temp-out">${labPick.temp}</output> °C<input id="temp" type="range" min="20" max="40" value="${labPick.temp}"></label><label>${L.ph} <output id="ph-out">${labPick.ph}</output><input id="ph" type="range" min="4.5" max="8.5" step="0.1" value="${labPick.ph}"></label></div>`;
     const result = `<article class="lab-result" id="lab-result" aria-live="polite"></article>`;
     return NARROW() ? `<div class="lab"><div class="lab-top">${fig}${controls}</div>${result}</div>` : `<div class="lab">${controls}<div class="lab-right">${fig}${result}</div></div>`;
   })();
@@ -251,7 +268,7 @@ document.addEventListener('click', e => {
   if (b.dataset.stage !== undefined) { growth(+b.dataset.stage); document.querySelector(`[data-stage="${b.dataset.stage}"]`).focus(); }
 });
 $('#panel').addEventListener('click', e => { const c = e.target.closest('.cal-col'); if (c) growth(+c.dataset.stage); });
-$('#panel').addEventListener('input', e => { if (e.target.matches('input')) updateLab(); });
+$('#panel').addEventListener('input', e => { if (e.target.matches('input')) { if (e.target.id === 'temp') labPick.temp = +e.target.value; if (e.target.id === 'ph') labPick.ph = +e.target.value; updateLab(); } });
 $('#close-dialog').onclick = () => $('#info').close();
 $('#info').addEventListener('click', e => { if (e.target === $('#info')) $('#info').close(); });
 const SOURCE_URLS = [
@@ -406,7 +423,7 @@ renderTab(((location.hash.match(/^#tab=(cycle|forms|growth|lab)$/) || [])[1]) ||
 connectivity();
 if (FIRST_LAUNCH) showLangPick(true);
 // Must match CACHE in sw.js (tests/browser.cjs checks this).
-const BUILD = 'nitroforms-v34';
+const BUILD = 'nitroforms-v35';
 function updateNote(on) {
   const n = $('#updateNote'); n.hidden = !on;
   document.body.classList.toggle('has-update', on);

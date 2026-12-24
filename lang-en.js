@@ -52,7 +52,7 @@ I18N.en = {
     ['Urea','46-0-0','Straight','46% N','Turns into ammonium within about 2 to 4 days in moist soil, then into nitrate.','You want to push the leaf flushes after harvest, the soil is moist and rain is coming. It is the cheapest nitrogen per kg.','Left on the surface it loses ammonia: a global estimate is 15–20% of broadcast urea nitrogen, 5–15% when worked into the soil. Not during flowering.','fast','urea'],
     ['Ammonium sulphate','21-0-0 + 24 S','Straight','21% N, 23–24% S','Ammonium is held by the soil, then turned into nitrate. It acidifies soil much more than urea.','The soil is not acid and the trees also need sulphur.','Strongly acidifying over time. Avoid it on acid soil (pH below 5.5).','fast','as'],
     ['Calcium ammonium nitrate (CAN)','21–27 N','Straight','21–27% N','About half ammonium, half nitrate, so part of it works at once. It does not acidify the soil.','You need quick nitrogen for a flush on acid soil.','The nitrate half washes out in heavy rain. Not during flowering.','fast','can'],
-    ['Balanced compound','15-15-15 / 16-16-16','Compound','15–16% N','Equal N, P and K in each granule; the nitrogen is ready soon after it dissolves.','Right after harvest and for the first two leaf flushes. Thai programme: 1–2 kg per tree after harvest, 2–3 kg per tree for flushes 1 and 2.','It still carries a lot of nitrogen, so stop it once the flushes are done and you want flowers.','fast','npk'],
+    ['Balanced compound','15-15-15 / 16-16-16','Compound','15–16% N','Each granule carries the same percentage of N, P₂O₅ and K₂O. Labels count phosphorus and potassium as oxides, so 15% P₂O₅ is about 6.5% P and 15% K₂O about 12.5% K. The nitrogen is ready soon after it dissolves.','Right after harvest and for the first two leaf flushes. Thai programme: 1–2 kg per tree after harvest, 2–3 kg per tree for flushes 1 and 2.','It still carries a lot of nitrogen, so stop it once the flushes are done and you want flowers.','fast','npk'],
     ['Low-N, high-P/K compound','8-24-24 / 12-24-12','Compound','8–12% N','Little nitrogen, more phosphorus and potassium.','The last flush is hardening and you want flowers. Thai programme: 8-24-24 at 2–3 kg per tree on sandy soil, 12-24-12 at 1–2 kg on fine soil.','Do not add urea or other nitrogen on top at this stage.','fast','npkb'],
     ['Bearing-tree compound','12-12-17-2 (+TE)','Compound','12% N','More potassium than nitrogen, plus magnesium (the 2) and trace elements.','Trees are bearing and fruit is growing. Sarawak DOA uses it for durian from year 3.','Keep doses moderate around flowering; it still has nitrogen.','fast','npkc'],
     ['High-potassium compound','13-13-21 / 12-3-36','Compound','12–13% N','Potassium-rich, for filling fruit.','Fruit is 8 to 11 weeks after bloom. Thai programme: 12-3-36 at 1.5–2 kg per tree, or 13-13-21 at 1–2 kg.','The Thai programme lists no fertiliser in the ripening weeks before harvest.','fast','npkk'],
@@ -127,11 +127,11 @@ I18N.en = {
     annualH: 'More nitrogen does not mean more fruit.',
     annualP: 'In a Surat Thani trial with Monthong, about 1.15 kg N per tree per year gave the same yield as the farmers’ 1.48 kg, with more of the nitrogen ending up in fruit. A Philippine study found applied N up to 3.9 kg per tree per year did not change yield.',
     plannerP: 'For a full year’s product plan, see your', plannerLink: 'Fertilizer Planner',
-    leafH: 'Read the leaves', leafSub: 'No lab test needed: look at older leaves and new shoots.',
+    leafH: 'Read the leaves', leafSub: 'Leaves give a first clue, not proof: waterlogging, damaged roots and other nutrient shortages can look the same. Look at older leaves and new shoots, rule out those causes, and compare with healthy trees nearby before you change the fertiliser.',
     leaves: [
-      ['Enough nitrogen', 'Mature leaves dark green and slightly glossy, ready for flowering.'],
-      ['Too little nitrogen', 'Whole leaf turns yellow, starting at the tip, on older lower leaves first. Feed after harvest; check drainage and roots too.'],
-      ['Too much nitrogen', 'Unusually deep green, soft lush shoots, more sucking insects and mites, late flowering. Stop straight nitrogen.']
+      ['Looks like enough nitrogen', 'Mature leaves dark green and slightly glossy, ready for flowering.'],
+      ['Looks like too little nitrogen', 'Whole leaf turns yellow, starting at the tip, on older lower leaves first. If drainage and roots are fine, feed after harvest.'],
+      ['Looks like too much nitrogen', 'Unusually deep green, soft lush shoots, more sucking insects and mites, late flowering. If you have been giving extra nitrogen, stop straight nitrogen.']
     ] },
   // [stage, short label, when, the tree, do this, Thai DOA programme per bearing tree, too little N, too much N]
   stages: [
