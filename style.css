@@ -1474,6 +1474,9 @@ html[data-textsize="2"] dialog {
 }
 #shareDlg .share-hint {
   font-size: 17px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   color: #2c3a30;
   margin: 10px 0 6px;
 }
@@ -1528,6 +1531,10 @@ html[data-textsize="2"] dialog {
   font-size: 16px;
   font-weight: 600;
   color: #1f5a40;
+}
+.share-status:empty {
+  min-height: 0;
+  margin: 0;
 }
 .share-status.err {
   color: #9b3d1c;
@@ -2195,6 +2202,7 @@ dialog:focus {
   font-size: 28px;
 }
 #shareDlg h2 {
+  text-wrap: balance;
   margin: 2px 50px 10px;
 }
 .source-link {
@@ -2256,9 +2264,18 @@ dialog h3 {
     padding: 6px 8px;
     text-align: center;
   }
+  /* WhatsApp takes a whole row so its label never wraps; Copy link and More share the next one. */
+  .share-actions .btn-wa,
   .share-actions #install,
-  .share-actions #shareMore {
+  .share-actions #shareCopy:has(+ #shareMore[hidden]) {
     grid-column: 1/-1;
+  }
+  /* Largest text: one button a row, and the Woo Brothers link may wrap. */
+  html[data-textsize="2"] .share-actions > * {
+    grid-column: 1/-1;
+  }
+  html[data-textsize="2"] .wb-link {
+    white-space: normal;
   }
 }
 
